@@ -1,0 +1,1484 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sites Profissionais | Thiago Augusto</title>
+
+    <meta name="description"
+    content="CriaÃ§Ã£o de sites profissionais, landing pages e redesign para empresas e profissionais. Desenvolvimento web personalizado em SÃ£o GonÃ§alo, RJ, com atendimento nacional.">
+    <meta name="theme-color" content="#080F1E">
+
+    <link rel="icon" href="imgs/icon-site.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a class="pular-conteudo" href="#banner-principal">
+        Pular para o conteÃºdo
+    </a>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#banner-principal" class="meu-nome">
+            thiagoaugusto.
+        </a>
+
+        <nav class="nav-desktop" id="navMobile" aria-label="NavegaÃ§Ã£o principal">
+
+            <ul>
+                <li><a href="#portfolio">Projetos</a></li>
+                <li><a href="#sobre-mim">Sobre mim</a></li>
+                <li><a href="#formacoes">FormaÃ§Ã£o</a></li>
+
+                <li class="contato-mobile">
+                    <a href="#section-formulario">
+                        Vamos conversar â†—
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+
+        <a href="#section-formulario" class="button-contato">
+            Vamos conversar
+            <span aria-hidden="true">â†—</span>
+        </a>
+
+        <button class="menu-btn"
+                type="button"
+                aria-label="Abrir menu"
+                aria-controls="navMobile"
+                aria-expanded="false">
+            â˜°
+        </button>
+
+    </header>
+
+    <!-- FIM DA NAVBAR -->
+
+
+    <main>
+
+        <!-- BANNER PRINCIPAL -->
+
+        <section id="banner-principal"
+                 aria-labelledby="hero-titulo"
+                 tabindex="-1">
+
+            <!-- BACKGROUND DO HERO -->
+
+            <div class="hero-background" aria-hidden="true">
+
+                <div class="hero-grid"></div>
+
+                <svg class="hero-curvas"
+                     viewBox="0 0 800 800"
+                     preserveAspectRatio="none"
+                     focusable="false">
+
+                    <defs>
+
+                        <linearGradient id="curva-violeta"
+                                        x1="0" y1="1"
+                                        x2="1" y2="0">
+
+                            <stop offset="0%"
+                                  stop-color="var(--cor-violeta)"
+                                  stop-opacity="0"/>
+
+                            <stop offset="55%"
+                                  stop-color="var(--cor-violeta)"/>
+
+                            <stop offset="100%"
+                                  stop-color="var(--cor-violeta)"
+                                  stop-opacity="0.08"/>
+
+                        </linearGradient>
+
+
+                        <linearGradient id="curva-azul"
+                                        x1="0" y1="1"
+                                        x2="1" y2="0">
+
+                            <stop offset="0%"
+                                  stop-color="var(--cor-azul)"
+                                  stop-opacity="0"/>
+
+                            <stop offset="55%"
+                                  stop-color="var(--cor-ciano)"/>
+
+                            <stop offset="100%"
+                                  stop-color="var(--cor-azul)"
+                                  stop-opacity="0.12"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <path class="curva-violeta"
+                          d="M 350 340 Q 530 100 800 60"/>
+
+                    <path class="curva-azul"
+                          d="M 70 800 Q 430 505 800 555"/>
+
+                </svg>
+
+            </div>
+
+
+            <!-- CONTEÃšDO PRINCIPAL -->
+
+            <div class="hero-conteudo">
+
+                <div id="titulo-funcao">
+
+                    <div class="hero-funcao hero-entrada"
+                         style="--atraso: 0.1s">
+
+                        <span class="hero-ponto" aria-hidden="true"></span>
+
+                        Desenvolvimento Web & Tecnologia
+
+                    </div>
+
+
+                    <h1 id="hero-titulo"
+                        class="hero-entrada"
+                        style="--atraso: 0.25s">
+
+                        Uma presenÃ§a digital<br>
+                        <span>Ã  altura do seu negÃ³cio.</span>
+
+                    </h1>
+
+
+                    <p class="hero-descricao hero-entrada"
+                       style="--atraso: 0.4s">
+
+                        Desenvolvo sites e interfaces que valorizam marcas,
+                        fortalecem negÃ³cios e transformam ideias em
+                        experiÃªncias digitais.
+
+                    </p>
+
+
+                    <!-- BOTÃ•ES DO HERO -->
+
+                    <div class="hero-botoes hero-entrada"
+                         style="--atraso: 0.55s">
+
+                        <a href="#portfolio" class="hero-button-principal">
+
+                            Conhecer projetos
+
+                            <span aria-hidden="true">â†—</span>
+
+                        </a>
+
+
+                        <a href="https://github.com/thiagoaugustx"
+                        class="hero-button-secundario"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Acessar GitHub de Thiago Augusto">
+
+                            GitHub
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span aria-hidden="true">â†—</span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- INFORMAÃ‡Ã•ES INFERIORES -->
+
+                    <div class="hero-informacoes hero-entrada"
+                         style="--atraso: 0.7s">
+
+                        <span>Baseado no Rio de Janeiro</span>
+
+                        <span class="hero-separador"
+                              aria-hidden="true"></span>
+
+                        <span>Design com intenÃ§Ã£o. CÃ³digo com cuidado.</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ELEMENTOS VISUAIS DO HERO -->
+
+                <div class="hero-visual hero-entrada"
+                     style="--atraso: 0.35s"
+                     aria-hidden="true">
+
+                    <div class="hero-codigos">
+
+                        <span class="hero-codigo codigo-1">
+                            console.log()
+                        </span>
+
+                        <span class="hero-codigo codigo-2">
+                            &lt;html&gt;
+                        </span>
+
+                        <span class="hero-codigo codigo-3">
+                            class="container"
+                        </span>
+
+                        <span class="hero-codigo codigo-4">
+                            Front-End
+                        </span>
+
+                        <span class="hero-codigo codigo-5">
+                            lang="pt-BR"
+                        </span>
+
+                        <span class="hero-codigo codigo-6">
+                            interface()
+                        </span>
+
+                        <span class="hero-codigo codigo-7">
+                            responsive: true,
+                        </span>
+
+                        <span class="hero-codigo codigo-8">
+                            /* Front-End */
+                        </span>
+
+                        <span class="hero-codigo codigo-9">
+                            &lt;section&gt;
+                        </span>
+
+                    </div>
+
+
+                    <!-- CARD INTERATIVO -->
+
+                    <div class="hero-card-area" id="heroCardArea">
+
+                        <div class="hero-card-flutuante">
+
+                            <div class="hero-card" id="heroCard">
+
+                                <div class="hero-card-icone">
+
+                                    <svg viewBox="0 0 32 32"
+                                         width="36"
+                                         height="36"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="2.6"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         focusable="false">
+
+                                        <path d="M 11 9 L 4 16 L 11 23 M 21 9 L 28 16 L 21 23 M 18 6 L 14 26"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <strong>Design &amp; Tecnologia</strong>
+
+                                <p>ExperiÃªncias digitais que valorizam a sua marca.</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INDICADOR DE ROLAGEM -->
+
+            <a href="#sobre-mim"
+               class="hero-scroll hero-entrada"
+               style="--atraso: 0.85s">
+
+                <span>Explore o site</span>
+
+                <i class="fa-solid fa-chevron-down"
+                   aria-hidden="true"></i>
+
+            </a>
+
+        </section>
+
+        <!-- FIM DO BANNER PRINCIPAL -->
+
+
+        <!-- FAIXA DE TECNOLOGIAS -->
+
+        <section class="faixa-tecnologias"
+                aria-labelledby="tecnologias-titulo">
+
+            <div class="faixa-tecnologias-conteudo">
+
+                <!-- TÃTULO FIXO -->
+
+                <h2 id="tecnologias-titulo">
+                   Tecnologias & ferramentas
+                </h2>
+
+
+                <!-- CARROSSEL DE TECNOLOGIAS -->
+
+                <div class="tecnologias-carrossel">
+
+                    <div class="tecnologias-track">
+
+                        <!-- LISTA ORIGINAL -->
+
+                        <ul class="faixa-tecnologias-lista">
+
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>WordPress</li>
+                            <li>Python</li>
+                            <li>Django</li>
+                            <li>Git</li>
+                            <li>GitHub</li>
+
+                        </ul>
+
+
+                        <!-- LISTA DUPLICADA PARA O LOOP INFINITO -->
+
+                        <ul class="faixa-tecnologias-lista"
+                            aria-hidden="true">
+
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>WordPress</li>
+                            <li>Python</li>
+                            <li>Django</li>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+
+
+            </div>
+
+        </section>
+
+        <!-- FIM DA FAIXA DE TECNOLOGIAS -->
+
+        <!-- SERVIÃ‡OS -->
+        <section id="servicos" class="secao servicos" aria-labelledby="servicos-titulo">
+
+            <div class="servicos-wrapper">
+
+                <div class="servicos-topo">
+                    <span class="servicos-rotulo">03 / SoluÃ§Ãµes para o seu negÃ³cio</span>
+
+                    <h2 id="servicos-titulo">
+                        Tecnologia que valoriza<br>
+                        <span>o seu negÃ³cio.</span>
+                    </h2>
+
+                    <p class="servicos-descricao">
+                        SoluÃ§Ãµes digitais personalizadas para profissionais e empresas
+                        que desejam construir uma presenÃ§a online estratÃ©gica.
+                    </p>
+                </div>
+
+                <div class="servicos-grid">
+
+                    <article class="servico-card">
+                        <div class="servico-icone" aria-hidden="true">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+
+                        <h3>Sites institucionais</h3>
+
+                        <p>
+                            Sites profissionais que apresentam seus serviÃ§os,
+                            fortalecem sua credibilidade e facilitam o contato
+                            com seus clientes.
+                        </p>
+                    </article>
+
+                    <article class="servico-card">
+                        <div class="servico-icone" aria-hidden="true">
+                            <i class="fa-solid fa-window-maximize"></i>
+                        </div>
+
+                        <h3>Landing pages</h3>
+
+                        <p>
+                            PÃ¡ginas direcionadas a campanhas, serviÃ§os especÃ­ficos
+                            e geraÃ§Ã£o de oportunidades comerciais.
+                        </p>
+                    </article>
+
+                    <article class="servico-card">
+                        <div class="servico-icone" aria-hidden="true">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+
+                        <h3>Redesign de sites</h3>
+
+                        <p>
+                            ModernizaÃ§Ã£o de sites existentes, com foco em identidade
+                            visual, usabilidade e experiÃªncia de navegaÃ§Ã£o.
+                        </p>
+                    </article>
+
+                    <article class="servico-card">
+                        <div class="servico-icone" aria-hidden="true">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+
+                        <h3>ManutenÃ§Ã£o web</h3>
+
+                        <p>
+                            Acompanhamento tÃ©cnico, atualizaÃ§Ãµes e melhorias
+                            conforme as necessidades do seu site.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="servicos-complemento">
+
+                    <div class="servicos-complemento-texto">
+                        <span class="servicos-subrotulo">Complemento estratÃ©gico para SEO</span>
+
+                        <h3>SoluÃ§Ãµes digitais para diferentes segmentos</h3>
+
+                        <p>
+                            Desenvolvimento de sites personalizados para clÃ­nicas,
+                            consultÃ³rios odontolÃ³gicos, profissionais da saÃºde,
+                            nutricionistas, escritÃ³rios de advocacia, arquitetos
+                            e empresas de serviÃ§os especializados.
+                        </p>
+                    </div>
+
+                    <a href="#section-formulario" class="servicos-cta">
+                        Vamos conversar
+                        <span aria-hidden="true">â†—</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- FIM DOS SERVIÃ‡OS -->
+
+        <!-- SOBRE MIM -->
+
+        <section id="sobre-mim" class="secao" aria-labelledby="sobre-titulo">
+
+            <!-- TÃTULO DA SEÃ‡ÃƒO -->
+
+            <div id="quem-sou-eu">
+
+                <span class="sobre-rotulo">
+                    ConheÃ§a um pouco de quem eu sou!
+                </span>
+
+                <h2 id="sobre-titulo">
+
+                    VisÃ£o estratÃ©gica.
+                    <br>
+                    Pensamento
+                    <br>
+                    <span>de desenvolvedor.</span>
+
+                </h2>
+
+                <a href="https://www.linkedin.com/in/thiagoaugustx/"
+                class="sobre-assinatura"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                    Veja o meu LinkedIn
+                    <span aria-hidden="true">â†—</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- APRESENTAÃ‡ÃƒO PROFISSIONAL -->
+
+            <div id="quem-sou-eu-txt">
+
+                <p class="sobre-introducao">
+
+                    Gosto de entender o que as pessoas precisam
+                    e transformar isso em experiÃªncias que fazem sentido.
+
+                </p>
+
+                <p>
+
+                    Acredito que um bom site vai alÃ©m da aparÃªncia. Ele precisa comunicar valor, transmitir confianÃ§a e proporcionar uma experiÃªncia que faÃ§a sentido para o pÃºblico.
+
+                    Sou desenvolvedor web e graduando em Engenharia de Software pela UNINTER, com formaÃ§Ã£o em ProgramaÃ§Ã£o Front-end pelo SENAI e ProgramaÃ§Ã£o em Python pelo SENAC.
+
+                </p>
+
+                <p>
+
+                    Atuo no desenvolvimento de sites profissionais e interfaces personalizadas, unindo design responsivo, usabilidade, tecnologia e boas prÃ¡ticas de desenvolvimento.
+
+                    Minha experiÃªncia com comunicaÃ§Ã£o digital tambÃ©m me permite compreender cada projeto de forma estratÃ©gica, considerando nÃ£o apenas o cÃ³digo, mas os objetivos, o posicionamento e as necessidades de cada negÃ³cio.
+
+                </p>
+
+
+                <!-- TECNOLOGIAS E COMPETÃŠNCIAS -->
+
+                <ul class="sobre-tecnologias"
+                    aria-label="Tecnologias e competÃªncias">
+
+                    <li>Desenvolvimento Web</li>
+
+                    <li>Design Responsivo</li>
+
+                    <li>UI/UX</li>
+
+                    <li>IntegraÃ§Ãµes</li>
+
+                    <li>SEO</li>
+
+                    <li>Performance</li>
+
+                    <li>PrototipaÃ§Ã£o</li>
+
+                    <li>Versionamento de CÃ³digo</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- FIM DO SOBRE MIM -->
+
+
+        <!-- PORTFÃ“LIO -->
+
+        <section id="portfolio" class="secao" aria-labelledby="portfolio-titulo">
+
+            <!-- CABEÃ‡ALHO DA SEÃ‡ÃƒO -->
+
+            <div class="portfolio-cabecalho">
+
+                <div class="portfolio-rotulo">
+                    <span class="portfolio-ponto" aria-hidden="true"></span>
+                    03 / Projetos selecionados
+                </div>
+
+                <h2 id="portfolio-titulo">
+
+                    Projetos que transformam
+                    <span>ideias em soluÃ§Ãµes digitais.</span>
+
+                </h2>
+
+                <p>
+                    ConheÃ§a projetos de desenvolvimento web que unem design, tecnologia, estratÃ©gia e necessidades reais de negÃ³cio.
+                </p>
+
+            </div>
+
+
+            <!-- BENTO GRID -->
+
+            <div class="portfolio-grid">
+
+                <!-- PROJETO PRINCIPAL - MARINELLI -->
+
+                <article class="portfolio-card portfolio-destaque">
+
+                    <div class="portfolio-badge">
+
+                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+
+                        Projeto em destaque
+
+                    </div>
+
+
+                    <!-- IMAGEM DO PROJETO -->
+
+                    <div class="portfolio-preview">
+
+                        <div class="portfolio-browser">
+
+                            <div class="browser-barra">
+
+                                <div class="browser-pontos" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <span class="browser-endereco">
+                                    eletrotecnicamarinelli.com
+                                </span>
+
+                            </div>
+
+                            <img src="imgs/eletrotecnica-marinelli-site.png"
+                                alt="Site institucional da EletrotÃ©cnica Marinelli"
+                                loading="lazy"
+                                decoding="async">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMAÃ‡Ã•ES DO PROJETO -->
+
+                    <div class="portfolio-conteudo">
+
+                        <h3>EletrotÃ©cnica Marinelli</h3>
+
+                        <p>
+                            Site institucional para o segmento elÃ©trico naval e industrial,
+                            com foco em experiÃªncia e performance.
+                        </p>
+
+                        <ul class="portfolio-tecnologias"
+                            aria-label="Tecnologias utilizadas">
+
+                            <li>
+                                <i class="fa-brands fa-html5" aria-hidden="true"></i>
+                                HTML
+                            </li>
+
+                            <li>
+                                <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
+                                CSS
+                            </li>
+
+                            <li>
+                                <i class="fa-brands fa-js" aria-hidden="true"></i>
+                                JavaScript
+                            </li>
+
+                            <li>SEO</li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- RODAPÃ‰ DO CARD -->
+
+                    <div class="portfolio-card-rodape">
+
+                        <div class="portfolio-meta">
+
+                            <span>
+                                <i class="fa-solid fa-display" aria-hidden="true"></i>
+                                Site institucional
+                            </span>
+
+                            <span class="portfolio-status">
+
+                                <span class="status-ponto" aria-hidden="true"></span>
+
+                                Publicado
+
+                            </span>
+
+                        </div>
+
+                        <a href="https://eletrotecnicamarinelli.com/"
+                        class="portfolio-button"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                            Ver projeto
+                            <span aria-hidden="true">â†—</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJETO SECUNDÃRIO - CANELA -->
+
+                <article class="portfolio-card portfolio-secundario">
+
+                    <div class="portfolio-card-corpo">
+
+                        <div class="portfolio-conteudo">
+
+                            <span class="portfolio-categoria">
+
+                                <i class="fa-solid fa-layer-group"
+                                aria-hidden="true"></i>
+
+                                Site institucional
+
+                            </span>
+
+                            <h3>Canela Engenharia ElÃ©trica</h3>
+
+                            <p>
+                                Site para apresentar serviÃ§os e fortalecer a presenÃ§a digital da empresa.
+                            </p>
+
+                            <ul class="portfolio-tecnologias"
+                                aria-label="CaracterÃ­sticas do projeto">
+
+                                <li>Website</li>
+                                <li>Design</li>
+                                <li>Responsividade</li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="portfolio-imagem">
+
+                            <img src="imgs/canela-engenharia-site.png"
+                                alt="Website da Canela Engenharia ElÃ©trica"
+                                loading="lazy"
+                                decoding="async">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="portfolio-card-rodape">
+
+                        <div class="portfolio-meta">
+
+                            <span class="portfolio-status">
+
+                                <span class="status-ponto" aria-hidden="true"></span>
+
+                                Publicado
+
+                            </span>
+
+                        </div>
+
+                        <a href="https://www.canelaengenharia.com.br"
+                        class="portfolio-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                            Ver projeto
+                            <span aria-hidden="true">â†—</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJETO SECUNDÃRIO - FERROBRAN -->
+
+                <article class="portfolio-card portfolio-secundario">
+
+                    <div class="portfolio-card-corpo">
+
+                        <div class="portfolio-conteudo">
+
+                            <span class="portfolio-categoria">
+
+                                <i class="fa-solid fa-code" aria-hidden="true"></i>
+
+                                Landing page
+
+                            </span>
+
+                            <h3>Seja um parceiro Ferrobran</h3>
+
+                            <p>
+                                Landing page para apresentar o programa de parceria da Ferrobran.
+                            </p>
+
+                            <ul class="portfolio-tecnologias"
+                                aria-label="CaracterÃ­sticas do projeto">
+
+                                <li>Landing page</li>
+                                <li>Design</li>
+                                <li>ConversÃ£o</li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <div class="portfolio-imagem">
+
+                            <img src="imgs/construir-com-aco-site.png"
+                                alt="Landing page do programa de parceria Ferrobran"
+                                loading="lazy"
+                                decoding="async">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="portfolio-card-rodape">
+
+                        <div class="portfolio-meta">
+
+                            <span class="portfolio-status">
+
+                                <span class="status-ponto" aria-hidden="true"></span>
+
+                                Publicado
+
+                            </span>
+
+                        </div>
+
+                        <a href="https://thiagoaugustx.github.io/construir-com-aco/"
+                        class="portfolio-link"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                            Ver projeto
+                            <span aria-hidden="true">â†—</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJETO 04 - A DEFINIR -->
+                <article class="portfolio-card portfolio-secundario portfolio-pendente">
+                    <div class="portfolio-card-corpo">
+                        <div class="portfolio-conteudo">
+                            <span class="portfolio-categoria">Projeto 04</span>
+                            <h3>Projeto a definir</h3>
+                            <p>EspaÃ§o reservado para um novo projeto do portfÃ³lio.</p>
+                        </div>
+                        <div class="portfolio-imagem portfolio-placeholder" aria-hidden="true">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Imagem do projeto</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-rodape">
+                        <div class="portfolio-meta">A definir</div>
+                    </div>
+                </article>
+
+                <!-- PROJETO 05 - A DEFINIR -->
+                <article class="portfolio-card portfolio-secundario portfolio-pendente">
+                    <div class="portfolio-card-corpo">
+                        <div class="portfolio-conteudo">
+                            <span class="portfolio-categoria">Projeto 05</span>
+                            <h3>Projeto a definir</h3>
+                            <p>EspaÃ§o reservado para um novo projeto do portfÃ³lio.</p>
+                        </div>
+                        <div class="portfolio-imagem portfolio-placeholder" aria-hidden="true">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Imagem do projeto</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-rodape">
+                        <div class="portfolio-meta">A definir</div>
+                    </div>
+                </article>
+
+                <!-- PROJETO 06 - PROFÃŠ -->
+                <article class="portfolio-card portfolio-destaque">
+                    <div class="portfolio-badge">
+                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                        Projeto em destaque
+                    </div>
+                    <div class="portfolio-preview">
+                        <div class="portfolio-browser">
+                            <div class="browser-barra">
+                                <div class="browser-pontos" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="browser-endereco">ProfÃª â€” projeto de software</span>
+                            </div>
+                            <!-- Substitua este bloco pela captura real do projeto quando disponÃ­vel. -->
+                            <div class="portfolio-placeholder portfolio-placeholder-destaque" aria-hidden="true">
+                                <i class="fa-solid fa-code"></i>
+                                <span>ProfÃª</span>
+                                <small>PrÃ©via a adicionar</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-conteudo">
+                        <h3>ProfÃª</h3>
+                        <p>AplicaÃ§Ã£o web em desenvolvimento para organizaÃ§Ã£o de materiais pedagÃ³gicos.</p>
+                        <ul class="portfolio-tecnologias" aria-label="Tecnologias utilizadas">
+                            <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li>
+                            <li>Django</li>
+                            <li>SQLite</li>
+                        </ul>
+                    </div>
+                    <div class="portfolio-card-rodape">
+                        <div class="portfolio-meta">
+                            <span><i class="fa-solid fa-code" aria-hidden="true"></i> AplicaÃ§Ã£o web</span>
+                            <span class="portfolio-status portfolio-status-dev">
+                                <span class="status-ponto" aria-hidden="true"></span>
+                                Em desenvolvimento
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+
+
+            <!-- FIM DO BENTO GRID -->
+
+
+            <!-- LINK PARA O GITHUB -->
+
+            <div class="portfolio-mais">
+
+                <a href="https://github.com/thiagoaugustx"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+
+                    Mais projetos e experimentos no GitHub
+
+                    <span aria-hidden="true">â†—</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FIM DO PORTFÃ“LIO -->
+
+        <!-- FORMAÃ‡Ã•ES E IDIOMAS -->
+
+        <section id="formacoes" class="secao" aria-labelledby="formacoes-titulo">
+
+            <div class="formacoes-intro">
+                <span class="formacoes-rotulo">04 / Aprendizado contÃ­nuo</span>
+
+                <h2 class="formacoes-titulo" id="formacoes-titulo">
+                    Conhecimento que se
+                    <span>transforma em soluÃ§Ãµes.</span>
+                </h2>
+
+                <p class="formacoes-texto">
+                    FormaÃ§Ã£o tÃ©cnica, conhecimento acadÃªmico e evoluÃ§Ã£o contÃ­nua
+                    <br>
+                    aplicados ao desenvolvimento de soluÃ§Ãµes digitais.
+                </p>
+            </div>
+
+            <div class="formacoes-conteudo">
+
+                <div class="formacoes-linha" aria-hidden="true"></div>
+
+
+                <article class="formacao-item">
+                    <div class="formacao-marcador" aria-hidden="true"></div>
+
+                    <div class="formacao-topo">
+                        <span class="formacao-periodo">2024 â€” Em andamento</span>
+                    </div>
+
+                    <h3>Engenharia de Software</h3>
+
+                    <p class="formacao-local">
+                        UNINTER
+                    </p>
+
+                    <p class="formacao-descricao">
+                        GraduaÃ§Ã£o em andamento, com estudos em desenvolvimento de software, engenharia de requisitos, arquitetura de sistemas e qualidade de software.
+                    </p>
+
+                    <div class="formacao-tags">
+                        <span>GraduaÃ§Ã£o</span>
+                        <span>Em andamento</span>
+                    </div>
+                </article>
+
+                <article class="formacao-item">
+                    <div class="formacao-marcador" aria-hidden="true"></div>
+
+                    <div class="formacao-topo">
+                        <span class="formacao-periodo">MarÃ§o â€” Setembro de 2026</span>
+                    </div>
+
+                    <h3>ProgramaÃ§Ã£o em Python</h3>
+
+                    <p class="formacao-local">SENAC</p>
+
+                    <p class="formacao-descricao">
+                        FormaÃ§Ã£o em lÃ³gica de programaÃ§Ã£o, fundamentos da linguagem Python e desenvolvimento de aplicaÃ§Ãµes.
+                    </p>
+
+                    <div class="formacao-tags">
+                        <span>Curso concluÃ­do</span>
+                        <span>Python</span>
+                    </div>
+                </article>
+
+                <article class="formacao-item">
+                    <div class="formacao-marcador" aria-hidden="true"></div>
+
+                    <div class="formacao-topo">
+                        <span class="formacao-periodo">2023 â€” 2024</span>
+                    </div>
+
+                    <h3>Programador Front-end</h3>
+
+                    <p class="formacao-local">Firjan SENAI Â· NiterÃ³i</p>
+
+                    <p class="formacao-descricao">
+                        FormaÃ§Ã£o profissional em HTML, CSS, JavaScript, desenvolvimento responsivo e construÃ§Ã£o de interfaces web.
+                    </p>
+
+                    <div class="formacao-tags">
+                        <span>FormaÃ§Ã£o profissional</span>
+                        <span>Front-end</span>
+                    </div>
+                </article>
+
+
+
+            </div>
+
+        </section>
+
+        <!-- FIM DAS FORMAÃ‡Ã•ES E IDIOMAS -->
+
+
+<!-- PERGUNTAS FREQUENTES -->
+
+<section id="faq" class="secao" aria-labelledby="faq-titulo">
+
+    <!-- CABEÃ‡ALHO -->
+
+    <div class="faq-cabecalho">
+
+        <span class="faq-rotulo">
+            Esclarecendo suas dÃºvidas
+        </span>
+
+        <h2 id="faq-titulo">
+            Perguntas <span>frequentes.</span>
+        </h2>
+
+        <p>
+            Tudo o que vocÃª precisa saber antes de iniciar seu projeto.
+        </p>
+
+    </div>
+
+
+    <!-- PERGUNTAS E RESPOSTAS -->
+
+    <div class="faq-lista">
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                Quanto custa desenvolver um site profissional?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    O investimento depende da complexidade, das
+                    funcionalidades e dos objetivos do projeto.
+                    Cada orÃ§amento Ã© elaborado de forma personalizada,
+                    considerando as necessidades do seu negÃ³cio.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                Quanto tempo leva para criar um site?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    O prazo varia de acordo com o escopo do projeto,
+                    a disponibilidade dos materiais e as etapas de
+                    aprovaÃ§Ã£o. O cronograma Ã© definido antes do
+                    inÃ­cio do desenvolvimento.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                O site funciona em celulares?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    Sim. Os sites sÃ£o desenvolvidos com foco em
+                    responsividade, adaptando-se a computadores,
+                    tablets e smartphones.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                VocÃª desenvolve sites para clÃ­nicas e consultÃ³rios?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    Sim. Desenvolvo sites personalizados para clÃ­nicas,
+                    consultÃ³rios odontolÃ³gicos, profissionais da saÃºde,
+                    nutricionistas, escritÃ³rios e empresas de diferentes
+                    segmentos.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                O site serÃ¡ otimizado para o Google?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    Sim. O desenvolvimento considera fundamentos de
+                    SEO tÃ©cnico, incluindo estrutura semÃ¢ntica,
+                    desempenho, metadados e responsividade.
+                    Essas prÃ¡ticas favorecem a indexaÃ§Ã£o, mas nÃ£o
+                    garantem posiÃ§Ãµes especÃ­ficas nos resultados
+                    de pesquisa.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                JÃ¡ tenho um site. Posso contratar uma modernizaÃ§Ã£o?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    Sim. O serviÃ§o de redesign permite modernizar
+                    sites existentes, melhorando sua identidade visual,
+                    estrutura, usabilidade e desempenho.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                O atendimento Ã© apenas no Rio de Janeiro?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    NÃ£o. O atendimento pode ser realizado remotamente,
+                    permitindo o desenvolvimento de projetos para
+                    clientes de outras cidades e regiÃµes do Brasil.
+                </p>
+            </div>
+
+        </details>
+
+
+        <details class="faq-item" name="perguntas-frequentes">
+
+            <summary>
+                Hospedagem e domÃ­nio estÃ£o inclusos?
+            </summary>
+
+            <div class="faq-resposta">
+                <p>
+                    Os custos de hospedagem e domÃ­nio sÃ£o apresentados
+                    separadamente no orÃ§amento. TambÃ©m ofereÃ§o orientaÃ§Ã£o
+                    para a contrataÃ§Ã£o e configuraÃ§Ã£o desses serviÃ§os,
+                    garantindo que o cliente tenha controle sobre
+                    seus recursos digitais.
+                </p>
+            </div>
+
+        </details>
+
+    </div>
+
+
+    <!-- CONTATO -->
+
+    <div class="faq-rodape">
+
+        <p>Ainda tem alguma dÃºvida?</p>
+
+        <a href="#section-formulario">
+            Vamos conversar
+            <span aria-hidden="true">â†—</span>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FIM DAS PERGUNTAS FREQUENTES -->
+
+
+
+
+        <!-- CONTATO -->
+
+        <section id="section-formulario"
+                class="secao contato"
+                aria-labelledby="contato-titulo">
+
+            <div class="contato-container">
+
+                <!-- APRESENTAÃ‡ÃƒO -->
+
+                <div class="contato-conteudo">
+
+                    <div class="contato-rotulo">
+
+                        <span class="contato-ponto"
+                            aria-hidden="true"></span>
+
+                        05 / Vamos conversar
+
+                    </div>
+
+                    <h2 id="contato-titulo">
+
+                        Seu prÃ³ximo projeto
+                        <span>comeÃ§a aqui.</span>
+
+                    </h2>
+
+                    <p class="contato-descricao">
+
+                        Quer criar um site profissional, modernizar sua presenÃ§a digital ou desenvolver uma soluÃ§Ã£o personalizada para seu negÃ³cio?
+
+                    </p>
+
+                    <div class="contato-disponibilidade">
+
+                        <span class="disponibilidade-ponto"
+                            aria-hidden="true"></span>
+
+                        Conte-me sobre sua ideia. Vamos encontrar a soluÃ§Ã£o mais adequada para seus objetivos.
+
+                    </div>
+
+                </div>
+
+
+                <!-- CANAIS DE CONTATO -->
+
+                <div class="contato-acoes">
+
+                    <a href="https://wa.me/5521987881819"
+                    class="contato-whatsapp"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-whatsapp"
+                        aria-hidden="true"></i>
+
+                        Conversar no WhatsApp
+
+                        <span aria-hidden="true">â†—</span>
+
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/thiagoaugustx/"
+                    class="contato-linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-linkedin"
+                        aria-hidden="true"></i>
+
+                        Conectar no LinkedIn
+
+                        <span aria-hidden="true">â†—</span>
+
+                    </a>
+
+                    <p class="contato-observacao">
+
+                        Projetos comerciais Â· Oportunidades profissionais
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FIM DO CONTATO -->
+
+
+        </main>
+
+
+        <!-- RODAPÃ‰ -->
+
+        <footer id="rodape">
+
+            <div class="rodape-container">
+
+                <a href="#banner-principal" class="meu-nome">
+                    thiagoaugusto.
+                </a>
+
+                <p class="rodape-assinatura">
+                    Design com intenÃ§Ã£o. CÃ³digo com cuidado.
+                </p>
+
+                <p class="rodape-descricao">
+                    CriaÃ§Ã£o de sites profissionais e desenvolvimento web.
+                </p>
+
+                <p class="rodape-localizacao">
+                    SÃ£o GonÃ§alo, RJ Â· Atendimento nacional
+                </p>
+
+
+                <!-- REDES SOCIAIS -->
+
+                <div class="logos-redes">
+
+                    <a class="redes"
+                    href="https://www.instagram.com/thiagoaugustx/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram">
+
+                        <i class="fa-brands fa-instagram"
+                        aria-hidden="true"></i>
+
+                    </a>
+
+                    <a class="redes"
+                    href="https://www.linkedin.com/in/thiagoaugustx/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin"
+                        aria-hidden="true"></i>
+
+                    </a>
+
+                    <a class="redes"
+                    href="https://github.com/thiagoaugustx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub">
+
+                        <i class="fa-brands fa-github"
+                        aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+
+                <!-- INFORMAÃ‡Ã•ES LEGAIS -->
+
+                <div class="rodape-inferior">
+
+                    <a href="politica-de-privacidade.html">
+                        PolÃ­tica de Privacidade
+                    </a>
+
+                    <small>
+                        &copy; <span id="ano-atual">2026</span>
+                        Thiago Augusto â€” Desenvolvimento Web.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+        <!-- FIM DO RODAPÃ‰ -->
+
+
+
+
+<!-- WHATSAPP -->
+
+<a class="bt-whatsApp"
+   href="https://wa.me/5521987881819?text=OlÃ¡!%20Gostaria%20de%20mais%20informaÃ§Ãµes%20sobre%20os%20seus%20serviÃ§os."
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Conversar pelo WhatsApp">
+
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+
+</a>
+
+<!-- FIM DO WHATSAPP -->
+</body>
+</html>

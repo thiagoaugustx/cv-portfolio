@@ -713,12 +713,6 @@ if (tecnologiasTrack && tecnologiasControle) {
 }
 
 // FIM DO CARROSSEL DE TECNOLOGIAS
-
-<details name="perguntas-frequentes">
-    <summary>Pergunta</summary>
-    <p>Resposta</p>
-</details>
-
 // ANO AUTOMÁTICO DO RODAPÉ
 
 const anoAtual = document.getElementById('ano-atual');
