@@ -1,4 +1,3 @@
-
 // MENU MOBILE
 
 const nav = document.getElementById('navMobile');
@@ -156,8 +155,8 @@ function moverHeroCard(event) {
 
     // Intensidade da rotação
 
-    const rotateX = (0.5 - mouseY) * 24;
-    const rotateY = (mouseX - 0.5) * 28;
+    const rotateX = (0.5 - mouseY) * 12;
+    const rotateY = (mouseX - 0.5) * 16;
 
 
     // Atualiza a animação conforme os quadros do navegador
@@ -722,3 +721,164 @@ if (anoAtual) {
 }
 
 // FIM DO ANO AUTOMÁTICO
+
+// SERVIÇOS — ABAS INTERATIVAS
+
+(() => {
+    const section = document.querySelector('#servicos.servicos-explorer');
+
+    if (!section) return;
+
+    const layout = section.querySelector('.sx-layout');
+    const tablist = section.querySelector('.sx-tabs');
+
+    const tabs = Array.from(
+        tablist?.querySelectorAll('button') || []
+    );
+
+    const panels = tabs.map(
+        tab => document.getElementById(tab.dataset.panel)
+    );
+
+    if (
+        !layout ||
+        !tablist ||
+        !tabs.length ||
+        panels.some(panel => !panel || !section.contains(panel))
+    ) return;
+
+    // ACESSIBILIDADE
+
+    tablist.setAttribute('role', 'tablist');
+    tablist.setAttribute(
+        'aria-label',
+        'Serviços de desenvolvimento web'
+    );
+
+    const orientation = window.matchMedia('(min-width: 992px)');
+
+    const updateOrientation = () => {
+        tablist.setAttribute(
+            'aria-orientation',
+            orientation.matches ? 'vertical' : 'horizontal'
+        );
+    };
+
+    updateOrientation();
+
+    orientation.addEventListener('change', updateOrientation);
+
+    tabs.forEach((tab, index) => {
+
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panels[index].id);
+
+        panels[index].setAttribute('role', 'tabpanel');
+        panels[index].setAttribute('aria-labelledby', tab.id);
+        panels[index].tabIndex = 0;
+
+    });
+
+    // CONTROLE DO SERVIÇO ATIVO
+
+    let active = -1;
+
+    function activate(index, focus = false) {
+
+        if (index !== active) {
+
+            tabs.forEach((tab, i) => {
+
+                const selected = i === index;
+
+                tab.setAttribute(
+                    'aria-selected',
+                    String(selected)
+                );
+
+                tab.tabIndex = selected ? 0 : -1;
+
+                panels[i].hidden = !selected;
+                panels[i].classList.remove('sx-enter');
+
+            });
+
+            // ANIMAÇÃO DE TRANSIÇÃO
+
+            if (active !== -1) {
+                panels[index].classList.add('sx-enter');
+            }
+
+            active = index;
+
+        }
+
+        if (focus) {
+            tabs[index].focus();
+        }
+
+    }
+
+    // INTERAÇÕES E NAVEGAÇÃO POR TECLADO
+
+    tabs.forEach((tab, i) => {
+
+        tab.addEventListener('click', () => activate(i));
+
+        tab.addEventListener('keydown', event => {
+
+            let next;
+
+            switch (event.key) {
+
+                case 'ArrowDown':
+                    if (orientation.matches) next = i + 1;
+                    break;
+
+                case 'ArrowUp':
+                    if (orientation.matches) next = i - 1;
+                    break;
+
+                case 'ArrowRight':
+                    if (!orientation.matches) next = i + 1;
+                    break;
+
+                case 'ArrowLeft':
+                    if (!orientation.matches) next = i - 1;
+                    break;
+
+                case 'Home':
+                    next = 0;
+                    break;
+
+                case 'End':
+                    next = tabs.length - 1;
+                    break;
+
+                default:
+                    return;
+
+            }
+
+            if (next === undefined) return;
+
+            event.preventDefault();
+
+            activate(
+                (next + tabs.length) % tabs.length,
+                true
+            );
+
+        });
+
+    });
+
+    // INICIALIZAÇÃO
+
+    activate(0);
+
+    layout.classList.add('is-ready');
+
+})();
+
+// FIM DOS SERVIÇOS
