@@ -1,0 +1,92 @@
+[
+  {
+    "width": 360,
+    "height": 800,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 992,
+    "height": 768,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 1199,
+    "height": 800,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 1200,
+    "height": 800,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  },
+  {
+    "width": 1440,
+    "height": 400,
+    "8_anchor_links": true,
+    "progress": true,
+    "menu": true,
+    "horizontal_overflow": false,
+    "js_errors": []
+  }
+]

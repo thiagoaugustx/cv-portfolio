@@ -1,105 +1,609 @@
-// MENU MOBILE
+// CINEMATIC BRAND REVEAL — abertura única por sessão
+(() => {
+    const root = document.documentElement;
+    const intro = document.querySelector('.brand-intro');
+    if (!root.classList.contains('brand-intro-pending')) return;
 
-const nav = document.getElementById('navMobile');
-const menuBtn = document.querySelector('.menu-btn');
-const desktop = window.matchMedia('(min-width: 992px)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let releaseTimer = 0;
+    let finishTimer = 0;
+    let finished = false;
+
+    function liberarSite() {
+        if (intro) intro.dataset.finished = 'true';
+        root.classList.remove('brand-intro-lock');
+    }
+
+    function finalizar() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(releaseTimer);
+        clearTimeout(finishTimer);
+        liberarSite();
+        root.classList.remove('brand-intro-pending', 'brand-intro-playing');
+        root.classList.add('brand-intro-complete');
+        document.removeEventListener('keydown', atalhos, true);
+        document.removeEventListener('focusin', finalizar, true);
+        document.removeEventListener('visibilitychange', visibilidade);
+        reduced.removeEventListener('change', preferencia);
+        intro?.removeEventListener('animationend', fimAbertura);
+        window.removeEventListener('pageshow', restaurar);
+    }
+
+    function atalhos(event) {
+        // Não impede Tab/Escape: apenas revela a interface imediatamente.
+        if (event.key === 'Tab' || event.key === 'Escape') finalizar();
+    }
+
+    function visibilidade() { if (document.hidden) finalizar(); }
+    function preferencia(event) { if (event.matches) finalizar(); }
+    function restaurar(event) { if (event.persisted) finalizar(); }
+    function fimAbertura(event) {
+        if (event.target === intro && event.animationName === 'brandIntroExit') liberarSite();
+    }
+
+    if (!intro || reduced.matches || document.hidden) {
+        finalizar();
+        return;
+    }
+
+    document.addEventListener('keydown', atalhos, true);
+    document.addEventListener('focusin', finalizar, true);
+    document.addEventListener('visibilitychange', visibilidade);
+    reduced.addEventListener('change', preferencia);
+    intro.addEventListener('animationend', fimAbertura);
+    window.addEventListener('pageshow', restaurar);
+
+    // Uma única mudança de estado inicia todas as animações em sincronia.
+    // Não aguarda imagens externas nem o evento load da página.
+    requestAnimationFrame(() => {
+        if (finished || !root.classList.contains('brand-intro-pending')) {
+            finalizar();
+            return;
+        }
+        try { sessionStorage.setItem('brand-intro-v1', '1'); } catch (_) {}
+        root.classList.replace('brand-intro-pending', 'brand-intro-playing');
+        releaseTimer = setTimeout(liberarSite, 1500);
+        finishTimer = setTimeout(finalizar, 2800);
+    });
+})();
+// FIM DO CINEMATIC BRAND REVEAL
+
+// LIVING INDEX — menu responsivo, Scrollspy e progresso
+(() => {
+    const header = document.querySelector('.living-header');
+    const nav = document.getElementById('navMobile');
+    const menuBtn = header?.querySelector('.menu-btn');
+    if (!header || !nav || !menuBtn) return;
+
+    const desktop = window.matchMedia('(min-width: 1200px)');
+    const links = [...nav.querySelectorAll('.li-link')];
+    const items = links.map(link => ({
+        link,
+        section: document.getElementById(link.hash.slice(1))
+    })).filter(item => item.section);
+    const progress = nav.querySelector('.li-progress');
+    const percent = document.getElementById('li-percent');
+    const fill = document.getElementById('li-progress-fill');
+    const menuText = menuBtn.querySelector('.li-menu-text');
+    const menuIcon = menuBtn.querySelector('.li-menu-icon');
+    let frame = 0;
+    let current = null;
+    let previousPercent = -1;
+
+    // Sem JavaScript, todos os links continuam acessíveis no HTML.
+    header.classList.add('li-enhanced');
+    if (progress) progress.hidden = false;
+
+    function setMenu(open, restoreFocus = false) {
+        nav.classList.toggle('active', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Fechar índice' : 'Abrir índice');
+        menuText.textContent = open ? 'Fechar' : 'Explorar';
+        menuIcon.textContent = open ? '✕' : '☰';
+        if (restoreFocus) menuBtn.focus();
+    }
+
+    menuBtn.addEventListener('click', () => {
+        setMenu(!nav.classList.contains('active'));
+    });
+
+    nav.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (desktop.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            const target = document.getElementById(link.hash.slice(1));
+            setMenu(false);
+            if (target) {
+                // Mantém a navegação nativa por âncoras e leva o foco ao destino.
+                if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+            }
+        });
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !desktop.matches && nav.classList.contains('active')) {
+            setMenu(false, true);
+        }
+    });
+    document.addEventListener('pointerdown', event => {
+        if (!desktop.matches && nav.classList.contains('active') && !header.contains(event.target)) {
+            setMenu(false, nav.contains(document.activeElement));
+        }
+    });
+    header.addEventListener('focusout', event => {
+        if (!desktop.matches && nav.classList.contains('active') && event.relatedTarget && !header.contains(event.relatedTarget)) {
+            setMenu(false);
+        }
+    });
+    desktop.addEventListener('change', () => {
+        const focusInNav = nav.contains(document.activeElement);
+        const focusOnButton = document.activeElement === menuBtn;
+        setMenu(false, !desktop.matches && focusInNav);
+        if (desktop.matches && focusOnButton) (current?.link || links[0])?.focus();
+        schedule();
+    });
+
+    function update() {
+        frame = 0;
+        const scrollY = Math.max(0, window.scrollY);
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = maxScroll > 0 ? Math.min(1, scrollY / maxScroll) : 0;
+        const percentage = Math.round(ratio * 100);
+        if (fill) fill.style.transform = `scaleX(${ratio})`;
+        if (percent && percentage !== previousPercent) {
+            percent.textContent = `${String(percentage).padStart(2, '0')}%`;
+            previousPercent = percentage;
+        }
+
+        // A linha de leitura acompanha o deslocamento das âncoras no CSS.
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        let active = items[0];
+        for (const item of items) {
+            if (item.section.getBoundingClientRect().top <= offset + 12) active = item;
+        }
+        if (maxScroll > 0 && scrollY >= maxScroll - 2) active = items.at(-1);
+        if (active && active !== current) {
+            links.forEach(link => link.removeAttribute('aria-current'));
+            active.link.setAttribute('aria-current', 'location');
+            current = active;
+        }
+    }
+    function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    window.addEventListener('hashchange', schedule);
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(document.body);
+    }
+    update();
+})();
 
 
-function closeMenu() {
+// ==================================================
+// ADAPTIVE BRAND MIGRATION — DESKTOP / FLIP
+// ==================================================
 
-    if (!nav || !menuBtn) return;
+(() => {
 
-    nav.classList.remove('active');
+    const header = document.querySelector('.living-header');
 
-    menuBtn.textContent = '☰';
+    const original = header?.querySelector(':scope > .meu-nome');
 
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Abrir menu');
+    const dock = header?.querySelector('.li-brand-dock');
 
-}
+    if (!original || !dock) return;
+
+    const desktop = matchMedia('(min-width: 1200px)');
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const root = document.documentElement;
 
 
-function toggleMenu() {
+    // CONFIGURAÇÃO DA ANIMAÇÃO
 
-    if (!nav || !menuBtn) return;
+    const DURACAO = 900;
 
-    if (nav.classList.contains('active')) {
 
-        closeMenu();
+    // ESTADOS DA MIGRAÇÃO
 
-    } else {
+    let docked = false;
+    let initialized = false;
+    let frame = 0;
+    let flight = null;
+    let animation = null;
 
-        nav.classList.add('active');
 
-        menuBtn.textContent = '✕';
+    // FINALIZA A ANIMAÇÃO
 
-        menuBtn.setAttribute('aria-expanded', 'true');
-        menuBtn.setAttribute('aria-label', 'Fechar menu');
+    function finish() {
+
+        if (animation) {
+
+            animation.onfinish = null;
+            animation.cancel();
+            animation = null;
+
+        }
+
+        flight?.remove();
+
+        flight = null;
+
+        header.classList.remove('li-brand-in-flight');
 
     }
 
-}
+
+    // MOVIMENTA A IDENTIDADE VISUAL
+
+    function move(next, animate) {
+
+        const source = docked ? dock : original;
+
+        const target = next ? dock : original;
+
+        const first = (flight || source).getBoundingClientRect();
+
+        const focused = document.activeElement === source;
+
+        const keyboardFocus =
+            focused && source.matches(':focus-visible');
+
+        finish();
 
 
-if (nav && menuBtn) {
+        // ATUALIZA A POSIÇÃO DA MARCA
 
-    menuBtn.addEventListener('click', toggleMenu);
+        docked = next;
+
+        header.classList.toggle('li-brand-docked', next);
+
+        original.inert = next;
+
+        dock.inert = !next;
+
+        if (focused) {
+
+            target.focus({ preventScroll: true });
+
+        }
 
 
-    // Fecha o menu ao clicar em um link
+        // ACESSIBILIDADE E MOVIMENTO REDUZIDO
 
-    nav.querySelectorAll('a').forEach(link => {
+        if (
+            !animate ||
+            keyboardFocus ||
+            reduced.matches ||
+            document.hidden
+        ) return;
 
-        link.addEventListener('click', closeMenu);
+
+        // CAPTURA AS DIMENSÕES
+
+        const last = target.getBoundingClientRect();
+
+        const base = original.getBoundingClientRect();
+
+        if (
+            !base.width ||
+            !first.width ||
+            !last.width ||
+            !last.height
+        ) return;
+
+
+        // GARANTE QUE A ORIGEM PERMANEÇA VISÍVEL
+
+        const startX = Math.max(
+            0,
+            Math.min(first.left, innerWidth - first.width)
+        );
+
+        const startY = Math.max(
+            8,
+            Math.min(first.top, innerHeight - first.height)
+        );
+
+        if (
+            last.bottom < 0 ||
+            last.top > innerHeight
+        ) return;
+
+
+        // CRIA A REPRESENTAÇÃO VISUAL TEMPORÁRIA
+
+        const visual = document.createElement('span');
+
+        visual.className = 'meu-nome li-brand-flight';
+
+        visual.textContent = original.textContent;
+
+        visual.setAttribute('aria-hidden', 'true');
+
+        visual.inert = true;
+
+        const style = getComputedStyle(original);
+
+        Object.assign(visual.style, {
+
+            width: `${base.width}px`,
+
+            fontFamily: style.fontFamily,
+
+            fontSize: style.fontSize,
+
+            fontWeight: style.fontWeight,
+
+            letterSpacing: style.letterSpacing,
+
+            lineHeight: style.lineHeight
+
+        });
+
+        document.body.appendChild(visual);
+
+
+        // VERIFICA SUPORTE À WEB ANIMATIONS API
+
+        if (typeof visual.animate !== 'function') {
+
+            visual.remove();
+
+            return;
+
+        }
+
+        flight = visual;
+
+        header.classList.add('li-brand-in-flight');
+
+
+        // EXECUTA A ANIMAÇÃO FLIP
+
+        animation = visual.animate([
+
+            {
+                transform: `
+                    translate(${startX}px, ${startY}px)
+                    scale(${first.width / base.width})
+                `
+            },
+
+            {
+                transform: `
+                    translate(${last.left}px, ${last.top}px)
+                    scale(${last.width / base.width})
+                `
+            }
+
+        ], {
+
+            duration: DURACAO,
+
+            easing: 'cubic-bezier(.16, 1, .3, 1)',
+
+            fill: 'both'
+
+        });
+
+        animation.onfinish = finish;
+
+    }
+
+
+    // ATUALIZA A POSIÇÃO CONFORME A ROLAGEM
+
+    function update() {
+
+        frame = 0;
+
+
+        // PRESERVA A NAVEGAÇÃO MOBILE
+
+        if (!desktop.matches) {
+
+            finish();
+
+            const focused =
+                document.activeElement === dock;
+
+            docked = false;
+
+            initialized = false;
+
+            header.classList.remove(
+                'li-brand-enabled',
+                'li-brand-docked'
+            );
+
+            original.inert = false;
+
+            dock.inert = true;
+
+            if (focused) {
+
+                original.focus({
+                    preventScroll: true
+                });
+
+            }
+
+            return;
+
+        }
+
+        header.classList.add('li-brand-enabled');
+
+
+        // AGUARDA A ABERTURA CINEMATOGRÁFICA
+
+        if (
+            root.classList.contains('brand-intro-pending') ||
+            root.classList.contains('brand-intro-playing')
+        ) return;
+
+
+        // LIMITE DE ROLAGEM PARA MIGRAÇÃO
+        // Evita alternâncias próximas ao cabeçalho.
+
+        const limite = Math.max(
+            32,
+            header.offsetHeight - 40
+        );
+
+        const next = docked
+
+            ? window.scrollY > 10
+
+            : window.scrollY >= limite;
+
+
+        // EXECUTA SOMENTE QUANDO NECESSÁRIO
+
+        if (!initialized || next !== docked) {
+
+            move(next, initialized);
+
+            initialized = true;
+
+        }
+
+    }
+
+
+    // OTIMIZAÇÃO COM REQUEST ANIMATION FRAME
+
+    function schedule() {
+
+        if (!frame) {
+
+            frame = requestAnimationFrame(update);
+
+        }
+
+    }
+
+
+    // EVENTO DE ROLAGEM
+
+    window.addEventListener(
+        'scroll',
+        schedule,
+        { passive: true }
+    );
+
+
+    // REDIMENSIONAMENTO DA JANELA
+
+    window.addEventListener('resize', () => {
+
+        finish();
+
+        schedule();
 
     });
 
 
-    // Fecha o menu ao pressionar ESC
+    // RESTAURAÇÃO DA PÁGINA
 
-    document.addEventListener('keydown', event => {
+    window.addEventListener(
+        'pageshow',
+        schedule
+    );
 
-        if (event.key === 'Escape' &&
-            nav.classList.contains('active')) {
 
-            closeMenu();
-            menuBtn.focus();
+    // ALTERAÇÃO DO BREAKPOINT
+
+    desktop.addEventListener(
+        'change',
+        schedule
+    );
+
+
+    // PREFERÊNCIA POR MOVIMENTO REDUZIDO
+
+    reduced.addEventListener('change', () => {
+
+        finish();
+
+        schedule();
+
+    });
+
+
+    // CONTROLE DE VISIBILIDADE DA PÁGINA
+
+    document.addEventListener('visibilitychange', () => {
+
+        if (document.hidden) {
+
+            finish();
+
+        } else {
+
+            schedule();
 
         }
 
     });
 
 
-    // Fecha o menu ao clicar fora da navbar
+    // PRESERVA A NAVEGAÇÃO POR TECLADO
 
-    document.addEventListener('pointerdown', event => {
+    header.addEventListener('focusin', event => {
 
-        if (nav.classList.contains('active') &&
-            event.target instanceof Element &&
-            !event.target.closest('.navbar')) {
+        if (
+            event.target === original ||
+            event.target === dock
+        ) {
 
-            closeMenu();
-
-        }
-
-    });
-
-
-    // Fecha o menu ao retornar para desktop
-
-    desktop.addEventListener('change', event => {
-
-        if (event.matches) {
-
-            closeMenu();
+            finish();
 
         }
 
     });
 
-}
 
-// FIM DO MENU MOBILE
+    // CONTROLE DA ROLAGEM INTERNA DO LIVING INDEX
+
+    dock.closest('nav')?.addEventListener(
+
+        'scroll',
+
+        finish,
+
+        { passive: true }
+
+    );
+
+
+    // SINCRONIZAÇÃO COM A ABERTURA CINEMATOGRÁFICA
+
+    new MutationObserver(schedule).observe(root, {
+
+        attributes: true,
+
+        attributeFilter: ['class']
+
+    });
+
+
+    // INICIALIZAÇÃO
+
+    update();
+
+})();
+
+// FIM DO ADAPTIVE BRAND MIGRATION
+
+// FIM DO LIVING INDEX
 
 
 
@@ -879,6 +1383,12 @@ if (anoAtual) {
 
     layout.classList.add('is-ready');
 
-})();
+    
+
+})()
+
+;
+
+
 
 // FIM DOS SERVIÇOS

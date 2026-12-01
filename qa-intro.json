@@ -1,0 +1,63 @@
+{
+  "method": "Chromium com HTML/CSS/JS incorporados, logo real, outras imagens provisórias, sessionStorage simulado; sem acesso ao site em produção.",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "checks": {
+        "overflow": false,
+        "hero": "1",
+        "card": "1",
+        "anchors": true,
+        "progress": true,
+        "seen": true
+      },
+      "js_errors": []
+    },
+    {
+      "width": 1200,
+      "height": 800,
+      "passed": true,
+      "checks": {
+        "overflow": false,
+        "hero": "1",
+        "card": "1",
+        "anchors": true,
+        "progress": true,
+        "seen": true
+      },
+      "js_errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "passed": true,
+      "checks": {
+        "overflow": false,
+        "hero": "1",
+        "card": "1",
+        "anchors": true,
+        "progress": true,
+        "seen": true
+      },
+      "js_errors": []
+    },
+    {
+      "scenario": "session-already-seen",
+      "passed": true
+    },
+    {
+      "scenario": "reduced-motion",
+      "passed": true
+    },
+    {
+      "scenario": "keyboard",
+      "passed": true
+    },
+    {
+      "scenario": "missing-main-script",
+      "passed": true
+    }
+  ]
+}

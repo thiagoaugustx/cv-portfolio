@@ -75,6 +75,31 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <!-- CINEMATIC BRAND REVEAL — inicialização antes da primeira pintura -->
+    <script>
+        (() => {
+            const root = document.documentElement;
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                document.hidden || (location.hash && location.hash !== '#inicio')) return;
+            try {
+                if (sessionStorage.getItem('brand-intro-v1')) {
+                    root.classList.add('brand-intro-complete');
+                    return;
+                }
+            } catch (_) { return; }
+
+            root.classList.add('brand-intro-pending', 'brand-intro-lock');
+
+            // Se o script principal falhar ou demorar, libera o site.
+            setTimeout(() => {
+                if (root.classList.contains('brand-intro-pending')) {
+                    root.classList.remove('brand-intro-pending', 'brand-intro-lock');
+                    root.classList.add('brand-intro-complete');
+                }
+            }, 2500);
+        })();
+    </script>
+
     <!-- Estilos -->
     <link rel="stylesheet" href="./style.css">
 
@@ -95,53 +120,84 @@
     </script>
 </head>
 
-<body>
+<body id="inicio">
+
+    <!-- CINEMATIC BRAND REVEAL -->
+    <div class="brand-intro" aria-hidden="true" hidden>
+        <div class="brand-intro-content">
+            <img class="brand-intro-logo"
+                 src="imgs/logo-principal.png"
+                 alt="" width="2048" height="846"
+                 fetchpriority="high" loading="eager">
+            <div class="brand-intro-line"></div>
+        </div>
+    </div>
+    <!-- FIM DO CINEMATIC BRAND REVEAL -->
+
 
     <a class="pular-conteudo" href="#banner-principal">
         Pular para o conteúdo
     </a>
 
 
-    <!-- NAVBAR -->
+    <!-- LIVING INDEX — NAVEGAÇÃO -->
+    <header class="navbar living-header">
+        <a href="#inicio" class="meu-nome">thiagoaugusto.</a>
 
-    <header class="navbar">
-
-        <a href="#banner-principal" class="meu-nome">
-            thiagoaugusto.
-        </a>
-
-        <nav class="nav-desktop" id="navMobile" aria-label="Navegação principal">
-
-            <ul>
-                <li><a href="#portfolio">Projetos</a></li>
-                <li><a href="#sobre-mim">Sobre mim</a></li>
-                <li><a href="#formacoes">Formação</a></li>
-
-                <li class="contato-mobile">
-                    <a href="#section-formulario">
-                        Vamos conversar ↗
-                    </a>
-                </li>
-            </ul>
-
-        </nav>
-
-        <a href="#section-formulario" class="button-contato">
-            Vamos conversar
-            <span aria-hidden="true">↗</span>
-        </a>
-
-        <button class="menu-btn"
-                type="button"
-                aria-label="Abrir menu"
-                aria-controls="navMobile"
-                aria-expanded="false">
-            ☰
+        <button class="menu-btn" type="button" aria-label="Abrir índice"
+                aria-controls="navMobile" aria-expanded="false">
+            <span class="li-menu-text">Explorar</span>
+            <span class="li-menu-icon" aria-hidden="true">☰</span>
         </button>
 
-    </header>
+        <nav class="nav-desktop living-index" id="navMobile" aria-label="Navegação principal">
+            <a href="#inicio" class="meu-nome li-brand-dock" inert>
+                thiagoaugusto.
+            </a>
+            <div class="li-index-head">
+                <span>Navegue por aqui!</span>
+                <span class="li-count">🌐</span>
+            </div>
+            <ul class="li-links">
+                <li><a href="#inicio" class="li-link" aria-current="location">
+                    <span class="li-number" aria-hidden="true">01</span>
+                    <span>Início</span>
+                </a></li>
 
-    <!-- FIM DA NAVBAR -->
+                <li><a href="#tecnologias" class="li-link">
+                    <span class="li-number" aria-hidden="true">02</span>
+                    <span>Serviços</span>
+                </a></li>
+                <li><a href="#portfolio" class="li-link">
+                    <span class="li-number" aria-hidden="true">03</span>
+                    <span>Projetos</span>
+                </a></li>
+                <li><a href="#sobre-mim" class="li-link">
+                    <span class="li-number" aria-hidden="true">04</span>
+                    <span>Sobre mim</span>
+                </a></li>
+                <li><a href="#formacoes" class="li-link">
+                    <span class="li-number" aria-hidden="true">05</span>
+                    <span>Formação</span>
+                </a></li>
+                <li><a href="#faq" class="li-link">
+                    <span class="li-number" aria-hidden="true">06</span>
+                    <span>FAQ</span>
+                </a></li>
+                <li><a href="#section-formulario" class="li-link">
+                    <span class="li-number" aria-hidden="true">07</span>
+                    <span>Contato</span>
+                </a></li>
+            </ul>
+            <div class="li-progress" hidden aria-hidden="true">
+                <div class="li-progress-caption"><span>Progresso</span><span id="li-percent">00%</span></div>
+                <div class="li-progress-track"><span id="li-progress-fill"></span></div>
+            </div>
+            <a href="#section-formulario" class="li-cta">Vamos conversar <span aria-hidden="true">↗</span></a>
+            <div class="li-signature"></div>
+        </nav>
+    </header>
+    <!-- FIM DO LIVING INDEX -->
 
 
     <main>
@@ -300,7 +356,7 @@
 
         <!-- FAIXA DE TECNOLOGIAS -->
 
-        <section class="faixa-tecnologias"
+        <section id="tecnologias" class="faixa-tecnologias"
                 aria-labelledby="tecnologias-titulo">
 
             <div class="faixa-tecnologias-conteudo">
@@ -364,14 +420,14 @@
 
         <!-- SERVIÇOS -->
         <section id="servicos" class="secao servicos-explorer" aria-labelledby="servicos-titulo">
-            <header class="sx-header">
-                <div>
-                    <span class="sx-kicker">Desenvolvimento web &amp; soluções digitais</span>
-                    <h2 id="servicos-titulo">O que posso fazer <span>pelo seu negócio.</span></h2>
-                </div>
-                <p class="sx-intro">Do primeiro site à próxima evolução, com atendimento direto de quem desenvolve.</p>
-            </header>
             <div class="sx-layout">
+                <header class="sx-header">
+                    <div>
+                        <span class="sx-kicker">Desenvolvimento web &amp; soluções digitais</span>
+                        <h2 id="servicos-titulo">O que posso fazer <br><span>pelo seu negócio.</span></h2>
+                    </div>
+                </header>
+
                 <div class="sx-tabs">
                     <button type="button" class="sx-tab" id="sx-tab-institucional" data-panel="sx-panel-institucional">
                         <span class="sx-num" aria-hidden="true">01</span><span class="sx-tab-name">Sites institucionais</span><span class="sx-arrow" aria-hidden="true">↗</span>
@@ -401,8 +457,8 @@
                     <article class="sx-panel" id="sx-panel-landing">
                         <div>
                             <span class="sx-eyebrow">Landing pages</span>
-                            <h3>Menos distrações. Mais ação.</h3>
-                            <p>Páginas focadas em uma oferta, com comunicação objetiva e chamadas para ação que facilitam a geração de contatos.</p>
+                            <h3>Foco em vendas. Mais ação.</h3>
+                            <p>Páginas focadas em <b>vendas, conversão, oferta,</b> com comunicação objetiva e chamadas para ação que facilitam a geração de contatos.</p>
                             <a class="sx-link" href="#section-formulario">Quero uma landing page <span aria-hidden="true">↗</span></a>
                         </div>
                         <svg class="sx-art" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
@@ -434,108 +490,15 @@
                 </div>
             </div>
             <div class="sx-differentials">
-                <strong>Por que trabalhar comigo?</strong>
+                <strong>Diferenciais do meu trabalho:</strong>
                 <ul>
-                    <li>Design personalizado</li>
+                    <li>Design personalizado para cada projeto</li>
                     <li>Responsividade e performance</li>
-                    <li>SEO técnico desde o início</li>
+                    <li>SEO técnico</li>
                 </ul>
             </div>
         </section>
         <!-- FIM DOS SERVIÇOS -->
-
-        <!-- SOBRE MIM -->
-
-        <section id="sobre-mim" class="secao" aria-labelledby="sobre-titulo">
-
-            <!-- TÍTULO DA SEÇÃO -->
-
-            <div id="quem-sou-eu">
-
-                <span class="sobre-rotulo">
-                    Conheça um pouco de quem eu sou!
-                </span>
-
-                <h2 id="sobre-titulo">
-
-                    Visão estratégica.
-                    <br>
-                    Pensamento
-                    <br>
-                    <span>de desenvolvedor.</span>
-
-                </h2>
-
-                <a href="https://www.linkedin.com/in/thiagoaugustx/"
-                class="sobre-assinatura"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                    Veja o meu LinkedIn
-                    <span aria-hidden="true">↗</span>
-
-                </a>
-
-            </div>
-
-
-            <!-- APRESENTAÇÃO PROFISSIONAL -->
-
-            <div id="quem-sou-eu-txt">
-
-                <p class="sobre-introducao">
-
-                    Gosto de entender o que as pessoas precisam
-                    e transformar isso em experiências que fazem sentido.
-
-                </p>
-
-                <p>
-
-                    Acredito que um bom site vai além da aparência. Ele precisa comunicar valor, transmitir confiança e proporcionar uma experiência que faça sentido para o público.
-
-                    Sou desenvolvedor web e graduando em Engenharia de Software pela UNINTER, com formação em Programação Front-end pelo SENAI e Programação em Python pelo SENAC.
-
-                </p>
-
-                <p>
-
-                    Atuo no desenvolvimento de sites profissionais e interfaces personalizadas, unindo design responsivo, usabilidade, tecnologia e boas práticas de desenvolvimento.
-
-                    Minha experiência com comunicação digital também me permite compreender cada projeto de forma estratégica, considerando não apenas o código, mas os objetivos, o posicionamento e as necessidades de cada negócio.
-
-                </p>
-
-
-                <!-- TECNOLOGIAS E COMPETÊNCIAS -->
-
-                <ul class="sobre-tecnologias"
-                    aria-label="Tecnologias e competências">
-
-                    <li>Desenvolvimento Web</li>
-
-                    <li>Design Responsivo</li>
-
-                    <li>UI/UX</li>
-
-                    <li>Integrações</li>
-
-                    <li>SEO</li>
-
-                    <li>Performance</li>
-
-                    <li>Prototipação</li>
-
-                    <li>Versionamento de Código</li>
-
-                </ul>
-
-            </div>
-
-        </section>
-
-        <!-- FIM DO SOBRE MIM -->
-
 
         <!-- PORTFÓLIO -->
 
@@ -601,10 +564,10 @@
 
                             </div>
 
-                            <img src="imgs/eletrotecnica-marinelli-site.png"
+                            <a href="https://eletrotecnicamarinelli.com" target="_blank"><img src="imgs/eletrotecnica-marinelli-site.png"
                                 alt="Site institucional da Eletrotécnica Marinelli"
                                 loading="lazy"
-                                decoding="async">
+                                decoding="async"></a>
 
                         </div>
 
@@ -720,10 +683,10 @@
 
                         <div class="portfolio-imagem">
 
-                            <img src="imgs/canela-engenharia-site.png"
+                            <a href="https://canelaengenharia.com.br" target="_blank"><img src="imgs/canela-engenharia-site.png"
                                 alt="Website da Canela Engenharia Elétrica"
                                 loading="lazy"
-                                decoding="async">
+                                decoding="async"></a>
 
                         </div>
 
@@ -795,10 +758,10 @@
 
                         <div class="portfolio-imagem">
 
-                            <img src="imgs/construir-com-aco-site.png"
+                            <a href="https://https://thiagoaugustx.github.io/construir-com-aco/" target="_blank"><img src="imgs/construir-com-aco-site.png"
                                 alt="Landing page do programa de parceria Ferrobran"
                                 loading="lazy"
-                                decoding="async">
+                                decoding="async"></a>
 
                         </div>
 
@@ -834,83 +797,70 @@
                 </article>
 
 
-                <!-- PROJETO 04 - A DEFINIR -->
-                <article class="portfolio-card portfolio-secundario portfolio-pendente">
-                    <div class="portfolio-card-corpo">
-                        <div class="portfolio-conteudo">
-                            <span class="portfolio-categoria">Projeto 04</span>
-                            <h3>Projeto a definir</h3>
-                            <p>Espaço reservado para um novo projeto do portfólio.</p>
-                        </div>
-                        <div class="portfolio-imagem portfolio-placeholder" aria-hidden="true">
-                            <i class="fa-solid fa-image"></i>
-                            <span>Imagem do projeto</span>
-                        </div>
-                    </div>
-                    <div class="portfolio-card-rodape">
-                        <div class="portfolio-meta">A definir</div>
-                    </div>
-                </article>
+                
+            <!-- PROJETO 04 - PROFÊ -->
 
-                <!-- PROJETO 05 - A DEFINIR -->
-                <article class="portfolio-card portfolio-secundario portfolio-pendente">
-                    <div class="portfolio-card-corpo">
-                        <div class="portfolio-conteudo">
-                            <span class="portfolio-categoria">Projeto 05</span>
-                            <h3>Projeto a definir</h3>
-                            <p>Espaço reservado para um novo projeto do portfólio.</p>
-                        </div>
-                        <div class="portfolio-imagem portfolio-placeholder" aria-hidden="true">
-                            <i class="fa-solid fa-image"></i>
-                            <span>Imagem do projeto</span>
-                        </div>
-                    </div>
-                    <div class="portfolio-card-rodape">
-                        <div class="portfolio-meta">A definir</div>
-                    </div>
-                </article>
+            <article class="portfolio-card portfolio-secundario">
 
-                <!-- PROJETO 06 - PROFÊ -->
-                <article class="portfolio-card portfolio-destaque">
-                    <div class="portfolio-badge">
-                        <i class="fa-regular fa-star" aria-hidden="true"></i>
-                        Projeto em destaque
-                    </div>
-                    <div class="portfolio-preview">
-                        <div class="portfolio-browser">
-                            <div class="browser-barra">
-                                <div class="browser-pontos" aria-hidden="true">
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <span class="browser-endereco">Profê — projeto de software</span>
-                            </div>
-                            <!-- Substitua este bloco pela captura real do projeto quando disponível. -->
-                            <div class="portfolio-placeholder portfolio-placeholder-destaque" aria-hidden="true">
-                                <i class="fa-solid fa-code"></i>
-                                <span>Profê</span>
-                                <small>Prévia a adicionar</small>
-                            </div>
-                        </div>
-                    </div>
+                <div class="portfolio-card-corpo">
+
                     <div class="portfolio-conteudo">
+
+                        <span class="portfolio-categoria">
+                            <i class="fa-solid fa-code"
+                            aria-hidden="true"></i>
+
+                            Aplicação web
+                        </span>
+
                         <h3>Profê</h3>
-                        <p>Aplicação web em desenvolvimento para organização de materiais pedagógicos.</p>
-                        <ul class="portfolio-tecnologias" aria-label="Tecnologias utilizadas">
-                            <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li>
+
+                        <p>
+                            Aplicação web para organização
+                            de materiais pedagógicos.
+                        </p>
+
+                        <ul class="portfolio-tecnologias"
+                            aria-label="Tecnologias utilizadas">
+
+                            <li>Python</li>
                             <li>Django</li>
                             <li>SQLite</li>
+
                         </ul>
+
                     </div>
-                    <div class="portfolio-card-rodape">
-                        <div class="portfolio-meta">
-                            <span><i class="fa-solid fa-code" aria-hidden="true"></i> Aplicação web</span>
-                            <span class="portfolio-status portfolio-status-dev">
-                                <span class="status-ponto" aria-hidden="true"></span>
-                                Em desenvolvimento
-                            </span>
-                        </div>
+
+                    <div class="portfolio-imagem portfolio-placeholder"
+                        aria-hidden="true">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        <span>Profê</span>
+
                     </div>
-                </article>
+
+                </div>
+
+                <div class="portfolio-card-rodape">
+
+                    <div class="portfolio-meta">
+
+                        <span class="portfolio-status portfolio-status-dev">
+
+                            <span class="status-ponto"
+                                aria-hidden="true"></span>
+
+                            Em desenvolvimento
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
 
             </div>
 
@@ -940,8 +890,114 @@
         </section>
 
         <!-- FIM DO PORTFÓLIO -->
+        
+        <!-- SOBRE MIM -->
 
-        <!-- FORMAÇÕES E IDIOMAS -->
+        <section id="sobre-mim" class="secao" aria-labelledby="sobre-titulo">
+
+            <!-- FOTOGRAFIA EDITORIAL -->
+
+            <figure class="sobre-fotografia">
+
+                <img
+                    src="imgs/foto-sobre-mim.jpeg"
+                    alt="Retrato profissional de Thiago Augusto"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+            </figure>
+
+            <!-- CONTEÚDO EDITORIAL -->
+
+            <div class="sobre-conteudo">
+
+            <!-- TÍTULO DA SEÇÃO -->
+
+            <div id="quem-sou-eu">
+
+                <span class="sobre-rotulo">
+                    Conheça um pouco de quem eu sou!
+                </span>
+
+                <h2 id="sobre-titulo">
+
+                    Prazer, Thiago.
+                    <br><span>
+                    Visão estratégica.
+                    <br>
+                    Pensamento de desenvolvedor.</span>
+
+                </h2>
+
+                <a href="https://www.linkedin.com/in/thiagoaugustx/"
+                class="sobre-assinatura"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                    Veja o meu LinkedIn
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- APRESENTAÇÃO PROFISSIONAL -->
+
+            <div id="quem-sou-eu-txt">
+
+                <p class="sobre-introducao">
+
+                    Gosto de entender o que as pessoas precisam
+                    e transformar isso em experiências que fazem sentido.
+
+                </p>
+
+                <p>
+
+                    Acredito que um bom site vai além da aparência. Ele precisa comunicar valor, transmitir confiança e proporcionar uma experiência que faça sentido para o público.
+                </p>
+                <p>
+                    Sou desenvolvedor web e graduando em Engenharia de Software, com formação em Programação Front-end pelo SENAI e Programação em Python pelo SENAC.
+
+                </p>
+
+                <p>
+                    Você conversa diretamente com quem desenvolve. Isso aproxima suas ideias das decisões que dão forma ao projeto.
+                </p>
+
+
+                <!-- TECNOLOGIAS E COMPETÊNCIAS -->
+
+                <ul class="sobre-tecnologias"
+                    aria-label="Tecnologias e competências">
+
+                    <li>Desenvolvimento Web</li>
+
+                    <li>Design Responsivo</li>
+
+                    <li>UI/UX</li>
+
+                    <li>Integrações</li>
+
+                    <li>SEO</li>
+
+                    <li>Performance</li>
+
+                    <li>Prototipação</li>
+
+                    <li>Versionamento de Código</li>
+
+                </ul>
+
+            </div>
+        </div>
+        </section>
+
+        <!-- FIM DO SOBRE MIM -->
+
+        <!-- FORMAÇÕES -->
 
         <section id="formacoes" class="secao" aria-labelledby="formacoes-titulo">
 
@@ -1041,191 +1097,137 @@
 
 <!-- PERGUNTAS FREQUENTES -->
 
-<section id="faq" class="secao" aria-labelledby="faq-titulo">
+        <section id="faq" class="secao" aria-labelledby="faq-titulo">
 
-    <!-- CABEÇALHO -->
+            <!-- CABEÇALHO -->
 
-    <div class="faq-cabecalho">
+            <div class="faq-cabecalho">
 
-        <span class="faq-rotulo">
-            Esclarecendo suas dúvidas
-        </span>
+                <span class="faq-rotulo">
+                    Esclarecendo suas dúvidas
+                </span>
 
-        <h2 id="faq-titulo">
-            Perguntas <span>frequentes.</span>
-        </h2>
+                <h2 id="faq-titulo">
+                    Perguntas <span>frequentes.</span>
+                </h2>
 
-        <p>
-            Tudo o que você precisa saber antes de iniciar seu projeto.
-        </p>
-
-    </div>
-
-
-    <!-- PERGUNTAS E RESPOSTAS -->
-
-    <div class="faq-lista">
-
-        <details class="faq-item" name="perguntas-frequentes">
-
-            <summary>
-                Quanto custa desenvolver um site profissional?
-            </summary>
-
-            <div class="faq-resposta">
                 <p>
-                    O investimento depende da complexidade, das
-                    funcionalidades e dos objetivos do projeto.
-                    Cada orçamento é elaborado de forma personalizada,
-                    considerando as necessidades do seu negócio.
+                    Tudo o que você precisa saber antes de iniciar seu projeto.
                 </p>
+
             </div>
 
-        </details>
+
+            <!-- PERGUNTAS E RESPOSTAS -->
+
+            <div class="faq-lista">
+
+                <details class="faq-item" name="perguntas-frequentes">
+
+                    <summary>
+                        Quanto custa desenvolver um site profissional?
+                    </summary>
+
+                    <div class="faq-resposta">
+                        <p>
+                            O investimento depende da complexidade, das
+                            funcionalidades e dos objetivos do projeto.
+                            Cada orçamento é elaborado de forma personalizada,
+                            considerando as necessidades do seu negócio.
+                        </p>
+                    </div>
+
+                </details>
+
+                <details class="faq-item" name="perguntas-frequentes">
+
+                    <summary>
+                        "Isso é pra mim?"
+                    </summary>
+
+                    <div class="faq-resposta">
+                        <p>
+                            Sim. Desenvolvo sites personalizados para clínicas,
+                            consultórios odontológicos, profissionais da saúde,
+                            nutricionistas, escritórios e empresas de diferentes
+                            segmentos.
+                        </p>
+                    </div>
+
+                </details>
 
 
-        <details class="faq-item" name="perguntas-frequentes">
+                <details class="faq-item" name="perguntas-frequentes">
 
-            <summary>
-                Quanto tempo leva para criar um site?
-            </summary>
+                    <summary>
+                        Meu site estará no Google?
+                    </summary>
 
-            <div class="faq-resposta">
-                <p>
-                    O prazo varia de acordo com o escopo do projeto,
-                    a disponibilidade dos materiais e as etapas de
-                    aprovação. O cronograma é definido antes do
-                    início do desenvolvimento.
-                </p>
+                    <div class="faq-resposta">
+                        <p>
+                            Sim. O desenvolvimento considera fundamentos de
+                            SEO técnico, incluindo estrutura semântica,
+                            desempenho, metadados e responsividade.
+                            Essas práticas favorecem a indexação, mas não
+                            garantem posições específicas nos resultados
+                            de pesquisa.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="faq-item" name="perguntas-frequentes">
+
+                    <summary>
+                        Já tenho um site. Posso contratar uma modernização?
+                    </summary>
+
+                    <div class="faq-resposta">
+                        <p>
+                            Sim. O serviço de redesign permite modernizar
+                            sites existentes, melhorando sua identidade visual,
+                            estrutura, usabilidade e desempenho.
+                        </p>
+                    </div>
+
+                </details>
+
+                <details class="faq-item" name="perguntas-frequentes">
+
+                    <summary>
+                        Hospedagem e domínio estão inclusos?
+                    </summary>
+
+                    <div class="faq-resposta">
+                        <p>
+                            Os custos de hospedagem e domínio são apresentados
+                            separadamente no orçamento. Também ofereço orientação
+                            para a contratação e configuração desses serviços,
+                            garantindo que o cliente tenha controle sobre
+                            seus recursos digitais.
+                        </p>
+                    </div>
+
+                </details>
+
             </div>
 
-        </details>
 
+            <!-- CONTATO -->
 
-        <details class="faq-item" name="perguntas-frequentes">
+            <div class="faq-rodape">
 
-            <summary>
-                O site funciona em celulares?
-            </summary>
+                <p>Ainda tem alguma dúvida?</p>
 
-            <div class="faq-resposta">
-                <p>
-                    Sim. Os sites são desenvolvidos com foco em
-                    responsividade, adaptando-se a computadores,
-                    tablets e smartphones.
-                </p>
+                <a href="#section-formulario">
+                    Vamos conversar
+                    <span aria-hidden="true">↗</span>
+                </a>
+
             </div>
 
-        </details>
-
-
-        <details class="faq-item" name="perguntas-frequentes">
-
-            <summary>
-                Você desenvolve sites para clínicas e consultórios?
-            </summary>
-
-            <div class="faq-resposta">
-                <p>
-                    Sim. Desenvolvo sites personalizados para clínicas,
-                    consultórios odontológicos, profissionais da saúde,
-                    nutricionistas, escritórios e empresas de diferentes
-                    segmentos.
-                </p>
-            </div>
-
-        </details>
-
-
-        <details class="faq-item" name="perguntas-frequentes">
-
-            <summary>
-                O site será otimizado para o Google?
-            </summary>
-
-            <div class="faq-resposta">
-                <p>
-                    Sim. O desenvolvimento considera fundamentos de
-                    SEO técnico, incluindo estrutura semântica,
-                    desempenho, metadados e responsividade.
-                    Essas práticas favorecem a indexação, mas não
-                    garantem posições específicas nos resultados
-                    de pesquisa.
-                </p>
-            </div>
-
-        </details>
-
-
-        <details class="faq-item" name="perguntas-frequentes">
-
-            <summary>
-                Já tenho um site. Posso contratar uma modernização?
-            </summary>
-
-            <div class="faq-resposta">
-                <p>
-                    Sim. O serviço de redesign permite modernizar
-                    sites existentes, melhorando sua identidade visual,
-                    estrutura, usabilidade e desempenho.
-                </p>
-            </div>
-
-        </details>
-
-
-        <details class="faq-item" name="perguntas-frequentes">
-
-            <summary>
-                O atendimento é apenas no Rio de Janeiro?
-            </summary>
-
-            <div class="faq-resposta">
-                <p>
-                    Não. O atendimento pode ser realizado remotamente,
-                    permitindo o desenvolvimento de projetos para
-                    clientes de outras cidades e regiões do Brasil.
-                </p>
-            </div>
-
-        </details>
-
-
-        <details class="faq-item" name="perguntas-frequentes">
-
-            <summary>
-                Hospedagem e domínio estão inclusos?
-            </summary>
-
-            <div class="faq-resposta">
-                <p>
-                    Os custos de hospedagem e domínio são apresentados
-                    separadamente no orçamento. Também ofereço orientação
-                    para a contratação e configuração desses serviços,
-                    garantindo que o cliente tenha controle sobre
-                    seus recursos digitais.
-                </p>
-            </div>
-
-        </details>
-
-    </div>
-
-
-    <!-- CONTATO -->
-
-    <div class="faq-rodape">
-
-        <p>Ainda tem alguma dúvida?</p>
-
-        <a href="#section-formulario">
-            Vamos conversar
-            <span aria-hidden="true">↗</span>
-        </a>
-
-    </div>
-
-</section>
+        </section>
 
 <!-- FIM DAS PERGUNTAS FREQUENTES -->
 
