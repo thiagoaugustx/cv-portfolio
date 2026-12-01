@@ -4716,7 +4716,7 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
     font-size: clamp(30px, 2.8vw, 64px);
     font-weight: 900;
 
-    line-height: {lh.toFixed(2)} !important;
+    line-height: 0.85;
 
     letter-spacing: -0.035em;
 }
