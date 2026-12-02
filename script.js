@@ -1383,7 +1383,7 @@ if (anoAtual) {
 
     layout.classList.add('is-ready');
 
-    
+
 
 })()
 
@@ -1392,3 +1392,632 @@ if (anoAtual) {
 
 
 // FIM DOS SERVIÇOS
+
+
+// ==================================================
+// ACADEMIC BLUEPRINT — HOLOGRAPHIC CORE V3
+// ==================================================
+
+(() => {
+
+    function init() {
+
+        const root = document.querySelector(
+            '#formacoes.academic-blueprint'
+        );
+
+        if (!root || root.classList.contains('bp-ready')) return;
+
+        const nodes = [...root.querySelectorAll('[data-course]')];
+
+        const panels = [...root.querySelectorAll('[data-detail]')];
+
+        if (
+            nodes.length !== 3 ||
+            panels.length !== 3 ||
+            nodes.some(node =>
+                !panels.some(panel =>
+                    panel.dataset.detail === node.dataset.course
+                )
+            )
+        ) return;
+
+
+        // PREFERÊNCIAS DE ACESSIBILIDADE
+
+        const reduced = matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        );
+
+        const fine = matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        );
+
+        const status = root.querySelector('.bp-sr');
+
+        let active = '';
+        let animation;
+
+
+        // SELEÇÃO DAS FORMAÇÕES
+
+        function select(id, announce = false, animate = true) {
+
+            if (active === id) return;
+
+            active = id;
+
+            root.dataset.active = id;
+
+            nodes.forEach(node => {
+
+                node.setAttribute(
+                    'aria-pressed',
+                    String(node.dataset.course === id)
+                );
+
+            });
+
+            panels.forEach(panel => {
+
+                const visible = panel.dataset.detail === id;
+
+                panel.classList.toggle('is-active', visible);
+
+                panel.setAttribute(
+                    'aria-hidden',
+                    String(!visible)
+                );
+
+                panel.inert = !visible;
+
+            });
+
+            animation?.cancel();
+
+            const panel = panels.find(
+                item => item.dataset.detail === id
+            );
+
+
+            // MORPHING DO PAINEL DE INFORMAÇÕES
+
+            if (animate && !reduced.matches && panel?.animate) {
+
+                animation = panel.animate([
+
+                    {
+                        opacity: 0.35,
+                        transform: 'translateY(5px)'
+                    },
+
+                    {
+                        opacity: 1,
+                        transform: 'translateY(0)'
+                    }
+
+                ], {
+
+                    duration: 260,
+
+                    easing: 'cubic-bezier(.16,1,.3,1)'
+
+                });
+
+            }
+
+
+            // PULSOS LUMINOSOS NOS CIRCUITOS
+
+            if (
+                animate &&
+                !reduced.matches &&
+                root.classList.contains('bp-holographic')
+            ) {
+
+                root.querySelectorAll('.bp-wire-pulse')
+                    .forEach(wire => {
+
+                        wire.getAnimations?.().forEach(
+                            a => a.cancel()
+                        );
+
+                        if (
+                            id === 'software' ||
+                            wire.classList.contains(
+                                id === 'front'
+                                    ? 'bp-wire-left'
+                                    : 'bp-wire-right'
+                            )
+                        ) {
+
+                            wire.animate?.([
+
+                                {
+                                    strokeDashoffset: 1,
+                                    opacity: 0
+                                },
+
+                                {
+                                    opacity: 1,
+                                    offset: 0.25
+                                },
+
+                                {
+                                    strokeDashoffset: 0,
+                                    opacity: 0
+                                }
+
+                            ], {
+
+                                duration: 850,
+
+                                easing: 'ease-out'
+
+                            });
+
+                        }
+
+                    });
+
+            }
+
+
+            // LEITORES DE TELA
+
+            if (announce && status && panel) {
+
+                status.textContent = panel.innerText;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // INTERATIVIDADE DOS MÓDULOS
+        // ==========================================
+
+        nodes.forEach(node => {
+
+
+            // ATIVAÇÃO AO PASSAR O MOUSE
+
+            node.addEventListener('pointerenter', event => {
+
+                if (
+                    fine.matches &&
+                    event.pointerType === 'mouse' &&
+                    !root.querySelector('.bp-node:focus-visible')
+                ) {
+
+                    select(node.dataset.course);
+
+                }
+
+            });
+
+
+            // MOUSE SPOTLIGHT + INCLINAÇÃO 3D
+
+            node.addEventListener('pointermove', event => {
+
+                if (
+                    !fine.matches ||
+                    reduced.matches ||
+                    event.pointerType !== 'mouse'
+                ) return;
+
+                const rect = node.getBoundingClientRect();
+
+                node.style.setProperty(
+                    '--bp-x',
+                    `${event.clientX - rect.left}px`
+                );
+
+                node.style.setProperty(
+                    '--bp-y',
+                    `${event.clientY - rect.top}px`
+                );
+
+
+                // EFEITO TILT 3D
+
+                if (node.classList.contains('bp-side')) {
+
+                    node.style.setProperty(
+
+                        '--bp-rx',
+
+                        `${
+                            (
+                                0.5 -
+                                (event.clientY - rect.top) /
+                                rect.height
+                            ) * 8
+                        }deg`
+
+                    );
+
+                    node.style.setProperty(
+
+                        '--bp-ry',
+
+                        `${
+                            (
+                                (event.clientX - rect.left) /
+                                rect.width -
+                                0.5
+                            ) * 8
+                        }deg`
+
+                    );
+
+                }
+
+            });
+
+
+            // RETORNO AO ESTADO ORIGINAL
+
+            node.addEventListener('pointerleave', () => {
+
+                node.style.removeProperty('--bp-x');
+
+                node.style.removeProperty('--bp-y');
+
+                node.style.removeProperty('--bp-rx');
+
+                node.style.removeProperty('--bp-ry');
+
+            });
+
+
+            // NAVEGAÇÃO POR TECLADO
+
+            node.addEventListener('focus', () => {
+
+                select(node.dataset.course, true);
+
+            });
+
+
+            // INTERAÇÃO POR CLIQUE OU TOQUE
+
+            node.addEventListener('click', () => {
+
+                select(node.dataset.course, true);
+
+            });
+
+        });
+
+
+        // MOVIMENTO REDUZIDO
+
+        reduced.addEventListener('change', () => {
+
+            animation?.cancel();
+
+        });
+
+
+        // ESTADO INICIAL DO NÚCLEO
+
+        select('software', false, false);
+
+        root.classList.add('bp-ready');
+
+
+        // ==========================================
+        // CIRCUITOS E CONEXÕES DINÂMICAS
+        // ==========================================
+
+        const map = root.querySelector('.bp-map');
+
+        const svg = root.querySelector('.bp-wiring');
+
+        const [front, core, python] = [
+
+            'front',
+            'software',
+            'python'
+
+        ].map(id =>
+
+            nodes.find(node => node.dataset.course === id)
+
+        );
+
+
+        // CALCULA A POSIÇÃO DAS CONEXÕES
+
+        function drawWires() {
+
+            const w = map.clientWidth;
+
+            const h = map.clientHeight;
+
+            if (!w || !h) return;
+
+            svg.setAttribute(
+                'viewBox',
+                `0 0 ${w} ${h}`
+            );
+
+            const cy = core.offsetTop + core.offsetHeight / 2;
+
+            const paths = [
+
+                {
+
+                    side: 'left',
+
+                    x1: core.offsetLeft,
+
+                    x2: front.offsetLeft + front.offsetWidth,
+
+                    y2: front.offsetTop + front.offsetHeight / 2
+
+                },
+
+                {
+
+                    side: 'right',
+
+                    x1: core.offsetLeft + core.offsetWidth,
+
+                    x2: python.offsetLeft,
+
+                    y2: python.offsetTop + python.offsetHeight / 2
+
+                }
+
+            ];
+
+
+            paths.forEach(({ side, x1, x2, y2 }) => {
+
+                const delta = x2 - x1;
+
+                const d = `
+                    M ${x1} ${cy}
+                    H ${x1 + delta * 0.35}
+                    L ${x1 + delta * 0.65} ${y2}
+                    H ${x2}
+                `;
+
+                svg.querySelectorAll(`.bp-wire-${side}`)
+                    .forEach(path => {
+
+                        path.setAttribute('d', d);
+
+                    });
+
+                const dot = svg.querySelector(
+                    `.bp-terminal-${side}`
+                );
+
+                dot.setAttribute(
+                    'cx',
+                    x1 + delta * 0.65
+                );
+
+                dot.setAttribute('cy', y2);
+
+            });
+
+        }
+
+
+        // INICIALIZA AS CONEXÕES
+
+        drawWires();
+
+
+        // RECALCULA AS CONEXÕES AO REDIMENSIONAR
+
+        if ('ResizeObserver' in window) {
+
+            const resize = new ResizeObserver(drawWires);
+
+            [map, ...nodes].forEach(node => {
+
+                resize.observe(node);
+
+            });
+
+        } else {
+
+            window.addEventListener(
+
+                'resize',
+
+                drawWires,
+
+                { passive: true }
+
+            );
+
+        }
+
+
+        // ==========================================
+        // HOLOGRAPHIC ASSEMBLY — SCROLL REVEAL
+        // ==========================================
+
+        let observer;
+
+        let assembled = false;
+
+
+        // INICIALIZAÇÃO DA MONTAGEM
+
+        function assemble(animate = true) {
+
+            if (assembled) return;
+
+            assembled = true;
+
+            root.classList.add('bp-assembled');
+
+            observer?.disconnect();
+
+            root.classList.remove(
+                'bp-assembly-pending'
+            );
+
+
+            // EXECUTA A MONTAGEM HOLOGRÁFICA
+
+            if (animate && !reduced.matches) {
+
+                root.classList.add(
+                    'bp-assembly-entered'
+                );
+
+                setTimeout(() => {
+
+                    root.classList.remove(
+                        'bp-assembly-entered'
+                    );
+
+                }, 1600);
+
+            }
+
+        }
+
+
+        // DETECTA A CHEGADA DO SCROLL À SEÇÃO
+
+        if (
+            'IntersectionObserver' in window &&
+            !reduced.matches
+        ) {
+
+            root.classList.add(
+                'bp-assembly-pending'
+            );
+
+            observer = new IntersectionObserver(
+
+                entries => {
+
+                    if (
+                        entries.some(
+                            entry => entry.isIntersecting
+                        )
+                    ) {
+
+                        assemble();
+
+                    }
+
+                },
+
+                {
+                    threshold: 0.12
+                }
+
+            );
+
+            observer.observe(map);
+
+
+            // GARANTE ACESSIBILIDADE POR TECLADO
+
+            root.addEventListener('focusin', () => {
+
+                assemble(false);
+
+                root.classList.remove(
+                    'bp-assembly-entered'
+                );
+
+            });
+
+
+            // RESPEITA A PREFERÊNCIA DE MOVIMENTO
+
+            reduced.addEventListener('change', () => {
+
+                if (reduced.matches) {
+
+                    assemble(false);
+
+                    root.classList.remove(
+                        'bp-assembly-entered'
+                    );
+
+                }
+
+            });
+
+        } else {
+
+            assemble(false);
+
+        }
+
+    }
+
+
+    // INICIALIZAÇÃO DO COMPONENTE
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+
+            'DOMContentLoaded',
+
+            init,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        init();
+
+    }
+
+})();
+
+// ==================================================
+// FIM — ACADEMIC BLUEPRINT HOLOGRAPHIC CORE
+// ==================================================
+
+/* MINIFORMULÁRIO — WHATSAPP */
+
+(() => {
+
+    const form = document.querySelector('#contato-form');
+    const servico = document.querySelector('#contato-servico');
+    const projeto = document.querySelector('#contato-projeto');
+
+    if (!form || !servico || !projeto) return;
+
+    form.addEventListener('formdata', (event) => {
+
+        const descricao = projeto.value.trim();
+
+        const mensagem = [
+            'Olá, Thiago! Gostaria de saber mais sobre seus serviços e conversar sobre um possível projeto.',
+
+            `*Serviço de interesse:* ${servico.value}.`,
+
+            descricao
+                ? `*Sobre o projeto:* ${descricao}`
+                : '',
+
+            'Podemos conversar sobre as possibilidades?'
+
+        ].filter(Boolean).join('\n\n');
+
+        event.formData.set('text', mensagem);
+
+    });
+
+})();
