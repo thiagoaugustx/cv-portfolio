@@ -4195,6 +4195,7 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
     pointer-events: none;
     background: linear-gradient(90deg, #9ebccd29 1px, transparent 1px), linear-gradient(#9ebccd29 1px, transparent 1px);
     background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
     mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
 }
 #formacoes .bp-heading { margin: 0 0 10px; }
@@ -4282,7 +4283,7 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
 #formacoes .bp-meta { color: var(--bp-accent); font-size: 11px; font-weight: 700; }
 #formacoes .bp-footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 8px 0 0; color: var(--bp-muted); font: 600 10px/1.4 var(--fonte-tecnica,monospace); letter-spacing: .06em; text-transform: uppercase; }
 #formacoes .bp-footer span:last-child { color: var(--bp-accent); }
-#formacoes .bp-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#formacoes .bp-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; }
 /* Somente luz e superfície recebem blur, nunca os textos. */
 #formacoes .bp-node[aria-pressed="true"]::after { opacity: .8; filter: blur(8px); }
 @container (max-width: 760px) {
@@ -4574,3 +4575,156 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
 
 }
 
+
+
+/* =========================================================
+   HERO MOBILE — EDITORIAL PORTRAIT
+   Exclusivo para celulares; desktop e tablet preservados.
+   ========================================================= */
+.hero-descricao-mobile { display: none; }
+
+@media (max-width: 767.98px) {
+    #banner-principal {
+        --hero-gutter: clamp(18px, 5vw, 28px);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 116px 0 56px;
+        gap: 0;
+        background: var(--cor-fundo);
+    }
+
+    #banner-principal .hero-background {
+        z-index: 0;
+        background: radial-gradient(ellipse at 100% 66%, #17294D 0%, transparent 65%);
+    }
+
+    #banner-principal .hero-grid {
+        inset: 15% 0 8% auto;
+        width: 65%;
+        height: auto;
+        opacity: .42;
+        background-size: 28px 28px;
+    }
+
+    #banner-principal .hero-curvas,
+    #banner-principal .hero-card-area,
+    #banner-principal .hero-scroll { display: none; }
+
+    #banner-principal .hero-conteudo {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-inline: var(--hero-gutter);
+        z-index: 3;
+    }
+
+    #titulo-funcao {
+        width: 65%;
+        max-width: 190px;
+        display: block;
+    }
+
+    #banner-principal .hero-funcao {
+        gap: 8px;
+        margin-bottom: 24px;
+        font-size: 10px;
+        letter-spacing: .085em;
+        line-height: 1.5;
+    }
+
+    #banner-principal #hero-titulo {
+        font-size: clamp(29px, 8.1vw, 47px);
+        line-height: 1.09;
+        letter-spacing: -.035em;
+        overflow-wrap: normal;
+    }
+
+    #banner-principal #hero-titulo span { width: auto; }
+
+    #banner-principal .hero-descricao-mobile {
+        display: none;
+        margin-top: 22px;
+        color: #B0BDD0;
+        font-size: clamp(14px, 3.7vw, 16px);
+        line-height: 1.55;
+    }
+
+    #banner-principal .hero-botoes {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    #banner-principal .hero-botoes a {
+        min-height: 48px;
+        max-width: 100%;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    #banner-principal .hero-button-principal {
+        padding: 12px 14px;
+        border-radius: 7px;
+        text-align: left;
+    }
+
+    #banner-principal .hero-button-secundario {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--cor-ciano);
+    }
+
+    /* A elipse ultrapassa a borda direita sem criar overflow na página. */
+    #banner-principal .hero-visual {
+        position: absolute;
+        inset: 15% -37% 5% auto;
+        width: 85%;
+        height: auto;
+        margin: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    #banner-principal .hero-retrato {
+        inset: 0;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #101D31, #080F1E) padding-box,
+                    var(--gradiente-principal) border-box;
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+        overflow: hidden;
+    }
+
+    #banner-principal .hero-foto {
+        inset: 5% auto 0 0;
+        width: 100%;
+        height: 95%;
+        max-width: none;
+        object-fit: cover;
+        object-position: 64% 35%;
+        filter: grayscale(1) contrast(1.04) brightness(.82);
+    }
+
+    #banner-principal .hero-retrato::after {
+        display: block;
+        background: linear-gradient(90deg, #080F1E99, transparent 42%),
+                    linear-gradient(0deg, #080F1E, transparent 35%),
+                    linear-gradient(0deg, #328CF41A, #328CF41A);
+    }
+}
+
+@media (max-width: 359.98px) {
+    #banner-principal #titulo-funcao { width: 72%; }
+    #banner-principal #hero-titulo { font-size: 28px; }
+    #banner-principal .hero-visual { right: -47%; }
+    #banner-principal .hero-descricao-mobile { font-size: 14px; }
+}
