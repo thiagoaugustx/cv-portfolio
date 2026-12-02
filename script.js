@@ -1,4 +1,16 @@
 const siteDictionary = {
+  "Landing pages a partir de R$ 1.200 e sites institucionais com até 3 páginas a partir de R$ 2.200. Redesign e manutenção web são orçados sob consulta. O investimento final considera o escopo, a complexidade e os objetivos de cada projeto.": "Landing pages start at BRL 1,200 and business websites with up to 3 pages start at BRL 2,200. Website redesign and maintenance are quoted upon request. Final pricing depends on the scope, complexity and goals of each project.",
+  "R$ 1.200": "BRL 1,200",
+  "R$ 2.200": "BRL 2,200",
+  "Código": "Code",
+  "Engenharia digital": "Engineering",
+  "Orçamento personalizado conforme as demandas do site.": "Custom quote based on your website’s needs.",
+  "Investimento definido após análise do site existente.": "Pricing determined after reviewing the existing website.",
+  "Página única com estrutura personalizada.": "Single page with a custom structure.",
+  "Projeto inicial com até 3 páginas.": "Initial project with up to 3 pages.",
+  "Sob consulta": "Upon request",
+  "Investimento": "Investment",
+  "A partir de": "Starting at",
   "Criação de Sites Profissionais | Thiago Augusto": "Professional Website Development — Thiago Augusto",
   "Pular para o conteúdo": "Skip to content",
   "Explorar": "Explore",
@@ -110,7 +122,6 @@ const siteDictionary = {
   "pelo caminho.": "along the way.",
   "Tudo o que você precisa saber antes de iniciar seu projeto.": "Everything you need to know before starting your project.",
   "Quanto custa desenvolver um site profissional?": "How much does a professional website cost?",
-  "Um site profissional não deve ser visto apenas como um custo, mas como um investimento na presença digital do seu negócio. Cada proposta é elaborada considerando a complexidade do projeto, seus objetivos estratégicos e o valor que a solução pretende entregar.": "A professional website is more than a cost: it is an investment in your digital presence. Every proposal considers the project's complexity, strategic goals and the value the solution aims to deliver.",
   "Esse serviço é para mim?": "Is this service right for me?",
   "Com certeza! Atendo desde profissionais autônomos e pequenos empreendedores até empresas, indústrias e instituições de diferentes portes e segmentos. Minha trajetória profissional inclui projetos para instituições públicas, como a Universidade Federal do Rio de Janeiro (UFRJ).": "Absolutely! I work with independent professionals, small business owners, companies, industries and institutions of different sizes and sectors. My professional experience includes projects for public institutions such as the Federal University of Rio de Janeiro (UFRJ).",
   "Desenvolvo soluções digitais personalizadas para fortalecer a presença digital, transmitir credibilidade e gerar novas oportunidades de negócio.": "I develop tailored digital solutions to strengthen your online presence, build credibility and create new business opportunities.",
@@ -2212,7 +2223,7 @@ if (anoAtual) {
     while (walker.nextNode()) {
         const node = walker.currentNode;
         if (node.parentElement.closest('script, style, .li-menu-text, .nav-tools, .bp-sr')) continue;
-        const key = normalize(node.nodeValue);
+        const key = node.parentElement.dataset.translationKey || normalize(node.nodeValue);
         if (Object.hasOwn(siteDictionary,key)) records.push({node, original:node.nodeValue,key});
     }
     const attrs = [];
@@ -2651,19 +2662,7 @@ if (anoAtual) {
             'up'
         );
 
-        // Os cards já possuem animação de entrada.
-        // Animamos apenas seus elementos internos.
-
-        register(
-            '#portfolio .portfolio-browser img',
-            'mask'
-        );
-
-        register(
-            '#portfolio .portfolio-imagem img',
-            'mask',
-            true
-        );
+        // Os cards têm animação própria; imagens não recebem máscaras.
 
         register(
             '#portfolio .portfolio-mais',

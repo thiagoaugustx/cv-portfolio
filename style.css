@@ -7128,3 +7128,225 @@ html.hero-focus-active .hero-blueprint-corners path {
     }
 
 }
+
+/* ==================================================
+   SERVICE EXPLORER — COMMERCIAL EDITION
+   ================================================== */
+#servicos .sx-commercial {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    grid-column: 1 / -1;
+    padding-top: 18px;
+    border-top: 1px solid var(--sx-line);
+    min-width: 0;
+}
+#servicos .sx-investment {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+#servicos .sx-price-label {
+    color: var(--sx-muted);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+#servicos .sx-price {
+    color: var(--sx-text);
+    font-size: clamp(23px, 2vw, 32px);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -.025em;
+}
+#servicos .sx-price-note {
+    color: var(--sx-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+@media (min-width: 768px) {
+    #servicos .sx-panel {
+        height: auto;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+    #servicos .is-ready .sx-panel { min-height: clamp(330px, 48vh, 475px); }
+    #servicos .sx-mobile-cta { display: none; }
+    #servicos .sx-commercial .sx-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 46px;
+        padding: 10px 14px;
+        margin: 0;
+        border-radius: 4px;
+        background: var(--sx-cyan);
+        color: #fff;
+        font-size: 13px;
+        line-height: 1.35;
+        text-decoration: none;
+        transition: background-color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
+    }
+    #servicos .sx-commercial .sx-link span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 22px;
+        padding-left: 12px;
+        border-left: 1px solid #FFFFFF55;
+        flex-shrink: 0;
+        transform: none;
+    }
+    #servicos .sx-commercial .sx-link:hover { background: #07566E; text-decoration: none; }
+    #servicos .sx-commercial .sx-link:focus-visible { outline-offset: 4px; }
+}
+@media (max-width: 767.98px) {
+    #servicos .sx-panel {
+        flex-direction: column;
+        gap: 12px;
+    }
+    #servicos .sx-panel > div:first-child { flex: 1; }
+    #servicos .sx-commercial {
+        display: block;
+        width: 100%;
+        padding-top: 10px;
+        margin-top: auto;
+    }
+    #servicos .sx-price-label { font-size: 10px; letter-spacing: 0; text-transform: none; }
+    #servicos .sx-price { font-size: clamp(15px, 4.4vw, 19px); }
+    #servicos .sx-price-note { display: none; }
+    #servicos #sx-panel-institucional .sx-price-note { display: block; font-size: 11px; }
+    #servicos .sx-commercial .sx-link { display: none; }
+    #servicos .sx-mobile-cta {
+        background: var(--sx-cyan);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 4px;
+        margin-top: 14px;
+        line-height: 1.35;
+    }
+    #servicos .sx-mobile-cta span { flex-shrink: 0; padding-left: 12px; border-left: 1px solid #FFFFFF55; }
+}
+
+/* PORTFÓLIO — imagens visíveis, sem duplicar a animação do card */
+#portfolio :is(.portfolio-browser, .portfolio-imagem) img {
+    opacity: 1;
+    visibility: visible;
+    -webkit-clip-path: none;
+    clip-path: none;
+}
+#portfolio :is(.portfolio-browser, .portfolio-imagem) > a { display: block; }
+
+/* ==================================================
+   HERO — TABLET EDITION (768px a 1199.98px)
+   ================================================== */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    #banner-principal {
+        --tablet-visual-h: clamp(380px, 52vw, 490px);
+        --tablet-visual-w: min(88%, 640px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        min-height: 0;
+        padding: 112px 0 24px;
+        gap: 24px;
+    }
+    #banner-principal .hero-conteudo {
+        display: block;
+        width: 88%;
+        max-width: 920px;
+        margin: 0 auto;
+        z-index: 3;
+    }
+    #banner-principal .hero-funcao { margin-bottom: 18px; }
+    #banner-principal #titulo-funcao h1 {
+        font-size: clamp(38px, 5.3vw, 54px);
+        line-height: 1.1;
+        letter-spacing: -.035em;
+    }
+    #banner-principal .hero-descricao-mobile { max-width: 560px; margin-top: 18px; }
+    #banner-principal .hero-botoes { gap: 14px 24px; margin-top: 24px; }
+    #banner-principal .hero-visual {
+        position: relative;
+        inset: auto;
+        width: var(--tablet-visual-w);
+        height: var(--tablet-visual-h);
+        flex: 0 0 auto;
+        margin: 0;
+        z-index: 1;
+    }
+    #banner-principal .hero-retrato {
+        inset: 0;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+    }
+    #banner-principal .hero-retrato::after { display: none; }
+    #banner-principal .hero-foto { object-fit: contain; object-position: center bottom; }
+    #banner-principal .hero-card-area {
+        position: absolute;
+        left: 18%;
+        right: auto;
+        bottom: 6%;
+        width: min(57%, 300px);
+        transform: none;
+        margin: 0;
+    }
+    #banner-principal .hero-background {
+        z-index: 0;
+        background: radial-gradient(ellipse at 50% 76%, #328CF426, transparent 48%), radial-gradient(ellipse at 72% 65%, #5B38E519, transparent 45%);
+    }
+    #banner-principal .hero-blueprint,
+    #banner-principal .hero-grid,
+    #banner-principal .hero-curvas {
+        position: absolute;
+        top: auto;
+        right: auto;
+        left: 50%;
+        bottom: 24px;
+        width: var(--tablet-visual-w);
+        height: var(--tablet-visual-h);
+        transform: translateX(-50%);
+    }
+    #banner-principal .hero-blueprint { opacity: .75; }
+    #banner-principal .hero-grid { opacity: .35; }
+    #banner-principal .hero-curvas { opacity: .28; }
+    #banner-principal .hero-scroll { display: none; }
+}
+/* Tablet horizontal: composição lado a lado, sem a sidebar desktop. */
+@media (min-width: 900px) and (max-width: 1199.98px) and (orientation: landscape) {
+    #banner-principal {
+        --tablet-visual-h: clamp(340px, 65svh, 510px);
+        --tablet-visual-w: calc((90% - 18px) / 2.12);
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        align-items: center;
+        min-height: 0;
+        padding: 108px 5% 28px;
+        gap: 18px;
+    }
+    #banner-principal .hero-conteudo { width: 100%; margin: 0; }
+    #banner-principal #titulo-funcao h1 { font-size: clamp(32px, 3.9vw, 48px); }
+    #banner-principal .hero-visual { width: 100%; }
+    #banner-principal .hero-blueprint,
+    #banner-principal .hero-grid,
+    #banner-principal .hero-curvas {
+        left: auto;
+        right: 5%;
+        top: 50%;
+        bottom: auto;
+        width: var(--tablet-visual-w);
+        height: var(--tablet-visual-h);
+        transform: translateY(calc(-50% + 40px));
+    }
+    #banner-principal .hero-card-area { left: 5%; width: min(82%, 295px); }
+    #banner-principal .hero-background { background: radial-gradient(ellipse at 77% 60%, #328CF426, transparent 45%), radial-gradient(ellipse at 85% 54%, #5B38E519, transparent 38%); }
+}
