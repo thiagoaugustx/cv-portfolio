@@ -158,15 +158,11 @@ img {
 
 .meu-nome {
     width: fit-content;
-
     font-size: 28px;
     font-weight: 900;
     letter-spacing: -1px;
-
     color: var(--cor-ciano);
-
     background: var(--gradiente-texto);
-
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -1383,7 +1379,6 @@ img {
 
     margin: 0 auto;
     padding: 48px 0;
-
     background-color: var(--cor-fundo);
 }
 
@@ -1422,7 +1417,7 @@ img {
 
 #portfolio-titulo {
     max-width: 760px;
-    font-size: clamp(28px, 2.8vw, 42px);
+    font-size: 36px !important;
     line-height: 1.08;
 }
 
@@ -4578,3 +4573,4 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
     }
 
 }
+
