@@ -2252,7 +2252,8 @@ if (anoAtual) {
         const light = root.dataset.theme === 'light';
         theme.setAttribute('aria-pressed',String(light));
         theme.setAttribute('aria-label',root.lang === 'en' ? (light ? 'Switch to dark theme' : 'Switch to light theme') : (light ? 'Ativar tema escuro' : 'Ativar tema claro'));
-        theme.querySelector('i').className = 'fa-solid ' + (light ? 'fa-sun' : 'fa-moon');
+        theme.querySelector('i').className = 
+    'fa-solid ' + (light ? 'fa-moon' : 'fa-sun');
     }
     function setTheme(light) {
         root.dataset.theme = light ? 'light' : 'dark';

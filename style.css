@@ -7118,4 +7118,13 @@ html.hero-focus-active .hero-blueprint-corners path {
    FIM — CINEMATIC FOCUS LOCK
    ================================================== */
 
-   
+/* HERO MOBILE — AJUSTE DE ALTURA */
+
+@media (max-width: 767.98px) {
+
+    #banner-principal {
+        height: auto;
+        min-height: 90.5svh;
+    }
+
+}
