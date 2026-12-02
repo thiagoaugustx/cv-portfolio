@@ -1,3 +1,166 @@
+const siteDictionary = {
+  "Criação de Sites Profissionais | Thiago Augusto": "Professional Website Development — Thiago Augusto",
+  "Pular para o conteúdo": "Skip to content",
+  "Explorar": "Explore",
+  "Fechar": "Close",
+  "Navegue por aqui!": "Explore the website!",
+  "Início": "Home",
+  "Serviços": "Services",
+  "Projetos": "Projects",
+  "Sobre mim": "About me",
+  "Formação": "Education",
+  "Contato": "Contact",
+  "Progresso": "Progress",
+  "Vamos conversar": "Let's talk",
+  "Thiago Augusto · Desenvolvedor web": "Thiago Augusto · Web developer",
+  "Sites profissionais": "Professional websites",
+  "à altura do seu negócio.": "worthy of your business.",
+  "Desenvolvo soluções digitais sob medida para profissionais, empresas, indústrias e instituições.": "I build tailored digital solutions for professionals, businesses, industries and institutions.",
+  "Solicitar orçamento": "Request a quote",
+  "Conhecer projetos": "View projects",
+  "Design & Tecnologia": "Design & Technology",
+  "Experiências digitais que valorizam a sua marca.": "Digital experiences that elevate your brand.",
+  "Explore o site": "Explore the website",
+  "Tecnologias & ferramentas": "Technologies & tools",
+  "Desenvolvimento web & soluções digitais": "Web development & digital solutions",
+  "O que posso fazer": "What I can do",
+  "pelo seu negócio:": "for your business:",
+  "Sites institucionais": "Business websites",
+  "Redesign de sites": "Website redesign",
+  "Manutenção web": "Website maintenance",
+  "Presença digital": "Online presence",
+  "Sua empresa bem apresentada.": "Present your business professionally.",
+  "Um site profissional que apresenta seus serviços, fortalece sua credibilidade e facilita o contato com clientes.": "A professional website that showcases your services, builds credibility and makes it easy for clients to contact you.",
+  "Quero um site profissional": "I want a professional website",
+  "Vendas e conversão": "Sales and conversion",
+  "Foco em vendas. Mais ação.": "Focused on sales. Built for action.",
+  "Páginas focadas em": "Pages focused on",
+  "vendas, conversão, oferta,": "sales, conversion and offers,",
+  "com comunicação objetiva e chamadas para ação que facilitam a geração de contatos.": "with clear messaging and calls to action that help generate inquiries.",
+  "Quero uma landing page": "I want a landing page",
+  "Modernização digital": "Digital modernization",
+  "Seu site pode ir além.": "Your website can go further.",
+  "Modernizo sites existentes, aprimorando a identidade visual, a navegação e a experiência em diferentes dispositivos.": "I modernize existing websites, improving visual identity, navigation and the experience across devices.",
+  "Quero renovar meu site": "I want to refresh my website",
+  "Suporte e evolução": "Support and evolution",
+  "Seu site continua evoluindo.": "Keep your website evolving.",
+  "Atualizações, ajustes de conteúdo e acompanhamento técnico para manter seu site funcional e alinhado às necessidades do negócio.": "Updates, content adjustments and technical support to keep your website functional and aligned with your business needs.",
+  "Quero cuidar do meu site": "I want to maintain my website",
+  "Vamos conversar sobre seu projeto": "Let's discuss your project",
+  "Diferenciais do meu trabalho:": "What sets my work apart:",
+  "Design personalizado para cada projeto": "Custom design for every project",
+  "Responsividade e performance": "Responsiveness and performance",
+  "SEO técnico": "Technical SEO",
+  "Projetos que transformam": "Projects that turn",
+  "ideias em soluções digitais.": "ideas into digital solutions.",
+  "Projeto em destaque": "Featured project",
+  "Site institucional para o segmento elétrico naval e industrial, com foco em experiência e performance.": "Business website for the marine and industrial electrical sector, focused on user experience and performance.",
+  "Site institucional": "Business website",
+  "Publicado": "Live",
+  "Ver projeto": "View project",
+  "Site para apresentar serviços e fortalecer a presença digital da empresa.": "A website to showcase services and strengthen the company's digital presence.",
+  "Responsividade": "Responsive design",
+  "Seja um parceiro Ferrobran": "Become a Ferrobran partner",
+  "Landing page para apresentar o programa de parceria da Ferrobran.": "Landing page introducing Ferrobran's partnership program.",
+  "Conversão": "Conversion",
+  "Aplicação web": "Web application",
+  "Aplicação web para organização de materiais pedagógicos.": "Web application for organizing educational materials.",
+  "Em desenvolvimento": "In development",
+  "Mais projetos e experimentos no GitHub": "More projects and experiments on GitHub",
+  "Conheça um pouco de quem eu sou!": "Get to know me!",
+  "Prazer, Thiago.": "Hi, I'm Thiago.",
+  "Visão estratégica. Pensamento de desenvolvedor.": "Strategic vision. Developer mindset.",
+  "Gosto de entender o que as pessoas precisam e transformar isso em experiências que fazem sentido.": "I enjoy understanding people's needs and turning them into meaningful experiences.",
+  "Acredito que um bom site vai além da aparência. Ele precisa comunicar valor, transmitir confiança e proporcionar uma experiência que faça sentido para o público.": "I believe a good website goes beyond looks. It needs to communicate value, inspire trust and deliver a meaningful experience for its audience.",
+  "Sou desenvolvedor web e graduando em Engenharia de Software, com formação em Programação Front-end pelo SENAI e Programação em Python pelo SENAC.": "I'm a web developer and Software Engineering undergraduate, trained in front-end programming at SENAI and Python programming at SENAC.",
+  "Você conversa diretamente com quem desenvolve. Isso aproxima suas ideias das decisões que dão forma ao projeto.": "You speak directly with the developer, bringing your ideas closer to the decisions that shape the project.",
+  "Desenvolvimento Web": "Web development",
+  "Design Responsivo": "Responsive design",
+  "Integrações": "Integrations",
+  "Prototipação": "Prototyping",
+  "Versionamento de Código": "Version control",
+  "Veja o meu LinkedIn": "Visit my LinkedIn",
+  "CONHEÇA A MINHA TRAJETÓRIA!": "EXPLORE MY JOURNEY!",
+  "Onde tudo começou.": "Where it all began.",
+  "Formação técnica, conhecimento acadêmico e evolução contínua aplicados ao desenvolvimento de soluções digitais.": "Technical training, academic knowledge and continuous learning applied to digital solutions.",
+  "01 / Origem": "01 / Origin",
+  "Programador Front-end": "Front-end developer",
+  "Formação concluída": "Training completed",
+  "2024 — Atual": "2024 — Present",
+  "Engenharia": "Software",
+  "de Software": "Engineering",
+  "Engenharia de Software": "Software Engineering",
+  "Em andamento": "In progress",
+  "02 / Expansão": "02 / Expansion",
+  "Programação em Python": "Python programming",
+  "Março — Setembro de 2026": "March — September 2026",
+  "Curso concluído": "Course completed",
+  "Formação profissional em HTML, CSS, JavaScript, desenvolvimento responsivo e construção de interfaces web.": "Professional training in HTML, CSS, JavaScript, responsive development and web interface design.",
+  "Formação profissional · Front-end": "Professional training · Front-end",
+  "2024 — Em andamento · UNINTER": "2024 — In progress · UNINTER",
+  "Graduação em andamento, com estudos em desenvolvimento de software, engenharia de requisitos, arquitetura de sistemas e qualidade de software.": "Undergraduate degree in progress, with studies in software development, requirements engineering, systems architecture and software quality.",
+  "Graduação · Em andamento": "Undergraduate degree · In progress",
+  "Março — Setembro de 2026 · SENAC": "March — September 2026 · SENAC",
+  "Formação em lógica de programação, fundamentos da linguagem Python e desenvolvimento de aplicações.": "Training in programming logic, Python fundamentals and application development.",
+  "Curso concluído · Python": "Course completed · Python",
+  "ONDE TUDO COMEÇOU!": "WHERE IT ALL BEGAN!",
+  "Origem / engenharia / expansão": "Origin / engineering / expansion",
+  "Antes de começarmos": "Before we begin",
+  "Dúvidas que surgem": "Questions that arise",
+  "pelo caminho.": "along the way.",
+  "Tudo o que você precisa saber antes de iniciar seu projeto.": "Everything you need to know before starting your project.",
+  "Quanto custa desenvolver um site profissional?": "How much does a professional website cost?",
+  "Um site profissional não deve ser visto apenas como um custo, mas como um investimento na presença digital do seu negócio. Cada proposta é elaborada considerando a complexidade do projeto, seus objetivos estratégicos e o valor que a solução pretende entregar.": "A professional website is more than a cost: it is an investment in your digital presence. Every proposal considers the project's complexity, strategic goals and the value the solution aims to deliver.",
+  "Esse serviço é para mim?": "Is this service right for me?",
+  "Com certeza! Atendo desde profissionais autônomos e pequenos empreendedores até empresas, indústrias e instituições de diferentes portes e segmentos. Minha trajetória profissional inclui projetos para instituições públicas, como a Universidade Federal do Rio de Janeiro (UFRJ).": "Absolutely! I work with independent professionals, small business owners, companies, industries and institutions of different sizes and sectors. My professional experience includes projects for public institutions such as the Federal University of Rio de Janeiro (UFRJ).",
+  "Desenvolvo soluções digitais personalizadas para fortalecer a presença digital, transmitir credibilidade e gerar novas oportunidades de negócio.": "I develop tailored digital solutions to strengthen your online presence, build credibility and create new business opportunities.",
+  "Meu negócio terá mais visibilidade na internet?": "Will my business gain more online visibility?",
+  "Cada projeto é desenvolvido considerando boas práticas de SEO, desempenho e acessibilidade, preparando seu site para os mecanismos de busca. O objetivo é construir uma presença digital sólida, profissional e coerente com a identidade do seu negócio, facilitando sua descoberta na internet.": "Each project follows SEO, performance and accessibility best practices to prepare your website for search engines. The goal is a solid, professional digital presence aligned with your business identity, making it easier to discover online.",
+  "Já tenho um site. Posso modernizá-lo?": "I already have a website. Can I modernize it?",
+  "Sim. O serviço de redesign permite modernizar sites existentes, melhorando sua identidade visual, estrutura, usabilidade e desempenho.": "Yes. Website redesign modernizes existing websites, improving visual identity, structure, usability and performance.",
+  "Hospedagem e domínio estão inclusos?": "Are hosting and domain registration included?",
+  "Os custos de hospedagem e domínio são apresentados separadamente no orçamento. Também ofereço orientação para a contratação e configuração desses serviços, garantindo que o cliente tenha controle sobre seus recursos digitais.": "Hosting and domain costs are listed separately in the quote. I also provide guidance on purchasing and configuring these services so clients retain control of their digital resources.",
+  "Seu próximo projeto": "Your next project",
+  "começa aqui.": "starts here.",
+  "Quer criar um site profissional, modernizar sua presença digital ou desenvolver uma solução personalizada para seu negócio?": "Want to build a professional website, modernize your digital presence or develop a custom solution for your business?",
+  "Qual serviço você procura?": "Which service are you looking for?",
+  "Quero entender as possibilidades": "I'd like to explore my options",
+  "Redesign de site": "Website redesign",
+  "Outro projeto digital": "Another digital project",
+  "Conte-me sobre seu projeto": "Tell me about your project",
+  "(opcional)": "(optional)",
+  "Conversar no WhatsApp": "Chat on WhatsApp",
+  "Conexões profissionais": "Professional connections",
+  "Conectar no LinkedIn": "Connect on LinkedIn",
+  "Design com intenção. Código com cuidado.": "Intentional design. Thoughtful code.",
+  "Criação de sites profissionais e desenvolvimento web.": "Professional website creation and web development.",
+  "Política de Privacidade": "Privacy Policy",
+  "Thiago Augusto — Desenvolvimento Web.": "Thiago Augusto — Web Development.",
+  "Abrir índice": "Open navigation",
+  "Fechar índice": "Close navigation",
+  "Navegação principal": "Main navigation",
+  "Retrato de Thiago Augusto, desenvolvedor web": "Portrait of Thiago Augusto, web developer",
+  "Site institucional da Eletrotécnica Marinelli": "Eletrotécnica Marinelli business website",
+  "Tecnologias utilizadas": "Technologies used",
+  "Características do projeto": "Project features",
+  "Website da Canela Engenharia Elétrica": "Canela Engenharia Elétrica website",
+  "Landing page do programa de parceria Ferrobran": "Ferrobran partnership program landing page",
+  "Retrato profissional de Thiago Augusto": "Professional portrait of Thiago Augusto",
+  "Tecnologias e competências": "Technologies and skills",
+  "Explore as formações": "Explore education and training",
+  "Descreva brevemente sua ideia...": "Briefly describe your idea...",
+  "Conversar pelo WhatsApp": "Chat on WhatsApp",
+  "Serviços de desenvolvimento web": "Web development services",
+  "Pausar animação das tecnologias": "Pause technology animation",
+  "Retomar animação das tecnologias": "Resume technology animation",
+  "Criação de sites profissionais, landing pages e redesign. Desenvolvimento web personalizado em São Gonçalo, RJ, com atendimento em todo o Brasil.": "Professional websites, landing pages and redesign. Custom web development in São Gonçalo, RJ, serving clients across Brazil.",
+  "Thiago Augusto | Criação de Sites Profissionais": "Thiago Augusto — Professional Website Development",
+  "Uma presença digital à altura do seu negócio. Sites profissionais, design personalizado e soluções digitais.": "A digital presence worthy of your business. Professional websites, custom design and digital solutions.",
+  "Thiago Augusto — Uma presença digital à altura do seu negócio.": "Thiago Augusto — A digital presence worthy of your business.",
+  "Uma presença digital à altura do seu negócio. Desenvolvimento web personalizado.": "A digital presence worthy of your business. Custom web development.",
+  "Thiago Augusto — Desenvolvimento Web e Tecnologia": "Thiago Augusto — Web Development and Technology"
+};
+function siteTranslate(text) { return document.documentElement.lang === "en" ? (siteDictionary[text] || text) : text; }
 // CINEMATIC BRAND REVEAL — abertura única por sessão
 (() => {
     const root = document.documentElement;
@@ -98,8 +261,8 @@
     function setMenu(open, restoreFocus = false) {
         nav.classList.toggle('active', open);
         menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.setAttribute('aria-label', open ? 'Fechar índice' : 'Abrir índice');
-        menuText.textContent = open ? 'Fechar' : 'Explorar';
+        menuBtn.setAttribute('aria-label', siteTranslate(open ? 'Fechar índice' : 'Abrir índice'));
+        menuText.textContent = siteTranslate(open ? 'Fechar' : 'Explorar');
         menuIcon.textContent = open ? '✕' : '☰';
         if (restoreFocus) menuBtn.focus();
     }
@@ -1251,43 +1414,23 @@ if (anoAtual) {
         panels.some(panel => !panel || !section.contains(panel))
     ) return;
 
-    // ACESSIBILIDADE
-
-    tablist.setAttribute('role', 'tablist');
-    tablist.setAttribute(
-        'aria-label',
-        'Serviços de desenvolvimento web'
-    );
-
     const orientation = window.matchMedia('(min-width: 992px)');
+    const mobile = window.matchMedia('(max-width: 767.98px)');
 
-    const updateOrientation = () => {
-        tablist.setAttribute(
-            'aria-orientation',
-            orientation.matches ? 'vertical' : 'horizontal'
+    function updateOrientation() {
+        if (!mobile.matches) tablist.setAttribute(
+            'aria-orientation', orientation.matches ? 'vertical' : 'horizontal'
         );
-    };
-
-    updateOrientation();
-
+    }
     orientation.addEventListener('change', updateOrientation);
-
-    tabs.forEach((tab, index) => {
-
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-controls', panels[index].id);
-
-        panels[index].setAttribute('role', 'tabpanel');
-        panels[index].setAttribute('aria-labelledby', tab.id);
-        panels[index].tabIndex = 0;
-
-    });
 
     // CONTROLE DO SERVIÇO ATIVO
 
     let active = -1;
 
     function activate(index, focus = false) {
+
+        if (mobile.matches) return;
 
         if (index !== active) {
 
@@ -1331,6 +1474,7 @@ if (anoAtual) {
 
         tab.addEventListener('keydown', event => {
 
+            if (mobile.matches) return;
             let next;
 
             switch (event.key) {
@@ -1377,19 +1521,51 @@ if (anoAtual) {
 
     });
 
-    // INICIALIZAÇÃO
+    // Alterna a apresentação sem duplicar serviços ou esconder conteúdo do leitor de tela.
+    function syncMode() {
+        const focused = document.activeElement;
+        const focusIndex = tabs.findIndex(tab => tab === focused);
+        const panelIndex = panels.findIndex(panel => panel.contains(focused));
+        const previous = active < 0 ? 0 : active;
 
-    activate(0);
-
-    layout.classList.add('is-ready');
-
-
-
-})()
-
-;
-
-
+        if (mobile.matches) {
+            layout.classList.remove('is-ready');
+            tablist.removeAttribute('role');
+            tablist.removeAttribute('aria-label');
+            tablist.removeAttribute('aria-orientation');
+            tabs.forEach((tab, i) => {
+                ['role', 'aria-controls', 'aria-selected', 'tabindex'].forEach(attr => tab.removeAttribute(attr));
+                const panel = panels[i];
+                panel.hidden = false;
+                panel.classList.remove('sx-enter');
+                ['role', 'aria-labelledby', 'tabindex'].forEach(attr => panel.removeAttribute(attr));
+            });
+            if (focusIndex >= 0 || panelIndex >= 0) {
+                const heading = panels[Math.max(focusIndex, panelIndex)].querySelector('.sx-eyebrow');
+                heading.tabIndex = -1;
+                heading.focus({ preventScroll: true });
+            }
+        } else {
+            tablist.setAttribute('role', 'tablist');
+            tablist.setAttribute('aria-label', siteTranslate('Serviços de desenvolvimento web'));
+            updateOrientation();
+            tabs.forEach((tab, i) => {
+                tab.setAttribute('role', 'tab');
+                tab.setAttribute('aria-controls', panels[i].id);
+                panels[i].setAttribute('role', 'tabpanel');
+                panels[i].setAttribute('aria-labelledby', tab.id);
+                panels[i].tabIndex = 0;
+                panels[i].querySelector('.sx-eyebrow')?.removeAttribute('tabindex');
+            });
+            active = -1;
+            activate(panelIndex >= 0 ? panelIndex : previous);
+            layout.classList.add('is-ready');
+            if (panelIndex >= 0 || focused === section.querySelector('.sx-mobile-cta')) tabs[active].focus({preventScroll: true});
+        }
+    }
+    mobile.addEventListener('change', syncMode);
+    syncMode();
+})();
 
 // FIM DOS SERVIÇOS
 
@@ -2004,15 +2180,15 @@ if (anoAtual) {
         const descricao = projeto.value.trim();
 
         const mensagem = [
-            'Olá, Thiago! Gostaria de saber mais sobre seus serviços e conversar sobre um possível projeto.',
+            document.documentElement.lang === 'en' ? 'Hello, Thiago! I would like to learn more about your services and discuss a potential project.' : 'Olá, Thiago! Gostaria de saber mais sobre seus serviços e conversar sobre um possível projeto.',
 
-            `*Serviço de interesse:* ${servico.value}.`,
+            document.documentElement.lang === 'en' ? `*Service of interest:* ${siteTranslate(servico.value)}.` : `*Serviço de interesse:* ${servico.value}.`,
 
             descricao
-                ? `*Sobre o projeto:* ${descricao}`
+                ? (document.documentElement.lang === 'en' ? `*About the project:* ${descricao}` : `*Sobre o projeto:* ${descricao}`)
                 : '',
 
-            'Podemos conversar sobre as possibilidades?'
+            document.documentElement.lang === 'en' ? 'Can we discuss the possibilities?' : 'Podemos conversar sobre as possibilidades?'
 
         ].filter(Boolean).join('\n\n');
 
@@ -2020,4 +2196,73 @@ if (anoAtual) {
 
     });
 
+})();
+// NAVBAR — IDIOMA E TEMA
+(() => {
+    const root = document.documentElement;
+    const tools = document.querySelector('.nav-tools');
+    const language = tools?.querySelector('.nav-language');
+    const theme = tools?.querySelector('.nav-theme');
+    if (!language || !theme) return;
+    const read = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+    const save = (key,value) => { try { localStorage.setItem(key,value); } catch (_) {} };
+    const normalize = value => value.trim().replace(/\s+/g,' ');
+    const records = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest('script, style, .li-menu-text, .nav-tools, .bp-sr')) continue;
+        const key = normalize(node.nodeValue);
+        if (Object.hasOwn(siteDictionary,key)) records.push({node, original:node.nodeValue,key});
+    }
+    const attrs = [];
+    document.querySelectorAll('[alt],[aria-label],[placeholder],meta[content]').forEach(el => {
+        if (el.closest('.nav-tools') || el.matches('.menu-btn')) return;
+        for (const attr of ['alt','aria-label','placeholder','content']) {
+            const original = el.getAttribute(attr);
+            if (original && Object.hasOwn(siteDictionary,original)) attrs.push({el,attr,original});
+        }
+    });
+    const originalTitle = document.title;
+    const whatsapp = document.querySelector('.bt-whatsApp');
+    const originalWhatsApp = whatsapp?.getAttribute('href');
+    function setLanguage(en) {
+        root.lang = en ? 'en' : 'pt-BR';
+        records.forEach(({node,original,key}) => { node.nodeValue = en ? original.replace(/\S[\s\S]*\S|\S/,siteDictionary[key]) : original; });
+        attrs.forEach(({el,attr,original}) => el.setAttribute(attr,siteTranslate(original)));
+        document.title = siteTranslate(originalTitle);
+        const menu = tools.querySelector('.menu-btn');
+        const open = menu.getAttribute('aria-expanded') === 'true';
+        menu.querySelector('.li-menu-text').textContent = siteTranslate(open ? 'Fechar' : 'Explorar');
+        menu.setAttribute('aria-label',siteTranslate(open ? 'Fechar índice' : 'Abrir índice'));
+        language.textContent = en ? 'EN' : 'PT';
+        language.lang = en ? 'en' : 'pt-BR';
+        language.setAttribute('aria-label', en ? 'Switch language to Portuguese' : 'Mudar idioma para inglês');
+        const status = document.querySelector('.bp-sr');
+        if (status) status.textContent = '';
+        if (whatsapp && originalWhatsApp) {
+            const url = new URL(originalWhatsApp);
+            if (en) url.searchParams.set('text','Hello! I would like more information about your services.');
+            whatsapp.href = en ? url.href : originalWhatsApp;
+        }
+        updateThemeLabel();
+        save('site-language',root.lang);
+    }
+    function updateThemeLabel() {
+        const light = root.dataset.theme === 'light';
+        theme.setAttribute('aria-pressed',String(light));
+        theme.setAttribute('aria-label',root.lang === 'en' ? (light ? 'Switch to dark theme' : 'Switch to light theme') : (light ? 'Ativar tema escuro' : 'Ativar tema claro'));
+        theme.querySelector('i').className = 'fa-solid ' + (light ? 'fa-sun' : 'fa-moon');
+    }
+    function setTheme(light) {
+        root.dataset.theme = light ? 'light' : 'dark';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content',light ? '#F5F7FA' : '#080F1E');
+        updateThemeLabel();
+        save('site-theme',root.dataset.theme);
+    }
+    language.addEventListener('click',() => setLanguage(root.lang !== 'en'));
+    theme.addEventListener('click',() => setTheme(root.dataset.theme !== 'light'));
+    setTheme(read('site-theme') === 'light');
+    setLanguage(read('site-language') === 'en');
+    tools.hidden = false;
 })();

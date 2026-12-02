@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080F1E">
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark'; } catch (_) {}
+    </script>
 
     <!-- SEO -->
     <title>Criação de Sites Profissionais | Thiago Augusto</title>
@@ -142,11 +145,15 @@
     <header class="navbar living-header">
         <a href="#inicio" class="meu-nome">thiagoaugusto.</a>
 
+        <div class="nav-tools" hidden>
+            <button class="nav-language" type="button" aria-label="Mudar idioma para inglês" lang="pt-BR">PT</button>
+            <button class="nav-theme" type="button" aria-label="Ativar tema claro" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
         <button class="menu-btn" type="button" aria-label="Abrir índice"
                 aria-controls="navMobile" aria-expanded="false">
             <span class="li-menu-text">Explorar</span>
             <span class="li-menu-icon" aria-hidden="true">☰</span>
         </button>
+        </div>
 
         <nav class="nav-desktop living-index" id="navMobile" aria-label="Navegação principal">
             <a href="#inicio" class="meu-nome li-brand-dock" inert>
@@ -428,8 +435,10 @@
                 <div class="sx-panels">
                     <article class="sx-panel" id="sx-panel-institucional">
                         <div>
-                            <span class="sx-eyebrow">Sites institucionais</span>
-                            <h3>Sua empresa bem apresentada.</h3>
+                            <i class="sx-mobile-icon fa-solid fa-globe" aria-hidden="true"></i>
+                            <h3 class="sx-eyebrow">Sites institucionais</h3>
+                            <p class="sx-mobile-summary">Presença digital</p>
+                            <p class="sx-headline">Sua empresa bem apresentada.</p>
                             <p>Um site profissional que apresenta seus serviços, fortalece sua credibilidade e facilita o contato com clientes.</p>
                             <a class="sx-link" href="#section-formulario">Quero um site profissional <span aria-hidden="true">↗</span></a>
                         </div>
@@ -439,8 +448,10 @@
                     </article>
                     <article class="sx-panel" id="sx-panel-landing">
                         <div>
-                            <span class="sx-eyebrow">Landing pages</span>
-                            <h3>Foco em vendas. Mais ação.</h3>
+                            <i class="sx-mobile-icon fa-solid fa-window-maximize" aria-hidden="true"></i>
+                            <h3 class="sx-eyebrow">Landing pages</h3>
+                            <p class="sx-mobile-summary">Vendas e conversão</p>
+                            <p class="sx-headline">Foco em vendas. Mais ação.</p>
                             <p>Páginas focadas em <b>vendas, conversão, oferta,</b> com comunicação objetiva e chamadas para ação que facilitam a geração de contatos.</p>
                             <a class="sx-link" href="#section-formulario">Quero uma landing page <span aria-hidden="true">↗</span></a>
                         </div>
@@ -450,8 +461,10 @@
                     </article>
                     <article class="sx-panel" id="sx-panel-redesign">
                         <div>
-                            <span class="sx-eyebrow">Redesign de sites</span>
-                            <h3>Seu site pode ir além.</h3>
+                            <i class="sx-mobile-icon fa-solid fa-pen-ruler" aria-hidden="true"></i>
+                            <h3 class="sx-eyebrow">Redesign de sites</h3>
+                            <p class="sx-mobile-summary">Modernização digital</p>
+                            <p class="sx-headline">Seu site pode ir além.</p>
                             <p>Modernizo sites existentes, aprimorando a identidade visual, a navegação e a experiência em diferentes dispositivos.</p>
                             <a class="sx-link" href="#section-formulario">Quero renovar meu site <span aria-hidden="true">↗</span></a>
                         </div>
@@ -461,8 +474,10 @@
                     </article>
                     <article class="sx-panel" id="sx-panel-manutencao">
                         <div>
-                            <span class="sx-eyebrow">Manutenção web</span>
-                            <h3>Seu site continua evoluindo.</h3>
+                            <i class="sx-mobile-icon fa-solid fa-wrench" aria-hidden="true"></i>
+                            <h3 class="sx-eyebrow">Manutenção web</h3>
+                            <p class="sx-mobile-summary">Suporte e evolução</p>
+                            <p class="sx-headline">Seu site continua evoluindo.</p>
                             <p>Atualizações, ajustes de conteúdo e acompanhamento técnico para manter seu site funcional e alinhado às necessidades do negócio.</p>
                             <a class="sx-link" href="#section-formulario">Quero cuidar do meu site <span aria-hidden="true">↗</span></a>
                         </div>
@@ -472,6 +487,7 @@
                     </article>
                 </div>
             </div>
+            <a class="sx-mobile-cta" href="#section-formulario">Vamos conversar sobre seu projeto <span aria-hidden="true">↗</span></a>
             <div class="sx-differentials">
                 <strong>Diferenciais do meu trabalho:</strong>
                 <ul>
@@ -893,15 +909,6 @@
 
                 </h2>
 
-                <a href="https://www.linkedin.com/in/thiagoaugustx/"
-                class="sobre-assinatura"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                    Veja o meu LinkedIn
-                    <span aria-hidden="true">↗</span>
-
-                </a>
 
             </div>
 
@@ -953,6 +960,16 @@
                 </ul>
 
             </div>
+
+                <a href="https://www.linkedin.com/in/thiagoaugustx/"
+                class="sobre-assinatura"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                    Veja o meu LinkedIn
+                    <span aria-hidden="true">↗</span>
+
+                </a>
         </div>
         </section>
 
