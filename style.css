@@ -49,6 +49,24 @@
     --li-rail: 192px;
     --li-bg: #0D1727;
     --li-top: 84px;
+
+    /* Durações */
+    --motion-fast: 250ms;
+    --motion-normal: 500ms;
+    --motion-slow: 1000ms;
+    --motion-cinematic: 1400ms;
+
+    /* Intervalo entre elementos */
+    --motion-stagger: 120ms;
+
+    /* Curvas de aceleração */
+    --ease-standard: cubic-bezier(.2, .7, .3, 1);
+    --ease-emphasized: cubic-bezier(.16, 1, .3, 1);
+
+    /* Distâncias */
+    --motion-distance-sm: 8px;
+    --motion-distance-md: 16px;
+    --motion-distance-lg: 24px;
 }
 
 /* CONFIGURAÇÕES GERAIS */
@@ -3073,7 +3091,7 @@ html {
 
 #servicos .sx-panel .sx-headline { font-size: clamp(22px,2.2vw,30px); line-height: 1.18; color: var(--sx-text); letter-spacing: -.025em; margin: 0 0 10px; font-weight: 900; }
 
-#servicos .sx-panel p:not(.sx-headline) { font-size: 15px; line-height: 1.6; color: var(--sx-muted); margin: 0; max-width: 44ch; }
+#servicos .sx-panel p:not(.sx-headline) { font-size: 16px; line-height: 1.6; color: var(--sx-muted); margin: 0; max-width: 44ch; }
 
 #servicos .sx-link { display: inline-flex; align-items: center; gap: 12px; color: var(--sx-cyan); font-size: 14px; font-weight: 700; min-height: 44px; margin-top: 12px; text-decoration: none; }
 #servicos .sx-link span { transition: transform .24s; }
@@ -4034,7 +4052,7 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
 
     color: var(--cor-texto);
 
-    font-size: 16px !important;
+    font-size: 22px !important;
 
     line-height: 1.5;
 }
@@ -4044,7 +4062,7 @@ html.brand-intro-complete :is(.hero-entrada, .hero-background) {
 
     color: var(--cor-texto-secundario);
 
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.75;
 }
 
@@ -5036,3 +5054,2068 @@ html[data-theme="light"] .li-cta:focus-visible { outline-color: #FFFFFF; }
     html[data-theme="light"] #banner-principal .hero-retrato::after { background: linear-gradient(90deg,#F5F7FA99,transparent 42%),linear-gradient(0deg,#F5F7FA,transparent 35%); }
 }
 /* As seções Ice Blue já têm paletas claras próprias. */
+
+/* ==================================================
+   LIVING MOTION SYSTEM V1
+   Animações orientadas à rolagem
+   ================================================== */
+
+/* CONFIGURAÇÕES DO SISTEMA */
+
+.lm-element {
+    --lm-delay: 0ms;
+    --lm-distance: var(--motion-distance-lg);
+    --lm-duration: var(--motion-slow);
+}
+
+/* ==================================================
+   01. REVELAÇÃO VERTICAL
+   ================================================== */
+
+.lm-element[data-lm="up"].lm-pending {
+    opacity: 0;
+    translate: 0 var(--lm-distance);
+}
+
+.lm-element[data-lm="up"].lm-visible {
+    animation: lmRevealUp
+        var(--lm-duration)
+        var(--ease-emphasized)
+        var(--lm-delay)
+        backwards;
+}
+
+@keyframes lmRevealUp {
+    from {
+        opacity: 0;
+        translate: 0 var(--lm-distance);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ==================================================
+   02. REVELAÇÃO HORIZONTAL
+   ================================================== */
+
+.lm-element[data-lm="left"].lm-pending {
+    opacity: 0;
+    translate: calc(-1 * var(--lm-distance)) 0;
+}
+
+.lm-element[data-lm="right"].lm-pending {
+    opacity: 0;
+    translate: var(--lm-distance) 0;
+}
+
+.lm-element[data-lm="left"].lm-visible {
+    animation: lmRevealLeft
+        var(--lm-duration)
+        var(--ease-emphasized)
+        var(--lm-delay)
+        backwards;
+}
+
+.lm-element[data-lm="right"].lm-visible {
+    animation: lmRevealRight
+        var(--lm-duration)
+        var(--ease-emphasized)
+        var(--lm-delay)
+        backwards;
+}
+
+@keyframes lmRevealLeft {
+    from {
+        opacity: 0;
+        translate: calc(-1 * var(--lm-distance)) 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes lmRevealRight {
+    from {
+        opacity: 0;
+        translate: var(--lm-distance) 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ==================================================
+   03. MASK REVEAL
+   Fotografias e projetos
+   ================================================== */
+
+.lm-element[data-lm="mask"].lm-pending {
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+}
+
+.lm-element[data-lm="mask"].lm-visible {
+    animation: lmMaskReveal
+        var(--motion-cinematic)
+        var(--ease-emphasized)
+        var(--lm-delay)
+        backwards;
+}
+
+@keyframes lmMaskReveal {
+    from {
+        -webkit-clip-path: inset(0 100% 0 0);
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        -webkit-clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* ==================================================
+   04. EDITORIAL PORTRAIT
+   Revelação vertical da fotografia
+   ================================================== */
+
+.lm-element[data-lm="portrait"].lm-pending {
+    -webkit-clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+}
+
+.lm-element[data-lm="portrait"].lm-visible {
+    animation: lmPortraitReveal
+        var(--motion-cinematic)
+        var(--ease-emphasized)
+        var(--lm-delay)
+        backwards;
+}
+
+@keyframes lmPortraitReveal {
+    from {
+        -webkit-clip-path: inset(0 0 100% 0);
+        clip-path: inset(0 0 100% 0);
+        opacity: 0.4;
+    }
+
+    to {
+        -webkit-clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+}
+
+/* ==================================================
+   05. SEQUENTIAL ASSEMBLY
+   Serviços, competências e módulos
+   ================================================== */
+
+.lm-element[data-lm="assembly"].lm-pending {
+    opacity: 0;
+    translate: 0 var(--motion-distance-md);
+}
+
+.lm-element[data-lm="assembly"].lm-visible {
+    animation: lmAssembly
+        var(--motion-slow)
+        var(--ease-emphasized)
+        var(--lm-delay)
+        backwards;
+}
+
+@keyframes lmAssembly {
+    from {
+        opacity: 0;
+        translate: 0 var(--motion-distance-md);
+        scale: 0.97;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+/* ==================================================
+   06. HERO — CINEMATIC DEPARTURE
+   Movimento vinculado à rolagem
+   ================================================== */
+
+#banner-principal {
+    --lm-hero-progress: 0;
+    --lm-hero-text-y: 0px;
+    --lm-hero-photo-y: 0px;
+    --lm-hero-background-y: 0px;
+    --lm-hero-opacity: 1;
+}
+
+/* Preserva as animações originais da Hero */
+
+html.lm-ready:not(.brand-intro-pending):not(.brand-intro-playing)
+#banner-principal .hero-conteudo {
+    translate: 0 var(--lm-hero-text-y);
+    opacity: var(--lm-hero-opacity);
+}
+
+html.lm-ready:not(.brand-intro-pending):not(.brand-intro-playing)
+#banner-principal .hero-foto {
+    translate: 0 var(--lm-hero-photo-y);
+}
+
+html.lm-ready:not(.brand-intro-pending):not(.brand-intro-playing)
+#banner-principal .hero-grid {
+    translate: 0 var(--lm-hero-background-y);
+}
+
+/* Mantém os botões legíveis durante navegação por teclado */
+
+#banner-principal:focus-within .hero-conteudo {
+    opacity: 1 !important;
+    translate: none !important;
+}
+
+/* ==================================================
+   07. LINE REVEAL
+   Linhas técnicas e divisórias
+   ================================================== */
+
+.lm-line {
+    position: relative;
+}
+
+.lm-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: var(--gradiente-principal);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lm-line.lm-line-visible::after {
+    animation: lmLineDraw
+        var(--motion-cinematic)
+        var(--ease-emphasized)
+        both;
+}
+
+@keyframes lmLineDraw {
+    0% {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.75;
+    }
+
+    75% {
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+
+/* ==================================================
+   08. CONTATO — FINAL ASSEMBLY
+   ================================================== */
+
+.contato-container.lm-contact {
+    position: relative;
+}
+
+.contato-container.lm-contact::after {
+    content: "";
+    position: absolute;
+
+    inset: 0;
+    border: 1px solid var(--cor-ciano);
+    border-radius: inherit;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.contato-container.lm-contact.lm-contact-visible::after {
+    animation: lmContactBorder
+        var(--motion-cinematic)
+        var(--ease-standard)
+        both;
+}
+
+@keyframes lmContactBorder {
+    0% {
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 0.65;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ==================================================
+   09. RESPONSIVIDADE MOBILE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .lm-element {
+        --lm-distance: var(--motion-distance-sm);
+        --lm-duration: 450ms;
+    }
+
+    .lm-element[data-lm="left"].lm-pending,
+    .lm-element[data-lm="right"].lm-pending {
+        translate: 0 var(--motion-distance-sm);
+    }
+
+    .lm-element[data-lm="left"].lm-visible,
+    .lm-element[data-lm="right"].lm-visible {
+        animation-name: lmRevealUp;
+    }
+
+    .lm-element[data-lm="portrait"].lm-visible,
+    .lm-element[data-lm="mask"].lm-visible {
+        animation-duration: 550ms;
+    }
+
+}
+
+/* ==================================================
+   10. ACESSIBILIDADE
+   ================================================== */
+
+/* Não esconde elementos que recebem foco */
+
+.lm-element:focus,
+.lm-element:focus-within {
+    opacity: 1 !important;
+    translate: none !important;
+    -webkit-clip-path: none !important;
+    clip-path: none !important;
+    scale: none !important;
+    animation: none !important;
+}
+
+/* Respeita a preferência de movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lm-element,
+    .lm-element.lm-pending,
+    .lm-element.lm-visible {
+        opacity: 1 !important;
+        translate: none !important;
+        -webkit-clip-path: none !important;
+        clip-path: none !important;
+        scale: none !important;
+        animation: none !important;
+    }
+
+    #banner-principal .hero-conteudo,
+    #banner-principal .hero-foto,
+    #banner-principal .hero-grid {
+        translate: none !important;
+        opacity: 1 !important;
+    }
+
+    .lm-line::after,
+    .contato-container.lm-contact::after {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+
+}
+
+/* ==================================================
+   FIM — LIVING MOTION SYSTEM V1
+   ================================================== */
+
+   /* ==================================================
+   HERO BUTTONS — TECHNICAL MINIMALISM
+   ================================================== */
+
+.hero-botoes {
+    gap: 28px;
+    margin-top: 38px;
+}
+
+/* CONFIGURAÇÕES COMPARTILHADAS */
+
+.hero-botoes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 54px;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-fast) var(--ease-standard),
+        box-shadow var(--motion-fast) var(--ease-standard);
+}
+
+/* BOTÃO PRINCIPAL */
+
+.hero-button-principal {
+    gap: 20px !important;
+
+    padding: 14px 20px;
+
+    background: var(--cor-ciano);
+    color: var(--cor-fundo);
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    box-shadow: none;
+}
+
+/* DIVISÓRIA E ÍCONE */
+
+.hero-button-principal span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 24px;
+
+    padding-left: 16px;
+
+    border-left: 1px solid currentColor;
+    border-color: color-mix(
+        in srgb,
+        currentColor 25%,
+        transparent
+    );
+
+    transform: none;
+
+    font-size: 16px;
+}
+
+.hero-botoes a i {
+    transition:
+        transform var(--motion-fast) var(--ease-standard);
+}
+
+/* BOTÃO SECUNDÁRIO */
+
+.hero-button-secundario {
+    gap: 12px !important;
+
+    padding: 12px 0;
+
+    background: transparent;
+    color: var(--cor-texto);
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.hero-button-secundario span {
+    display: inline-flex;
+    align-items: center;
+
+    color: var(--cor-ciano);
+
+    font-size: 14px;
+}
+
+/* MICROINTERAÇÕES — HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .hero-button-principal:hover {
+        background: #60D8EF;
+        transform: translateY(-2px);
+
+        box-shadow: 0 5px 18px #26C6E51A;
+    }
+
+    .hero-button-secundario:hover {
+        color: var(--cor-ciano);
+    }
+
+    /* Mantém a divisória imóvel */
+
+    .hero-button-principal:hover span,
+    .hero-button-secundario:hover span {
+        transform: none;
+    }
+
+    .hero-button-principal:hover i {
+        transform: translate(3px, -3px);
+    }
+
+    .hero-button-secundario:hover i {
+        transform: translateX(5px);
+    }
+}
+
+/* ESTADO ACTIVE */
+
+.hero-botoes a:active {
+    transform: scale(0.98);
+}
+
+/* ACESSIBILIDADE */
+
+.hero-botoes a:focus-visible {
+    outline: 2px solid var(--cor-ciano);
+    outline-offset: 5px;
+}
+
+/* ==================================================
+   LIGHT MODE
+   ================================================== */
+
+html[data-theme="light"] .hero-button-principal {
+    background: var(--cor-ciano);
+    color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    html[data-theme="light"] .hero-button-principal:hover {
+        background: #07566E;
+        color: #FFFFFF;
+    }
+
+}
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .hero-botoes {
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .hero-botoes a {
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    .hero-button-principal {
+        gap: 12px !important;
+        padding: 12px 14px;
+    }
+
+    .hero-button-principal span {
+        min-height: 20px;
+        padding-left: 12px;
+        font-size: 14px;
+    }
+
+    .hero-button-secundario {
+        gap: 10px !important;
+    }
+
+}
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-botoes a,
+    .hero-botoes a i,
+    .hero-botoes a span {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+
+/* FIM — HERO BUTTONS */
+
+/* ==================================================
+   EDITORIAL TECH HERO V2
+   ================================================== */
+
+
+/* ==================================================
+   01. DESCRIÇÃO COMERCIAL — DESKTOP
+   ================================================== */
+
+@media (min-width: 768px) {
+
+    #banner-principal .hero-descricao-mobile {
+
+        display: block;
+
+        max-width: 490px;
+
+        margin-top: 24px;
+
+        color: var(--cor-texto-secundario);
+
+        font-size: clamp(15px, 1.15vw, 18px);
+
+        font-weight: 400;
+
+        line-height: 1.65;
+
+    }
+
+}
+
+
+/* ==================================================
+   02. BACKGROUND ARQUITETÔNICO
+   ================================================== */
+
+.hero-blueprint {
+
+    position: absolute;
+
+    top: 8%;
+    right: 2%;
+
+    width: 48%;
+    height: 84%;
+
+    pointer-events: none;
+
+    overflow: visible;
+
+    opacity: 0.65;
+
+}
+
+.hero-blueprint-corners {
+
+    stroke: var(--cor-azul);
+    stroke-width: 1;
+
+    opacity: 0.55;
+
+}
+
+.hero-blueprint-circuits {
+
+    stroke: var(--cor-ciano);
+    stroke-width: 0.8;
+
+    opacity: 0.28;
+
+}
+
+.hero-blueprint-nodes {
+
+    stroke: var(--cor-ciano);
+    stroke-width: 1;
+
+    opacity: 0.65;
+
+}
+
+.hero-blueprint-coordinates {
+
+    stroke: var(--cor-texto-secundario);
+    stroke-width: 0.8;
+
+    opacity: 0.30;
+
+}
+
+@media (min-width: 768px) {
+
+    #banner-principal .hero-grid {
+
+        background-size: 34px 34px;
+
+        opacity: 0.42;
+
+    }
+
+    #banner-principal .hero-curvas {
+
+        opacity: 0.36;
+
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .hero-blueprint {
+        display: none;
+    }
+
+}
+
+
+/* ==================================================
+   03. TRATAMENTO DA FOTOGRAFIA
+   ================================================== */
+
+@media (min-width: 768px) {
+
+    #banner-principal .hero-foto {
+
+        filter:
+            brightness(1.07)
+            contrast(1.025)
+            saturate(0.98);
+
+    }
+
+}
+
+
+/* ==================================================
+   04. TECHNICAL MINIMALISM — BOTÕES
+   ================================================== */
+
+@media (min-width: 768px) {
+
+    #banner-principal .hero-botoes {
+
+        gap: 28px;
+
+        margin-top: 30px;
+
+    }
+
+    #banner-principal .hero-botoes a {
+
+        min-height: 54px;
+
+        font-size: 16px;
+
+        font-weight: 700;
+
+        line-height: 1.4;
+
+    }
+
+}
+
+#banner-principal .hero-botoes a {
+
+    transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-fast) var(--ease-standard),
+        box-shadow var(--motion-fast) var(--ease-standard);
+
+}
+
+
+/* BOTÃO PRINCIPAL */
+
+#banner-principal .hero-button-principal {
+
+    gap: 20px;
+
+    padding: 14px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 4px;
+
+    background: var(--cor-ciano);
+
+    color: var(--cor-fundo);
+
+    box-shadow: none;
+
+}
+
+
+/* DIVISÓRIA */
+
+#banner-principal .hero-button-principal span {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: 24px;
+
+    padding-left: 16px;
+
+    border-left: 1px solid currentColor;
+
+    border-color: color-mix(
+        in srgb,
+        currentColor 25%,
+        transparent
+    );
+
+    transform: none;
+
+}
+
+
+/* BOTÃO SECUNDÁRIO */
+
+#banner-principal .hero-button-secundario {
+
+    gap: 12px;
+
+    background: transparent;
+
+    border-radius: 4px;
+
+    color: var(--cor-texto);
+
+}
+
+#banner-principal .hero-button-secundario span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    color: var(--cor-ciano);
+
+}
+
+.hero-botoes svg {
+
+    flex-shrink: 0;
+
+    transition:
+        transform var(--motion-fast) var(--ease-standard);
+
+}
+
+
+/* INTERAÇÕES */
+
+@media (hover: hover) and (pointer: fine) {
+
+    #banner-principal .hero-button-principal:hover {
+
+        background: #60D8EF;
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 5px 18px #26C6E51A;
+
+    }
+
+    #banner-principal .hero-button-secundario:hover {
+
+        color: var(--cor-ciano);
+
+    }
+
+    #banner-principal .hero-botoes a:hover span {
+
+        transform: none;
+
+    }
+
+    .hero-button-principal:hover svg {
+
+        transform: translate(3px, -3px);
+
+    }
+
+    .hero-button-secundario:hover svg {
+
+        transform: translateX(4px);
+
+    }
+
+}
+
+#banner-principal .hero-botoes a:active {
+
+    transform: scale(0.98);
+
+}
+
+#banner-principal .hero-botoes a:focus-visible {
+
+    outline: 2px solid var(--cor-ciano);
+
+    outline-offset: 5px;
+
+}
+
+
+/* ==================================================
+   05. HOLOGRAPHIC GLASS BLUEPRINT
+   ================================================== */
+
+
+/* TOKENS LOCAIS DO CARD */
+
+.hero-blueprint-card {
+
+    --hgb-surface-start: rgba(20, 43, 63, 0.96);
+
+    --hgb-surface-end: rgba(18, 23, 48, 0.94);
+
+    --hgb-grid-color: #328CF413;
+
+    --hgb-text: var(--cor-texto);
+
+    --hgb-muted: var(--cor-texto-secundario);
+
+    --hgb-line: #328CF433;
+
+    --hgb-glow: #328CF41A;
+
+}
+
+
+/* DIMENSÕES */
+
+@media (min-width: 768px) {
+
+    #banner-principal .hero-card-area {
+
+        width: min(54%, 320px);
+
+    }
+
+    #banner-principal .hero-card-flutuante {
+
+        max-width: 320px;
+
+        animation:
+            hgbFloating 6s ease-in-out infinite;
+
+    }
+
+}
+
+
+/* SUPERFÍCIE DE VIDRO */
+
+#heroCard.hero-blueprint-card {
+
+    --rotate-z: -2deg;
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: block;
+
+    width: 100%;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    background:
+
+        linear-gradient(
+            125deg,
+            var(--hgb-surface-start),
+            var(--hgb-surface-end)
+        ) padding-box,
+
+        linear-gradient(
+            125deg,
+            var(--cor-ciano),
+            var(--cor-azul) 50%,
+            var(--cor-violeta)
+        ) border-box;
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+
+        0 12px 30px #00000020,
+
+        0 0 22px var(--hgb-glow),
+
+        inset 0 0 20px #328CF40A;
+
+    transform:
+
+        rotateX(var(--rotate-x))
+
+        rotateY(var(--rotate-y))
+
+        rotateZ(var(--rotate-z));
+
+    transform-style: preserve-3d;
+
+    transition:
+
+        transform var(--motion-normal) var(--ease-emphasized),
+
+        box-shadow var(--motion-normal) var(--ease-standard);
+
+}
+
+
+/* GRID BLUEPRINT */
+
+.hgb-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background-image:
+
+        linear-gradient(
+            var(--hgb-grid-color) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            var(--hgb-grid-color) 1px,
+            transparent 1px
+        );
+
+    background-size: 17px 17px;
+
+    -webkit-mask-image: linear-gradient(
+        135deg,
+        #000,
+        transparent 95%
+    );
+    mask-image: linear-gradient(
+        135deg,
+        #000,
+        transparent 95%
+    );
+
+}
+
+
+/* REFLEXO DE VIDRO */
+
+.hgb-reflection {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+            125deg,
+            #FFFFFF0B,
+            transparent 38%,
+            #328CF40A 70%,
+            transparent
+        );
+
+    opacity: 0.8;
+
+}
+
+
+/* SPOTLIGHT INTERATIVO */
+
+#heroCard.hero-blueprint-card::before {
+
+    z-index: -1;
+
+    background: radial-gradient(
+
+        circle at var(--mouse-x) var(--mouse-y),
+
+        #26C6E520,
+
+        transparent 65%
+
+    );
+
+}
+
+#heroCardArea.interagindo .hero-blueprint-card {
+
+    box-shadow:
+
+        0 14px 35px #00000025,
+
+        0 0 22px #26C6E522,
+
+        0 0 32px #5B38E519,
+
+        inset 0 0 24px #26C6E508;
+
+    transition:
+
+        transform 120ms ease-out,
+
+        box-shadow var(--motion-normal) var(--ease-standard);
+
+}
+
+
+/* ==================================================
+   06. MARCADORES ARQUITETÔNICOS
+   ================================================== */
+
+.hgb-corner {
+
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    border: 1px solid var(--cor-ciano);
+
+    opacity: 0.55;
+
+    pointer-events: none;
+
+}
+
+.hgb-top-left {
+
+    top: 8px;
+    left: 8px;
+
+    border-right: 0;
+    border-bottom: 0;
+
+}
+
+.hgb-top-right {
+
+    top: 8px;
+    right: 8px;
+
+    border-left: 0;
+    border-bottom: 0;
+
+    border-color: var(--cor-violeta-texto);
+
+}
+
+.hgb-bottom-left {
+
+    bottom: 8px;
+    left: 8px;
+
+    border-right: 0;
+    border-top: 0;
+
+}
+
+.hgb-bottom-right {
+
+    bottom: 8px;
+    right: 8px;
+
+    border-left: 0;
+    border-top: 0;
+
+    border-color: var(--cor-violeta-texto);
+
+}
+
+
+/* ==================================================
+   07. CABEÇALHO E CIRCUITO
+   ================================================== */
+
+.hgb-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+}
+
+#heroCard .hero-card-icone {
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0;
+
+    border: 1px solid #26C6E570;
+
+    border-radius: 4px;
+
+    background: #26C6E509;
+
+    color: var(--cor-ciano);
+
+    transform: none;
+
+}
+
+#heroCard .hero-card-icone svg {
+
+    width: 24px;
+    height: 24px;
+
+}
+
+.hgb-circuit {
+
+    display: block;
+
+    flex: 1 1 65px;
+
+    width: 65px;
+
+    min-width: 20px;
+
+    max-width: 90px;
+
+    height: 32px;
+
+    overflow: visible;
+
+}
+
+.hgb-circuit-base {
+
+    stroke: var(--cor-ciano);
+
+    stroke-width: 0.9;
+
+    opacity: 0.4;
+
+}
+
+.hgb-circuit-node {
+
+    fill: none;
+
+    stroke: var(--cor-ciano);
+
+    stroke-width: 1.2;
+
+}
+
+.hgb-circuit-pulse {
+
+    stroke: var(--cor-ciano);
+
+    stroke-width: 1.8;
+
+    stroke-dasharray: 0.15 0.85;
+
+    stroke-dashoffset: 1;
+
+    opacity: 0;
+
+}
+
+#heroCardArea.interagindo .hgb-circuit-pulse {
+
+    opacity: 1;
+
+    animation:
+        hgbCircuitPulse 1.8s linear infinite;
+
+}
+
+.hgb-label {
+
+    flex-shrink: 0;
+
+    max-width: 92px;
+
+    color: var(--hgb-muted);
+
+    font-family: var(--fonte-tecnica);
+
+    font-size: 8px;
+
+    letter-spacing: 0.09em;
+
+    line-height: 1.45;
+
+    text-align: right;
+
+    text-transform: uppercase;
+
+}
+
+
+/* ==================================================
+   08. CONTEÚDO TIPOGRÁFICO
+   ================================================== */
+
+.hgb-content {
+
+    position: relative;
+
+}
+
+#heroCard .hgb-content strong {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--hgb-text);
+
+    font-size: clamp(17px, 1.3vw, 21px);
+
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.025em;
+
+    transform: none;
+
+}
+
+#heroCard .hgb-content p {
+
+    display: block;
+
+    color: var(--hgb-muted);
+
+    font-size: 13px;
+
+    line-height: 1.55;
+
+    transform: none;
+
+}
+
+
+/* ==================================================
+   09. RODAPÉ TÉCNICO
+   ================================================== */
+
+.hgb-footer {
+
+    display: grid;
+
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 17px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid var(--hgb-line);
+
+}
+
+.hgb-footer span {
+
+    color: var(--hgb-muted);
+
+    font-family: var(--fonte-tecnica);
+
+    font-size: 8px;
+
+    line-height: 1.3;
+
+    letter-spacing: 0.07em;
+
+    text-transform: uppercase;
+
+}
+
+.hgb-footer span:first-child {
+
+    color: var(--cor-ciano);
+
+}
+
+.hgb-footer span:nth-child(2) {
+
+    padding-inline: 12px;
+
+    border-inline: 1px solid var(--hgb-line);
+
+    text-align: center;
+
+}
+
+.hgb-footer span:last-child {
+
+    color: var(--cor-violeta-texto);
+
+    text-align: right;
+
+}
+
+
+/* ==================================================
+   10. ANIMAÇÕES HOLOGRÁFICAS
+   ================================================== */
+
+@keyframes hgbFloating {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-4px);
+
+    }
+
+}
+
+@keyframes hgbCircuitPulse {
+
+    from {
+
+        stroke-dashoffset: 1;
+
+    }
+
+    to {
+
+        stroke-dashoffset: 0;
+
+    }
+
+}
+
+@keyframes hgbCornerAssembly {
+
+    from {
+
+        opacity: 0;
+
+        scale: 1.5;
+
+    }
+
+    to {
+
+        opacity: 0.55;
+
+        scale: 1;
+
+    }
+
+}
+
+@keyframes hgbContentAssembly {
+
+    from {
+
+        opacity: 0;
+
+        translate: 0 7px;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        translate: 0 0;
+
+    }
+
+}
+
+
+/* MONTAGEM APÓS A ABERTURA CINEMATOGRÁFICA */
+
+html.hgb-assembled .hgb-corner {
+
+    animation:
+
+        hgbCornerAssembly
+
+        var(--motion-cinematic)
+
+        var(--ease-emphasized)
+
+        backwards;
+
+}
+
+html.hgb-assembled .hgb-header {
+
+    animation:
+
+        hgbContentAssembly
+
+        var(--motion-slow)
+
+        var(--ease-emphasized)
+
+        backwards;
+
+}
+
+html.hgb-assembled .hgb-content {
+
+    animation:
+
+        hgbContentAssembly
+
+        var(--motion-slow)
+
+        var(--ease-emphasized)
+
+        var(--motion-stagger)
+
+        backwards;
+
+}
+
+html.hgb-assembled .hgb-footer {
+
+    animation:
+
+        hgbContentAssembly
+
+        var(--motion-slow)
+
+        var(--ease-emphasized)
+
+        calc(var(--motion-stagger) * 2)
+
+        backwards;
+
+}
+
+
+/* ==================================================
+   11. CONTROLES DO LIVING INDEX
+   ================================================== */
+
+@media (min-width: 1200px) {
+
+    .living-header .nav-tools:not([hidden]) {
+
+        right: calc(var(--li-rail) / 2);
+
+        translate: 50% 0;
+
+    }
+
+}
+
+
+/* ==================================================
+   12. LIGHT MODE
+   ================================================== */
+
+html[data-theme="light"] .hero-blueprint-card {
+
+    --hgb-surface-start: rgba(255, 255, 255, 0.97);
+
+    --hgb-surface-end: rgba(228, 237, 249, 0.95);
+
+    --hgb-grid-color: #2563B810;
+
+    --hgb-line: #2563B82B;
+
+    --hgb-glow: #2563B810;
+
+}
+
+html[data-theme="light"] #heroCard.hero-blueprint-card {
+
+    box-shadow:
+
+        0 12px 28px #16395C15,
+
+        0 0 16px var(--hgb-glow);
+
+}
+
+html[data-theme="light"] #heroCardArea.interagindo
+.hero-blueprint-card {
+
+    box-shadow: 0 14px 30px #16395C22;
+
+}
+
+html[data-theme="light"]
+#banner-principal .hero-button-principal {
+
+    background: var(--cor-ciano);
+
+    color: #FFFFFF;
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    html[data-theme="light"]
+    #banner-principal .hero-button-principal:hover {
+
+        background: #07566E;
+
+        color: #FFFFFF;
+
+    }
+
+}
+
+
+/* ==================================================
+   13. RESPONSIVIDADE
+   ================================================== */
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+    #heroCard.hero-blueprint-card {
+
+        padding: 16px;
+
+    }
+
+    .hgb-label {
+
+        font-size: 7px;
+
+        max-width: 70px;
+
+    }
+
+    .hgb-footer span {
+
+        font-size: 7px;
+
+    }
+
+    .hgb-footer span:nth-child(2) {
+
+        padding-inline: 6px;
+
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    /* Preserva o editorial mobile existente. */
+
+    #banner-principal .hero-card-area {
+
+        display: none;
+
+    }
+
+    #banner-principal .hero-botoes a {
+
+        min-height: 46px;
+
+        font-size: 13px;
+
+    }
+
+    #banner-principal .hero-button-principal {
+
+        gap: 12px;
+
+        padding: 12px 14px;
+
+    }
+
+    #banner-principal .hero-button-principal span {
+
+        padding-left: 12px;
+
+        min-height: 20px;
+
+    }
+
+    #banner-principal .hero-botoes svg {
+
+        width: 15px;
+        height: 15px;
+
+    }
+
+}
+
+
+/* ==================================================
+   14. ACESSIBILIDADE
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #banner-principal .hero-card-flutuante,
+
+    #heroCard.hero-blueprint-card,
+
+    .hgb-corner,
+
+    .hgb-header,
+
+    .hgb-content,
+
+    .hgb-footer,
+
+    .hgb-circuit-pulse {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    #heroCard.hero-blueprint-card {
+
+        transform: none !important;
+
+    }
+
+    #banner-principal .hero-botoes a,
+
+    #banner-principal .hero-botoes svg {
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+/* ==================================================
+   FIM — EDITORIAL TECH HERO V2
+   ================================================== */
+
+   /* ==================================================
+   CINEMATIC FOCUS LOCK
+   Enquadramento cinematográfico da fotografia
+   ================================================== */
+
+.hero-blueprint-corners {
+
+    --focus-duration: 1800ms;
+
+    stroke: var(--cor-ciano);
+
+    stroke-width: 1;
+
+    opacity: 0.55;
+
+}
+
+/* CONFIGURAÇÃO DOS MARCADORES */
+
+.hero-blueprint-corners path {
+
+    --focus-x: 0px;
+    --focus-y: 0px;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+}
+
+
+/* CANTO SUPERIOR ESQUERDO */
+
+.hero-blueprint-corners path:nth-child(1) {
+
+    --focus-x: 185px;
+    --focus-y: 185px;
+
+}
+
+
+/* CANTO SUPERIOR DIREITO */
+
+.hero-blueprint-corners path:nth-child(2) {
+
+    --focus-x: -185px;
+    --focus-y: 185px;
+
+}
+
+
+/* CANTO INFERIOR DIREITO */
+
+.hero-blueprint-corners path:nth-child(3) {
+
+    --focus-x: -185px;
+    --focus-y: -185px;
+
+}
+
+
+/* CANTO INFERIOR ESQUERDO */
+
+.hero-blueprint-corners path:nth-child(4) {
+
+    --focus-x: 185px;
+    --focus-y: -185px;
+
+}
+
+
+/* ESTADO INICIAL */
+
+html.hero-focus-pending .hero-blueprint-corners {
+
+    opacity: 0;
+
+}
+
+
+/* ATIVAÇÃO DO ENQUADRAMENTO */
+
+html.hero-focus-active .hero-blueprint-corners {
+
+    animation:
+        heroFocusLight
+        var(--focus-duration)
+        ease
+        both;
+
+}
+
+html.hero-focus-active .hero-blueprint-corners path {
+
+    animation:
+        heroCameraFocus
+        var(--focus-duration)
+        var(--ease-emphasized)
+        both;
+
+}
+
+
+/* ==================================================
+   MOVIMENTO DOS QUATRO CANTOS
+   ================================================== */
+
+@keyframes heroCameraFocus {
+
+    0% {
+
+        transform:
+            translate(
+                var(--focus-x),
+                var(--focus-y)
+            )
+            scale(0.65);
+
+        opacity: 0;
+
+    }
+
+    12% {
+
+        transform:
+            translate(
+                var(--focus-x),
+                var(--focus-y)
+            )
+            scale(0.85);
+
+        opacity: 1;
+
+    }
+
+    60% {
+
+        transform:
+            translate(0, 0)
+            scale(1);
+
+        opacity: 1;
+
+    }
+
+    /* Pequena expansão além do enquadramento */
+
+    75% {
+
+        transform:
+            translate(
+                calc(var(--focus-x) * -0.045),
+                calc(var(--focus-y) * -0.045)
+            )
+            scale(1);
+
+    }
+
+    /* Reajuste semelhante ao foco de câmera */
+
+    88% {
+
+        transform:
+            translate(
+                calc(var(--focus-x) * 0.025),
+                calc(var(--focus-y) * 0.025)
+            )
+            scale(1);
+
+    }
+
+    /* Posição definitiva */
+
+    100% {
+
+        transform:
+            translate(0, 0)
+            scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* ==================================================
+   ILUMINAÇÃO DURANTE O FOCO
+   ================================================== */
+
+@keyframes heroFocusLight {
+
+    0% {
+
+        opacity: 0;
+
+        filter: none;
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+        filter:
+            drop-shadow(
+                0 0 5px var(--cor-ciano)
+            );
+
+    }
+
+    60% {
+
+        opacity: 1;
+
+        filter:
+            drop-shadow(
+                0 0 8px var(--cor-ciano)
+            );
+
+    }
+
+    75% {
+
+        opacity: 0.8;
+
+        filter:
+            drop-shadow(
+                0 0 3px var(--cor-ciano)
+            );
+
+    }
+
+    100% {
+
+        opacity: 0.55;
+
+        filter: none;
+
+    }
+
+}
+
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html.hero-focus-pending .hero-blueprint-corners,
+
+    html.hero-focus-active .hero-blueprint-corners {
+
+        opacity: 0.55;
+
+        animation: none !important;
+
+        filter: none !important;
+
+    }
+
+    .hero-blueprint-corners path {
+
+        opacity: 1 !important;
+
+        transform: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+/* ==================================================
+   FIM — CINEMATIC FOCUS LOCK
+   ================================================== */
+
+   

@@ -823,7 +823,7 @@ function moverHeroCard(event) {
     // Intensidade da rotação
 
     const rotateX = (0.5 - mouseY) * 12;
-    const rotateY = (mouseX - 0.5) * 16;
+    const rotateY = (mouseX - 0.5) * 12;
 
 
     // Atualiza a animação conforme os quadros do navegador
@@ -2266,3 +2266,1139 @@ if (anoAtual) {
     setLanguage(read('site-language') === 'en');
     tools.hidden = false;
 })();
+
+// ==================================================
+// LIVING MOTION ENGINE V1
+// ==================================================
+
+(() => {
+
+    const root = document.documentElement;
+
+    const reduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const mobile = window.matchMedia(
+        '(max-width: 767.98px)'
+    );
+
+    const hero = document.querySelector(
+        '#banner-principal'
+    );
+
+    let observer = null;
+    let frame = 0;
+    let initialized = false;
+
+    const elements = new Set();
+
+    // ==================================================
+    // CONFIGURAÇÕES
+    // ==================================================
+
+    const config = {
+
+        threshold: 0.05,
+
+        rootMargin: '0px 0px -24px 0px',
+
+        maxDelay: 480,
+
+        hero: {
+
+            desktop: {
+                text: 64,
+                photo: 100,
+                background: 42,
+                opacity: 0.30
+            },
+
+            mobile: {
+                text: 12,
+                photo: 24,
+                background: 10,
+                opacity: 0
+            }
+
+        }
+
+    };
+
+
+    // ==================================================
+    // FUNÇÕES AUXILIARES
+    // ==================================================
+
+    function clamp(value, min, max) {
+
+        return Math.min(
+            max,
+            Math.max(min, value)
+        );
+
+    }
+
+
+    function getStagger() {
+
+        const value = getComputedStyle(root)
+            .getPropertyValue('--motion-stagger')
+            .trim();
+
+        const number = parseFloat(value);
+
+        if (!Number.isFinite(number)) {
+            return 80;
+        }
+
+        return value.endsWith('ms')
+            ? number
+            : number * 1000;
+
+    }
+
+
+    // ==================================================
+    // REVELAÇÃO DOS ELEMENTOS
+    // ==================================================
+
+    function reveal(element) {
+
+        if (!element) return;
+
+        element.classList.remove('lm-pending');
+
+        element.classList.add('lm-visible');
+
+        observer?.unobserve(element);
+
+    }
+
+
+    function revealImmediately(element) {
+
+        if (!element) return;
+
+        element.classList.remove(
+            'lm-pending',
+            'lm-visible'
+        );
+
+        observer?.unobserve(element);
+
+    }
+
+
+    // ==================================================
+    // REGISTRO DAS ANIMAÇÕES
+    // ==================================================
+
+    function register(selector, effect = 'up', stagger = false) {
+
+        const nodes = document.querySelectorAll(selector);
+
+        const interval = getStagger();
+
+        nodes.forEach((element, index) => {
+
+            if (
+                elements.has(element) ||
+                getComputedStyle(element).display === 'none' ||
+                element.closest('[hidden]')
+            ) return;
+
+            // display: contents não possui caixa visual.
+            // Evita aplicar animações em wrappers sem caixa.
+
+            if (getComputedStyle(element).display === 'contents') {
+                return;
+            }
+
+            elements.add(element);
+
+            element.classList.add('lm-element');
+
+            element.dataset.lm = effect;
+
+            const delay = stagger
+                ? Math.min(index * interval, config.maxDelay)
+                : 0;
+
+            element.style.setProperty(
+                '--lm-delay',
+                `${delay}ms`
+            );
+
+            const rect = element.getBoundingClientRect();
+
+            // Mantém visíveis os elementos que já estão
+            // na tela ou acima da posição atual.
+
+            if (rect.top < window.innerHeight) {
+                return;
+            }
+
+            element.classList.add('lm-pending');
+
+            observer?.observe(element);
+
+        });
+
+    }
+
+
+    // ==================================================
+    // INTERSECTION OBSERVER
+    // ==================================================
+
+    function createObserver() {
+
+        if (!('IntersectionObserver' in window)) {
+            return false;
+        }
+
+        observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting) return;
+
+                    const element = entry.target;
+
+                    if (element.classList.contains('lm-line')) {
+
+                        element.classList.add(
+                            'lm-line-visible'
+                        );
+
+                        observer.unobserve(element);
+
+                        return;
+
+                    }
+
+                    if (element.classList.contains('lm-contact')) {
+
+                        element.classList.add(
+                            'lm-contact-visible'
+                        );
+
+                        observer.unobserve(element);
+
+                        return;
+
+                    }
+
+                    reveal(element);
+
+                });
+
+            },
+
+            {
+                threshold: config.threshold,
+                rootMargin: config.rootMargin
+            }
+
+        );
+
+        return true;
+
+    }
+
+
+    // ==================================================
+    // 01. HERO — CINEMATIC DEPARTURE
+    // ==================================================
+
+    function updateHero() {
+
+        if (!hero || reduced.matches) return;
+
+        if (
+            root.classList.contains('brand-intro-pending') ||
+            root.classList.contains('brand-intro-playing')
+        ) return;
+
+        const rect = hero.getBoundingClientRect();
+
+        if (!rect.height || rect.bottom <= 0) return;
+
+        const progress = clamp(
+            -rect.top / rect.height,
+            0,
+            1
+        );
+
+        const values = mobile.matches
+            ? config.hero.mobile
+            : config.hero.desktop;
+
+        hero.style.setProperty(
+            '--lm-hero-progress',
+            progress.toFixed(3)
+        );
+
+        hero.style.setProperty(
+            '--lm-hero-text-y',
+            `${-progress * values.text}px`
+        );
+
+        hero.style.setProperty(
+            '--lm-hero-photo-y',
+            `${progress * values.photo}px`
+        );
+
+        hero.style.setProperty(
+            '--lm-hero-background-y',
+            `${progress * values.background}px`
+        );
+
+        hero.style.setProperty(
+            '--lm-hero-opacity',
+            String(1 - progress * values.opacity)
+        );
+
+    }
+
+
+    // ==================================================
+    // 02. TECNOLOGIAS
+    // ==================================================
+
+    function initTechnologies() {
+
+        register(
+            '#tecnologias-titulo',
+            'up'
+        );
+
+        register(
+            '.tecnologias-carrossel',
+            'up'
+        );
+
+    }
+
+
+    // ==================================================
+    // 03. SERVIÇOS — SEQUENTIAL ASSEMBLY
+    // ==================================================
+
+    function initServices() {
+
+        register(
+            '#servicos .sx-kicker',
+            'up'
+        );
+
+        register(
+            '#servicos-titulo',
+            'up'
+        );
+
+        if (mobile.matches) {
+
+            register(
+                '#servicos .sx-panel',
+                'assembly',
+                true
+            );
+
+        } else {
+
+            register(
+                '#servicos .sx-tab',
+                'up',
+                true
+            );
+
+            // Anima o container, sem interferir
+            // nas transições das abas existentes.
+
+            register(
+                '#servicos .sx-panels',
+                'up'
+            );
+
+        }
+
+        register(
+            '#servicos .sx-mobile-cta',
+            'up'
+        );
+
+        register(
+            '#servicos .sx-differentials',
+            'up'
+        );
+
+    }
+
+
+    // ==================================================
+    // 04. PORTFÓLIO — PROJECT REVEAL
+    // ==================================================
+
+    function initPortfolio() {
+
+        register(
+            '#portfolio-titulo',
+            'up'
+        );
+
+        // Os cards já possuem animação de entrada.
+        // Animamos apenas seus elementos internos.
+
+        register(
+            '#portfolio .portfolio-browser img',
+            'mask'
+        );
+
+        register(
+            '#portfolio .portfolio-imagem img',
+            'mask',
+            true
+        );
+
+        register(
+            '#portfolio .portfolio-mais',
+            'up'
+        );
+
+    }
+
+
+    // ==================================================
+    // 05. SOBRE MIM — EDITORIAL REVEAL
+    // ==================================================
+
+    function initAbout() {
+
+        register(
+            '#sobre-mim .sobre-rotulo',
+            'up'
+        );
+
+        register(
+            '#sobre-mim .sobre-fotografia',
+                'up'
+        );
+
+        register(
+            '#sobre-titulo',
+            'right'
+        );
+
+        register(
+            '#quem-sou-eu-txt > p',
+            'up',
+            true
+        );
+
+        register(
+            '#sobre-mim .sobre-tecnologias li',
+            'assembly',
+            true
+        );
+
+        register(
+            '#sobre-mim .sobre-assinatura',
+            'up'
+        );
+
+    }
+
+
+    // ==================================================
+    // 06. FORMAÇÃO — HOLOGRAPHIC ACTIVATION
+    // ==================================================
+
+    function initEducation() {
+
+        register(
+            '#formacoes .bp-heading-rail',
+            'up'
+        );
+
+        register(
+            '#formacoes-titulo',
+            'up'
+        );
+
+        register(
+            '#formacoes .bp-heading > p',
+            'up'
+        );
+
+        register(
+            '#formacoes .bp-footer',
+            'up'
+        );
+
+        // A montagem dos módulos, anéis e circuitos
+        // permanece sob responsabilidade do
+        // Academic Blueprint Holographic Core V3.
+
+    }
+
+
+    // ==================================================
+    // 07. FAQ — CASCADE REVEAL
+    // ==================================================
+
+    function initFAQ() {
+
+        register(
+            '#faq .faq-rotulo',
+            'up'
+        );
+
+        register(
+            '#faq-titulo',
+            'up'
+        );
+
+        register(
+            '#faq .faq-cabecalho > p',
+            'up'
+        );
+
+        register(
+            '#faq .faq-item',
+            'up',
+            true
+        );
+
+    }
+
+
+    // ==================================================
+    // 08. CONTATO — FINAL ASSEMBLY
+    // ==================================================
+
+    function initContact() {
+
+        const container = document.querySelector(
+            '.contato-container'
+        );
+
+        if (container) {
+
+            container.classList.add('lm-contact');
+
+            observer?.observe(container);
+
+        }
+
+        register(
+            '#contato-titulo',
+            'up'
+        );
+
+        register(
+            '.contato-descricao',
+            'up'
+        );
+
+        register(
+            '.contato-form .contato-campo',
+            'up',
+            true
+        );
+
+        register(
+            '.contato-whatsapp',
+            'up'
+        );
+
+        register(
+            '.contato-divisor',
+            'up'
+        );
+
+        register(
+            '.contato-linkedin',
+            'up'
+        );
+
+    }
+
+
+    // ==================================================
+    // 09. RODAPÉ
+    // ==================================================
+
+    function initFooter() {
+
+        register(
+            '#rodape .meu-nome',
+            'up'
+        );
+
+        register(
+            '#rodape .rodape-assinatura',
+            'up'
+        );
+
+        register(
+            '#rodape .rodape-descricao',
+            'up'
+        );
+
+        register(
+            '#rodape .logos-redes',
+            'up'
+        );
+
+    }
+
+
+    // ==================================================
+    // 10. LINHAS DE TRANSIÇÃO
+    // ==================================================
+
+    function initSectionLines() {
+
+        const sections = document.querySelectorAll(
+            '#portfolio, #sobre-mim, #faq, #section-formulario'
+        );
+
+        sections.forEach(section => {
+
+            section.classList.add('lm-line');
+
+            observer?.observe(section);
+
+        });
+
+    }
+
+
+    // ==================================================
+    // CONTROLE DE ROLAGEM
+    // ==================================================
+
+    function update() {
+
+        frame = 0;
+
+        updateHero();
+
+    }
+
+
+    function schedule() {
+
+        if (reduced.matches || !initialized) return;
+
+        if (!frame) {
+
+            frame = requestAnimationFrame(update);
+
+        }
+
+    }
+
+
+    // ==================================================
+    // LIMPEZA DOS EFEITOS
+    // ==================================================
+
+    function resetHero() {
+
+        if (!hero) return;
+
+        [
+            '--lm-hero-progress',
+            '--lm-hero-text-y',
+            '--lm-hero-photo-y',
+            '--lm-hero-background-y',
+            '--lm-hero-opacity'
+
+        ].forEach(property => {
+
+            hero.style.removeProperty(property);
+
+        });
+
+    }
+
+
+    function disableMotion() {
+
+        observer?.disconnect();
+
+        observer = null;
+
+        cancelAnimationFrame(frame);
+
+        frame = 0;
+
+        elements.forEach(element => {
+
+            revealImmediately(element);
+
+            element.classList.remove('lm-element');
+
+            element.removeAttribute('data-lm');
+
+            element.style.removeProperty('--lm-delay');
+
+        });
+
+        document.querySelectorAll('.lm-line')
+            .forEach(element => {
+
+                element.classList.remove(
+                    'lm-line',
+                    'lm-line-visible'
+                );
+
+            });
+
+        document.querySelectorAll('.lm-contact')
+            .forEach(element => {
+
+                element.classList.remove(
+                    'lm-contact',
+                    'lm-contact-visible'
+                );
+
+            });
+
+        elements.clear();
+
+        resetHero();
+
+        root.classList.remove('lm-ready');
+
+        initialized = false;
+
+    }
+
+
+    // ==================================================
+    // INICIALIZAÇÃO
+    // ==================================================
+
+    function init() {
+
+        if (initialized || reduced.matches) return;
+
+        if (!createObserver()) return;
+
+        initialized = true;
+
+        root.classList.add('lm-ready');
+
+        initTechnologies();
+
+        initServices();
+
+        initPortfolio();
+
+        initAbout();
+
+        initEducation();
+
+        initFAQ();
+
+        initContact();
+
+        initFooter();
+
+        initSectionLines();
+
+        schedule();
+
+    }
+
+
+    // ==================================================
+    // ACESSIBILIDADE E NAVEGAÇÃO POR TECLADO
+    // ==================================================
+
+    document.addEventListener('focusin', event => {
+
+        let element = event.target;
+
+        // Revela também possíveis elementos ancestrais.
+
+        while (element && element !== document.body) {
+
+            if (element.classList.contains('lm-pending')) {
+
+                revealImmediately(element);
+
+            }
+
+            element = element.parentElement;
+
+        }
+
+    });
+
+
+    // ==================================================
+    // EVENTOS
+    // ==================================================
+
+    window.addEventListener(
+        'scroll',
+        schedule,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'resize',
+        schedule,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'pageshow',
+        schedule
+    );
+
+    window.addEventListener(
+        'load',
+        schedule
+    );
+
+
+    // Evita efeitos pendentes ao alterar a resolução.
+
+    mobile.addEventListener('change', () => {
+
+        if (!initialized) return;
+
+        elements.forEach(revealImmediately);
+
+        resetHero();
+
+        schedule();
+
+    });
+
+
+    // Responde a mudanças na preferência do usuário.
+
+    reduced.addEventListener('change', () => {
+
+        if (reduced.matches) {
+
+            disableMotion();
+
+        } else {
+
+            init();
+
+        }
+
+    });
+
+
+    // Sincronização com o Cinematic Brand Reveal.
+
+    const brandObserver = new MutationObserver(() => {
+
+        schedule();
+
+    });
+
+    brandObserver.observe(root, {
+
+        attributes: true,
+
+        attributeFilter: ['class']
+
+    });
+
+
+    // ==================================================
+    // EXECUÇÃO
+    // ==================================================
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            init,
+            { once: true }
+        );
+
+    } else {
+
+        init();
+
+    }
+
+})();
+
+// ==================================================
+// FIM — LIVING MOTION ENGINE V1
+// ==================================================
+
+// ==================================================
+// HOLOGRAPHIC GLASS BLUEPRINT — ASSEMBLY
+// ==================================================
+
+(() => {
+
+    const root = document.documentElement;
+
+    const card = document.querySelector(
+        '#heroCard.hero-blueprint-card'
+    );
+
+    if (!card) return;
+
+    const reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const desktop = matchMedia(
+        '(min-width: 768px)'
+    );
+
+    let assembled = false;
+
+    const observer = new MutationObserver(assemble);
+
+    function assemble() {
+
+        if (assembled || !desktop.matches) return;
+
+        if (
+
+            root.classList.contains('brand-intro-pending') ||
+
+            root.classList.contains('brand-intro-playing')
+
+        ) return;
+
+        assembled = true;
+
+        if (!reduced.matches && !document.hidden) {
+
+            root.classList.add('hgb-assembled');
+
+        }
+
+        observer.disconnect();
+
+        desktop.removeEventListener('change', assemble);
+
+    }
+
+    observer.observe(root, {
+
+        attributes: true,
+
+        attributeFilter: ['class']
+
+    });
+
+    desktop.addEventListener('change', assemble);
+
+    assemble();
+
+})();
+
+// ==================================================
+// FIM DO HOLOGRAPHIC GLASS BLUEPRINT
+// ==================================================
+
+// ==================================================
+// CINEMATIC FOCUS LOCK
+// ==================================================
+
+(() => {
+
+    const root = document.documentElement;
+
+    const corners = document.querySelector(
+        '.hero-blueprint-corners'
+    );
+
+    if (!corners) return;
+
+    const reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const desktop = matchMedia(
+        '(min-width: 768px)'
+    );
+
+    let executed = false;
+    let timer = 0;
+
+
+    // FINALIZAÇÃO
+
+    function finish() {
+
+        executed = true;
+
+        clearTimeout(timer);
+
+        root.classList.remove(
+            'hero-focus-pending',
+            'hero-focus-active'
+        );
+
+        observer.disconnect();
+
+        desktop.removeEventListener(
+            'change',
+            checkIntro
+        );
+
+        reduced.removeEventListener(
+            'change',
+            onReducedMotion
+        );
+
+    }
+
+
+    // MOVIMENTO REDUZIDO
+
+    function onReducedMotion() {
+
+        if (reduced.matches) {
+
+            finish();
+
+        }
+
+    }
+
+
+    // INICIALIZAÇÃO DA ANIMAÇÃO
+
+    function startFocus() {
+
+        if (executed) return;
+
+        if (
+            reduced.matches ||
+            document.hidden
+        ) {
+
+            finish();
+
+            return;
+
+        }
+
+        if (!desktop.matches) return;
+
+        executed = true;
+
+        observer.disconnect();
+
+        root.classList.remove(
+            'hero-focus-pending'
+        );
+
+        root.classList.add(
+            'hero-focus-active'
+        );
+
+        const duration = getComputedStyle(corners)
+            .getPropertyValue('--focus-duration')
+            .trim();
+
+        const value = parseFloat(duration);
+
+        const durationMs = Number.isFinite(value)
+            ? (duration.endsWith('ms') ? value : value * 1000)
+            : 1800;
+
+        // Retorna ao estado estático após a animação.
+
+        timer = setTimeout(
+            finish,
+            durationMs + 100
+        );
+
+    }
+
+
+    // SINCRONIZAÇÃO COM A ABERTURA CINEMATOGRÁFICA
+
+    function checkIntro() {
+
+        if (executed) return;
+
+        if (reduced.matches) {
+
+            finish();
+
+            return;
+
+        }
+
+        if (!desktop.matches) return;
+
+        if (
+            root.classList.contains('brand-intro-pending') ||
+            root.classList.contains('brand-intro-playing')
+        ) {
+
+            return;
+
+        }
+
+        startFocus();
+
+    }
+
+
+    // OBSERVA A FINALIZAÇÃO DA INTRODUÇÃO
+
+    const observer = new MutationObserver(
+        checkIntro
+    );
+
+
+    // CONFIGURAÇÃO INICIAL
+
+    if (reduced.matches) return;
+
+    root.classList.add(
+        'hero-focus-pending'
+    );
+
+    observer.observe(root, {
+
+        attributes: true,
+
+        attributeFilter: ['class']
+
+    });
+
+    desktop.addEventListener(
+        'change',
+        checkIntro
+    );
+
+    reduced.addEventListener(
+        'change',
+        onReducedMotion
+    );
+
+    checkIntro();
+
+})();
+
+// ==================================================
+// FIM — CINEMATIC FOCUS LOCK
+// ==================================================
+
