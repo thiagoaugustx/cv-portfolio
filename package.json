@@ -1,0 +1,29 @@
+{
+  "name": "cv-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "cleancss -O1 -o style.min.css style.css",
+    "build:js": "terser script.js --compress --mangle --output script.min.js",
+    "build": "npm run check && npm run build:css && npm run build:js && node --check script.min.js",
+    "check": "node --check script.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thiagoaugustx/cv-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thiagoaugustx/cv-portfolio/issues"
+  },
+  "homepage": "https://github.com/thiagoaugustx/cv-portfolio#readme",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "terser": "^5.51.4"
+  }
+}

@@ -4,6 +4,11 @@
     <!-- Configurações essenciais -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- LCP — recurso prioritário -->
+    <link rel="preload"
+      as="image"
+      href="imgs/foto-banner.webp"
+      fetchpriority="high">
     <meta name="theme-color" content="#080F1E">
     <script>
       try { document.documentElement.dataset.theme = localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark'; } catch (_) {}
@@ -73,9 +78,16 @@
       type="font/woff2"
       crossorigin>
 
-    <!-- Font Awesome -->
+   <!-- Font Awesome — carregamento não bloqueante -->
+<link rel="preload"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+<noscript>
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</noscript>
 
     <!-- CINEMATIC BRAND REVEAL — inicialização antes da primeira pintura -->
     <script>
@@ -105,12 +117,9 @@
     </script>
 
     <!-- Estilos -->
-    <link rel="stylesheet" href="./style.css">
-
-
+    <link rel="stylesheet" href="./style.min.css">
     <!-- JavaScript -->
-    <script src="./script.js" defer></script>
-
+    <script src="./script.min.js" defer></script>
     <!-- Dados estruturados -->
     <script type="application/ld+json">
     {
