@@ -1,0 +1,33 @@
+{
+  "name": "cv-portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "cleancss -O1 -o style.min.css style.css",
+    "build:js": "terser script.js --compress --mangle --output script.min.js",
+    "build": "npm run check && npm run build:css && npm run build:js && node --check script.min.js",
+    "check": "node --check script.js",
+    "optimize:images": "node scripts/optimize-images.cjs",
+    "migrate:icons": "node scripts/migrate-icons.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thiagoaugustx/cv-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thiagoaugustx/cv-portfolio/issues"
+  },
+  "homepage": "https://github.com/thiagoaugustx/cv-portfolio#readme",
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.0",
+    "clean-css-cli": "^5.6.3",
+    "sharp": "^0.35.6",
+    "terser": "^5.51.4"
+  }
+}

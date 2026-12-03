@@ -1,37 +1,6 @@
 /* IDENTIDADE VISUAL */
 
-/* LATO REGULAR */
 
-@font-face {
-    font-family: "Lato";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("./fonts/lato-v25-latin-regular.woff2")
-         format("woff2");
-}
-
-/* LATO BOLD */
-
-@font-face {
-    font-family: "Lato";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("./fonts/lato-v25-latin-700.woff2")
-         format("woff2");
-}
-
-/* LATO BLACK */
-
-@font-face {
-    font-family: "Lato";
-    font-style: normal;
-    font-weight: 900;
-    font-display: swap;
-    src: url("./fonts/lato-v25-latin-900.woff2")
-         format("woff2");
-}
 
 /* FIM DAS FONTES LOCAIS */
 
@@ -2731,8 +2700,7 @@ img {
         font-size: 14px;
     }
 
-    #rodape .rodape-descricao,
-    #rodape .rodape-localizacao {
+    #rodape .rodape-descricao {
         font-size: 12px;
     }
 
@@ -3178,52 +3146,6 @@ html {
     #servicos *, #servicos *::before, #servicos *::after { animation: none !important; transition: none !important; }
 }
 
-/* CARROSSEL VERTICAL DE SERVIÇOS */
-
-#servicos .sx-pause {
-    background: transparent;
-    border: none;
-    color: var(--sx-cyan);
-    font-size: 12px;
-    cursor: pointer;
-    min-height: 44px;
-}
-
-#servicos .sx-pause[hidden] {
-    display: none;
-}
-
-@media (min-width: 992px) {
-
-    #servicos .sx-tabs.sx-loop {
-        position: relative;
-        height: 277px;
-        overflow: hidden;
-        scrollbar-width: none;
-    }
-
-    #servicos .sx-loop .sx-tab {
-        min-height: 69px;
-    }
-
-    #servicos .sx-tab-copy.is-selected {
-        color: var(--sx-text);
-        padding-left: 12px;
-    }
-
-    #servicos .sx-tab-copy.is-selected::before {
-        opacity: 1;
-    }
-
-    #servicos .sx-tab-copy.is-selected::after {
-        transform: scaleY(1);
-    }
-
-    #servicos .sx-tab-copy.is-selected .sx-num,
-    #servicos .sx-tab-copy.is-selected .sx-arrow {
-        color: var(--sx-cyan);
-    }
-}
 
 /* FIM DOS SERVIÇOS */
 
@@ -7410,3 +7332,32 @@ html.hero-focus-active .hero-blueprint-corners path {
         scale: none !important;
     }
 }
+
+
+
+/* FONT AWESOME — SVG INLINE */
+
+[data-fa-svg] {
+    display: inline-block;
+    line-height: 1;
+    font-style: normal;
+}
+
+[data-fa-svg] > svg[data-fa-icon] {
+    display: inline-block;
+    width: auto;
+    height: 1em;
+    max-width: none;
+    fill: currentColor;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+[data-fa-svg].fa-sun > svg[data-fa-icon="moon"],
+[data-fa-svg].fa-moon > svg[data-fa-icon="sun"],
+[data-fa-svg].fa-play > svg[data-fa-icon="pause"],
+[data-fa-svg].fa-pause > svg[data-fa-icon="play"] {
+    display: none;
+}
+
+/* FIM DO FONT AWESOME SVG */

@@ -322,30 +322,72 @@ function siteTranslate(text) { return document.documentElement.lang === "en" ? (
     });
 
     function update() {
-        frame = 0;
-        const scrollY = Math.max(0, window.scrollY);
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const ratio = maxScroll > 0 ? Math.min(1, scrollY / maxScroll) : 0;
-        const percentage = Math.round(ratio * 100);
-        if (fill) fill.style.transform = `scaleX(${ratio})`;
-        if (percent && percentage !== previousPercent) {
-            percent.textContent = `${String(percentage).padStart(2, '0')}%`;
-            previousPercent = percentage;
-        }
+    frame = 0;
 
-        // A linha de leitura acompanha o deslocamento das âncoras no CSS.
-        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        let active = items[0];
-        for (const item of items) {
-            if (item.section.getBoundingClientRect().top <= offset + 12) active = item;
-        }
-        if (maxScroll > 0 && scrollY >= maxScroll - 2) active = items.at(-1);
-        if (active && active !== current) {
-            links.forEach(link => link.removeAttribute('aria-current'));
-            active.link.setAttribute('aria-current', 'location');
-            current = active;
+    // LEITURAS DO LAYOUT
+
+    const scrollY = Math.max(0, window.scrollY);
+    const viewportHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+
+    const offset = parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop
+    ) || 0;
+
+    // CÁLCULOS
+
+    const maxScroll = Math.max(
+        0,
+        documentHeight - viewportHeight
+    );
+
+    const ratio = maxScroll > 0
+        ? Math.min(1, scrollY / maxScroll)
+        : 0;
+
+    const percentage = Math.round(ratio * 100);
+
+    let active = items[0];
+
+    for (const item of items) {
+        const sectionTop =
+            item.section.getBoundingClientRect().top;
+
+        if (sectionTop <= offset + 12) {
+            active = item;
         }
     }
+
+    if (maxScroll > 0 && scrollY >= maxScroll - 2) {
+        active = items.at(-1);
+    }
+
+    // ATUALIZAÇÕES DO DOM
+
+    if (fill) {
+        fill.style.transform = `scaleX(${ratio})`;
+    }
+
+    if (percent && percentage !== previousPercent) {
+        percent.textContent =
+            `${String(percentage).padStart(2, '0')}%`;
+
+        previousPercent = percentage;
+    }
+
+    if (active && active !== current) {
+        links.forEach(link =>
+            link.removeAttribute('aria-current')
+        );
+
+        active.link.setAttribute('aria-current', 'location');
+
+        current = active;
+    }
+}
+
+        
+
     function schedule() {
         if (!frame) frame = requestAnimationFrame(update);
     }
@@ -944,371 +986,6 @@ if (heroCardArea && heroCard) {
 }
 
 // FIM DA ANIMAÇÃO 3D
-
-
-
-
-// FORMULÁRIO
-
-const form = document.getElementById('form');
-
-const username = document.getElementById('username');
-const email = document.getElementById('email');
-const telefone = document.getElementById('telefone');
-const instagram = document.getElementById('instagram');
-
-const formStatus = document.getElementById('form-status');
-
-let enviando = false;
-
-
-
-// EXIBIR ERROS
-
-function setErrorFor(input, message) {
-
-    const control = input.closest('.form-control');
-
-    input.setAttribute('aria-invalid', 'true');
-
-    if (!control) return;
-
-    control.classList.remove('success');
-    control.classList.add('error');
-
-    const small = control.querySelector('small');
-
-    if (small) {
-
-        small.textContent = message;
-
-    }
-
-}
-
-
-
-// CAMPOS VÁLIDOS
-
-function setSuccessFor(input) {
-
-    const control = input.closest('.form-control');
-
-    input.setAttribute('aria-invalid', 'false');
-
-    if (!control) return;
-
-    control.classList.remove('error');
-    control.classList.add('success');
-
-    const small = control.querySelector('small');
-
-    if (small) {
-
-        small.textContent = '';
-
-    }
-
-}
-
-
-
-// LIMPAR VALIDAÇÃO
-
-function limparValidacao(input) {
-
-    const control = input.closest('.form-control');
-
-    input.removeAttribute('aria-invalid');
-
-    if (!control) return;
-
-    control.classList.remove('error', 'success');
-
-    const small = control.querySelector('small');
-
-    if (small) {
-
-        small.textContent = '';
-
-    }
-
-}
-
-
-
-// VALIDAR FORMULÁRIO
-
-function checkInputs() {
-
-    let primeiroErro = null;
-
-    const numero = telefone.value.replace(/\D/g, '');
-
-
-    const campos = [
-
-        {
-            input: username,
-
-            valido: username.value.trim().length > 0 &&
-                    username.value.length <= 120,
-
-            mensagem: 'Informe seu nome completo.'
-        },
-
-        {
-            input: email,
-
-            valido: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-                email.value.trim()
-            ) && email.value.length <= 254,
-
-            mensagem: 'Informe um e-mail válido.'
-        },
-
-        {
-            input: telefone,
-
-            valido: /^[+\d\s().-]+$/.test(telefone.value) &&
-                    numero.length >= 10 &&
-                    numero.length <= 15,
-
-            mensagem: 'Informe um telefone válido com DDD.'
-        }
-
-    ];
-
-
-    campos.forEach(campo => {
-
-        if (campo.valido) {
-
-            setSuccessFor(campo.input);
-
-        } else {
-
-            setErrorFor(campo.input, campo.mensagem);
-
-            if (!primeiroErro) {
-
-                primeiroErro = campo.input;
-
-            }
-
-        }
-
-    });
-
-
-    // Direciona o usuário ao primeiro campo inválido
-
-    if (primeiroErro) {
-
-        primeiroErro.focus();
-
-    }
-
-    return !primeiroErro;
-
-}
-
-
-
-// MENSAGEM DE STATUS
-
-function exibirStatus(mensagem, tipo = '') {
-
-    if (!formStatus) return;
-
-    formStatus.className = tipo;
-    formStatus.textContent = mensagem;
-
-}
-
-
-
-// ENVIO PARA O SHEET MONKEY
-
-async function handleSubmit(event) {
-
-    event.preventDefault();
-
-
-    // Impede envios duplicados
-
-    if (enviando) return;
-
-    exibirStatus('');
-
-
-    // Valida os campos antes do envio
-
-    if (!checkInputs()) return;
-
-
-    const button = form.querySelector(
-        'button[type="submit"]'
-    );
-
-    if (!button) return;
-
-
-    const textoOriginal = button.textContent.trim();
-
-    enviando = true;
-
-    button.disabled = true;
-    button.textContent = 'Enviando...';
-
-    form.setAttribute('aria-busy', 'true');
-
-    exibirStatus('Enviando sua mensagem.');
-
-
-    // Limite de espera da requisição
-
-    const controller = new AbortController();
-
-    const tempoLimite = setTimeout(() => {
-
-        controller.abort();
-
-    }, 15000);
-
-
-    try {
-
-        const response = await fetch(form.action, {
-
-            method: 'POST',
-
-            headers: {
-
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-
-            },
-
-            signal: controller.signal,
-
-            body: JSON.stringify({
-
-                Nome: username.value.trim(),
-
-                email: email.value.trim(),
-
-                Telefone: telefone.value.trim(),
-
-                // Preserva a coluna existente na planilha
-
-                Instagram: instagram.value.trim()
-
-            })
-
-        });
-
-
-        // Verifica se o servidor confirmou o envio
-
-        if (!response.ok) {
-
-            throw new Error(`Erro HTTP: ${response.status}`);
-
-        }
-
-
-        // Limpa o formulário
-
-        form.reset();
-
-        [username, email, telefone].forEach(limparValidacao);
-
-
-        exibirStatus(
-
-            'Mensagem enviada com sucesso! Obrigado pelo contato.',
-
-            'sucesso'
-
-        );
-
-
-    } catch (error) {
-
-        console.error('Erro ao enviar formulário:', error);
-
-
-        if (error.name === 'AbortError') {
-
-            exibirStatus(
-
-                'O envio demorou mais do que o esperado. Não foi possível confirmar sua mensagem. Você também pode falar pelo WhatsApp.',
-
-                'erro'
-
-            );
-
-        } else {
-
-            exibirStatus(
-
-                'Não foi possível confirmar o envio. Tente novamente ou fale pelo WhatsApp.',
-
-                'erro'
-
-            );
-
-        }
-
-
-    } finally {
-
-        clearTimeout(tempoLimite);
-
-        enviando = false;
-
-        button.disabled = false;
-        button.textContent = textoOriginal;
-
-        form.removeAttribute('aria-busy');
-
-    }
-
-}
-
-
-
-// EVENTOS DO FORMULÁRIO
-
-if (form &&
-    username &&
-    email &&
-    telefone &&
-    instagram &&
-    formStatus) {
-
-    form.noValidate = true;
-
-    form.addEventListener('submit', handleSubmit);
-
-
-    // Limpa a validação ao alterar os campos
-
-    [username, email, telefone].forEach(input => {
-
-        input.addEventListener('input', () => {
-
-            limparValidacao(input);
-
-        });
-
-    });
-
-}
-
-// FIM DO FORMULÁRIO
-
 
 // ANIMAÇÃO DOS PROJETOS
 
@@ -1924,81 +1601,64 @@ if (anoAtual) {
 
         function drawWires() {
 
-            const w = map.clientWidth;
+    // READ
 
-            const h = map.clientHeight;
+    const w = map.clientWidth;
+    const h = map.clientHeight;
 
-            if (!w || !h) return;
+    if (!w || !h) return;
 
-            svg.setAttribute(
-                'viewBox',
-                `0 0 ${w} ${h}`
-            );
+    const cy = core.offsetTop + core.offsetHeight / 2;
 
-            const cy = core.offsetTop + core.offsetHeight / 2;
+    const paths = [
 
-            const paths = [
+        {
+            side: 'left',
+            x1: core.offsetLeft,
+            x2: front.offsetLeft + front.offsetWidth,
+            y2: front.offsetTop + front.offsetHeight / 2
+        },
 
-                {
-
-                    side: 'left',
-
-                    x1: core.offsetLeft,
-
-                    x2: front.offsetLeft + front.offsetWidth,
-
-                    y2: front.offsetTop + front.offsetHeight / 2
-
-                },
-
-                {
-
-                    side: 'right',
-
-                    x1: core.offsetLeft + core.offsetWidth,
-
-                    x2: python.offsetLeft,
-
-                    y2: python.offsetTop + python.offsetHeight / 2
-
-                }
-
-            ];
-
-
-            paths.forEach(({ side, x1, x2, y2 }) => {
-
-                const delta = x2 - x1;
-
-                const d = `
-                    M ${x1} ${cy}
-                    H ${x1 + delta * 0.35}
-                    L ${x1 + delta * 0.65} ${y2}
-                    H ${x2}
-                `;
-
-                svg.querySelectorAll(`.bp-wire-${side}`)
-                    .forEach(path => {
-
-                        path.setAttribute('d', d);
-
-                    });
-
-                const dot = svg.querySelector(
-                    `.bp-terminal-${side}`
-                );
-
-                dot.setAttribute(
-                    'cx',
-                    x1 + delta * 0.65
-                );
-
-                dot.setAttribute('cy', y2);
-
-            });
-
+        {
+            side: 'right',
+            x1: core.offsetLeft + core.offsetWidth,
+            x2: python.offsetLeft,
+            y2: python.offsetTop + python.offsetHeight / 2
         }
 
+    ];
+
+    // WRITE
+
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+    paths.forEach(({ side, x1, x2, y2 }) => {
+
+        const delta = x2 - x1;
+
+        const d = `
+            M ${x1} ${cy}
+            H ${x1 + delta * 0.35}
+            L ${x1 + delta * 0.65} ${y2}
+            H ${x2}
+        `;
+
+        svg.querySelectorAll(`.bp-wire-${side}`)
+            .forEach(path => {
+                path.setAttribute('d', d);
+            });
+
+        const dot = svg.querySelector(
+            `.bp-terminal-${side}`
+        );
+
+        dot.setAttribute('cx', x1 + delta * 0.65);
+
+        dot.setAttribute('cy', y2);
+
+    });
+
+        }
 
         // INICIALIZA AS CONEXÕES
 
@@ -2211,6 +1871,7 @@ if (anoAtual) {
     });
 
 })();
+
 // NAVBAR — IDIOMA E TEMA
 (() => {
     const root = document.documentElement;
@@ -2327,13 +1988,6 @@ if (anoAtual) {
                 photo: 100,
                 background: 42,
                 opacity: 0.30
-            },
-
-            mobile: {
-                text: 12,
-                photo: 24,
-                background: 10,
-                opacity: 0
             }
 
         }
@@ -2409,59 +2063,69 @@ if (anoAtual) {
     // REGISTRO DAS ANIMAÇÕES
     // ==================================================
 
-    function register(selector, effect = 'up', stagger = false) {
+function register(selector, effect = 'up', stagger = false) {
 
-        const nodes = document.querySelectorAll(selector);
+    const nodes = document.querySelectorAll(selector);
 
-        const interval = getStagger();
+    const interval = stagger ? getStagger() : 0;
 
-        nodes.forEach((element, index) => {
+    const viewportHeight = window.innerHeight;
 
-            if (
-                elements.has(element) ||
-                getComputedStyle(element).display === 'none' ||
-                element.closest('[hidden]')
-            ) return;
+    const pending = [];
 
-            // display: contents não possui caixa visual.
-            // Evita aplicar animações em wrappers sem caixa.
+    // READ — leituras e cálculos
 
-            if (getComputedStyle(element).display === 'contents') {
-                return;
-            }
+    nodes.forEach((element, index) => {
 
-            elements.add(element);
+        if (
+            elements.has(element) ||
+            element.closest('[hidden]')
+        ) return;
 
-            element.classList.add('lm-element');
+        const display = getComputedStyle(element).display;
 
-            element.dataset.lm = effect;
+        if (
+            display === 'none' ||
+            display === 'contents'
+        ) return;
 
-            const delay = stagger
+        pending.push({
+            element,
+
+            delay: stagger
                 ? Math.min(index * interval, config.maxDelay)
-                : 0;
+                : 0,
 
-            element.style.setProperty(
-                '--lm-delay',
-                `${delay}ms`
-            );
-
-            const rect = element.getBoundingClientRect();
-
-            // Mantém visíveis os elementos que já estão
-            // na tela ou acima da posição atual.
-
-            if (rect.top < window.innerHeight) {
-                return;
-            }
-
-            element.classList.add('lm-pending');
-
-            observer?.observe(element);
-
+            belowViewport:
+                element.getBoundingClientRect().top >= viewportHeight
         });
 
-    }
+    });
 
+    // WRITE — atualizações do DOM
+
+    pending.forEach(({ element, delay, belowViewport }) => {
+
+        elements.add(element);
+
+        element.classList.add('lm-element');
+
+        element.dataset.lm = effect;
+
+        element.style.setProperty(
+            '--lm-delay',
+            `${delay}ms`
+        );
+
+        if (!belowViewport) return;
+
+        element.classList.add('lm-pending');
+
+        observer?.observe(element);
+
+    });
+
+}
 
     // ==================================================
     // INTERSECTION OBSERVER
