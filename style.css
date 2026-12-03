@@ -2731,8 +2731,7 @@ img {
         font-size: 14px;
     }
 
-    #rodape .rodape-descricao,
-    #rodape .rodape-localizacao {
+    #rodape .rodape-descricao {
         font-size: 12px;
     }
 
@@ -3178,52 +3177,6 @@ html {
     #servicos *, #servicos *::before, #servicos *::after { animation: none !important; transition: none !important; }
 }
 
-/* CARROSSEL VERTICAL DE SERVIÇOS */
-
-#servicos .sx-pause {
-    background: transparent;
-    border: none;
-    color: var(--sx-cyan);
-    font-size: 12px;
-    cursor: pointer;
-    min-height: 44px;
-}
-
-#servicos .sx-pause[hidden] {
-    display: none;
-}
-
-@media (min-width: 992px) {
-
-    #servicos .sx-tabs.sx-loop {
-        position: relative;
-        height: 277px;
-        overflow: hidden;
-        scrollbar-width: none;
-    }
-
-    #servicos .sx-loop .sx-tab {
-        min-height: 69px;
-    }
-
-    #servicos .sx-tab-copy.is-selected {
-        color: var(--sx-text);
-        padding-left: 12px;
-    }
-
-    #servicos .sx-tab-copy.is-selected::before {
-        opacity: 1;
-    }
-
-    #servicos .sx-tab-copy.is-selected::after {
-        transform: scaleY(1);
-    }
-
-    #servicos .sx-tab-copy.is-selected .sx-num,
-    #servicos .sx-tab-copy.is-selected .sx-arrow {
-        color: var(--sx-cyan);
-    }
-}
 
 /* FIM DOS SERVIÇOS */
 
@@ -7410,3 +7363,4 @@ html.hero-focus-active .hero-blueprint-corners path {
         scale: none !important;
     }
 }
+
