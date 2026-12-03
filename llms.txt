@@ -1,0 +1,35 @@
+# Thiago Augusto — Desenvolvimento Web e Tecnologia
+
+> Portfólio profissional de Thiago Augusto, desenvolvedor web e graduando em Engenharia de Software, localizado em São Gonçalo, Rio de Janeiro, com atendimento em todo o Brasil.
+
+Desenvolvimento de soluções digitais personalizadas para profissionais, empresas, indústrias e instituições, com foco em design, experiência do usuário, responsividade, performance e SEO técnico.
+
+## Serviços
+
+- [Sites institucionais](https://thiagoaugustx.com.br/#servicos): desenvolvimento de sites profissionais personalizados.
+- [Landing pages](https://thiagoaugustx.com.br/#servicos): páginas voltadas para apresentação de ofertas, conversão e geração de contatos.
+- [Redesign de sites](https://thiagoaugustx.com.br/#servicos): modernização visual, estrutural e funcional de websites existentes.
+- [Manutenção web](https://thiagoaugustx.com.br/#servicos): atualizações, melhorias e acompanhamento técnico.
+
+## Portfólio
+
+- [Projetos desenvolvidos](https://thiagoaugustx.com.br/#portfolio): seleção de projetos de desenvolvimento web.
+- [Eletrotécnica Marinelli](https://eletrotecnicamarinelli.com/): site institucional para o segmento elétrico naval e industrial.
+- [Canela Engenharia Elétrica](https://canelaengenharia.com.br/): website institucional.
+- [Programa de parceria Ferrobran](https://thiagoaugustx.github.io/construir-com-aco/): landing page.
+- [GitHub](https://github.com/thiagoaugustx): projetos, aplicações e experimentos de desenvolvimento.
+
+## Informações profissionais
+
+- [Sobre mim](https://thiagoaugustx.com.br/#sobre-mim): apresentação profissional e competências.
+- [Formação acadêmica](https://thiagoaugustx.com.br/#formacoes): Engenharia de Software, programação front-end e Python.
+- [LinkedIn](https://www.linkedin.com/in/thiagoaugustx/): trajetória e conexões profissionais.
+
+## Atendimento
+
+- [Perguntas frequentes](https://thiagoaugustx.com.br/#faq): informações sobre investimento, desenvolvimento, hospedagem e serviços.
+- [Contato](https://thiagoaugustx.com.br/#section-formulario): solicitação de orçamento e atendimento comercial.
+
+## Optional
+
+- [Política de Privacidade](https://thiagoaugustx.com.br/politica-de-privacidade.html): informações sobre privacidade e tratamento de dados.
