@@ -1,37 +1,6 @@
 /* IDENTIDADE VISUAL */
 
-/* LATO REGULAR */
 
-@font-face {
-    font-family: "Lato";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("./fonts/lato-v25-latin-regular.woff2")
-         format("woff2");
-}
-
-/* LATO BOLD */
-
-@font-face {
-    font-family: "Lato";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("./fonts/lato-v25-latin-700.woff2")
-         format("woff2");
-}
-
-/* LATO BLACK */
-
-@font-face {
-    font-family: "Lato";
-    font-style: normal;
-    font-weight: 900;
-    font-display: swap;
-    src: url("./fonts/lato-v25-latin-900.woff2")
-         format("woff2");
-}
 
 /* FIM DAS FONTES LOCAIS */
 
