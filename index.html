@@ -82,6 +82,8 @@
     <script>
         (() => {
             const root = document.documentElement;
+            // Mobile: conteúdo comercial visível sem a abertura bloqueante.
+            if (matchMedia('(max-width: 767.98px)').matches) return;
             if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
                 document.hidden || (location.hash && location.hash !== '#inicio')) return;
             try {
@@ -132,7 +134,7 @@
             <img class="brand-intro-logo"
                  src="imgs/logo-principal.png"
                  alt="" width="2048" height="846"
-                 fetchpriority="high" loading="eager">
+                 fetchpriority="auto" loading="lazy">
             <div class="brand-intro-line"></div>
         </div>
     </div>

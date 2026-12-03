@@ -179,6 +179,7 @@ function siteTranslate(text) { return document.documentElement.lang === "en" ? (
     if (!root.classList.contains('brand-intro-pending')) return;
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = matchMedia('(max-width: 767.98px)');
     let releaseTimer = 0;
     let finishTimer = 0;
     let finished = false;
@@ -200,6 +201,7 @@ function siteTranslate(text) { return document.documentElement.lang === "en" ? (
         document.removeEventListener('focusin', finalizar, true);
         document.removeEventListener('visibilitychange', visibilidade);
         reduced.removeEventListener('change', preferencia);
+        compact.removeEventListener('change', preferencia);
         intro?.removeEventListener('animationend', fimAbertura);
         window.removeEventListener('pageshow', restaurar);
     }
@@ -216,7 +218,7 @@ function siteTranslate(text) { return document.documentElement.lang === "en" ? (
         if (event.target === intro && event.animationName === 'brandIntroExit') liberarSite();
     }
 
-    if (!intro || reduced.matches || document.hidden) {
+    if (!intro || reduced.matches || compact.matches || document.hidden) {
         finalizar();
         return;
     }
@@ -225,6 +227,7 @@ function siteTranslate(text) { return document.documentElement.lang === "en" ? (
     document.addEventListener('focusin', finalizar, true);
     document.addEventListener('visibilitychange', visibilidade);
     reduced.addEventListener('change', preferencia);
+    compact.addEventListener('change', preferencia);
     intro.addEventListener('animationend', fimAbertura);
     window.addEventListener('pageshow', restaurar);
 
@@ -2263,7 +2266,7 @@ if (anoAtual) {
         const light = root.dataset.theme === 'light';
         theme.setAttribute('aria-pressed',String(light));
         theme.setAttribute('aria-label',root.lang === 'en' ? (light ? 'Switch to dark theme' : 'Switch to light theme') : (light ? 'Ativar tema escuro' : 'Ativar tema claro'));
-        theme.querySelector('i').className = 
+        theme.querySelector('i').className =
     'fa-solid ' + (light ? 'fa-moon' : 'fa-sun');
     }
     function setTheme(light) {
@@ -2528,7 +2531,7 @@ if (anoAtual) {
 
     function updateHero() {
 
-        if (!hero || reduced.matches) return;
+        if (!hero || reduced.matches || mobile.matches) return;
 
         if (
             root.classList.contains('brand-intro-pending') ||
@@ -2545,9 +2548,7 @@ if (anoAtual) {
             1
         );
 
-        const values = mobile.matches
-            ? config.hero.mobile
-            : config.hero.desktop;
+        const values = config.hero.desktop;
 
         hero.style.setProperty(
             '--lm-hero-progress',
@@ -2893,7 +2894,7 @@ if (anoAtual) {
 
     function schedule() {
 
-        if (reduced.matches || !initialized) return;
+        if (reduced.matches || !initialized || mobile.matches) return;
 
         if (!frame) {
 
