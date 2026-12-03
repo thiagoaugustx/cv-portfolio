@@ -1,5 +1,40 @@
 /* IDENTIDADE VISUAL */
 
+/* LATO REGULAR */
+
+@font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./fonts/lato-v25-latin-regular.woff2")
+         format("woff2");
+}
+
+/* LATO BOLD */
+
+@font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("./fonts/lato-v25-latin-700.woff2")
+         format("woff2");
+}
+
+/* LATO BLACK */
+
+@font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("./fonts/lato-v25-latin-900.woff2")
+         format("woff2");
+}
+
+/* FIM DAS FONTES LOCAIS */
+
 :root {
     --cor-ciano: #26C6E5;
     --cor-azul: #328CF4;
@@ -7349,4 +7384,29 @@ html.hero-focus-active .hero-blueprint-corners path {
     }
     #banner-principal .hero-card-area { left: 5%; width: min(82%, 295px); }
     #banner-principal .hero-background { background: radial-gradient(ellipse at 77% 60%, #328CF426, transparent 45%), radial-gradient(ellipse at 85% 54%, #5B38E519, transparent 38%); }
+}
+
+
+/* ADAPTIVE CINEMATIC REVEAL — renderização imediata no mobile */
+@media (max-width: 767.98px) {
+    html.brand-intro-lock { overflow: visible; scrollbar-gutter: auto; }
+    html .brand-intro { display: none !important; }
+
+    html #banner-principal :is(.hero-entrada, .hero-background, .hero-foto),
+    html #banner-principal .hero-conteudo,
+    html .living-header > .meu-nome,
+    html .living-header .nav-tools {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+
+    html #banner-principal :is(.hero-conteudo, .hero-foto, .hero-grid) {
+        translate: none !important;
+    }
+
+    html #banner-principal .hero-foto {
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+        scale: none !important;
+    }
 }
