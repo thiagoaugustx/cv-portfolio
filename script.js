@@ -322,30 +322,72 @@ function siteTranslate(text) { return document.documentElement.lang === "en" ? (
     });
 
     function update() {
-        frame = 0;
-        const scrollY = Math.max(0, window.scrollY);
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const ratio = maxScroll > 0 ? Math.min(1, scrollY / maxScroll) : 0;
-        const percentage = Math.round(ratio * 100);
-        if (fill) fill.style.transform = `scaleX(${ratio})`;
-        if (percent && percentage !== previousPercent) {
-            percent.textContent = `${String(percentage).padStart(2, '0')}%`;
-            previousPercent = percentage;
-        }
+    frame = 0;
 
-        // A linha de leitura acompanha o deslocamento das âncoras no CSS.
-        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        let active = items[0];
-        for (const item of items) {
-            if (item.section.getBoundingClientRect().top <= offset + 12) active = item;
-        }
-        if (maxScroll > 0 && scrollY >= maxScroll - 2) active = items.at(-1);
-        if (active && active !== current) {
-            links.forEach(link => link.removeAttribute('aria-current'));
-            active.link.setAttribute('aria-current', 'location');
-            current = active;
+    // LEITURAS DO LAYOUT
+
+    const scrollY = Math.max(0, window.scrollY);
+    const viewportHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+
+    const offset = parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop
+    ) || 0;
+
+    // CÁLCULOS
+
+    const maxScroll = Math.max(
+        0,
+        documentHeight - viewportHeight
+    );
+
+    const ratio = maxScroll > 0
+        ? Math.min(1, scrollY / maxScroll)
+        : 0;
+
+    const percentage = Math.round(ratio * 100);
+
+    let active = items[0];
+
+    for (const item of items) {
+        const sectionTop =
+            item.section.getBoundingClientRect().top;
+
+        if (sectionTop <= offset + 12) {
+            active = item;
         }
     }
+
+    if (maxScroll > 0 && scrollY >= maxScroll - 2) {
+        active = items.at(-1);
+    }
+
+    // ATUALIZAÇÕES DO DOM
+
+    if (fill) {
+        fill.style.transform = `scaleX(${ratio})`;
+    }
+
+    if (percent && percentage !== previousPercent) {
+        percent.textContent =
+            `${String(percentage).padStart(2, '0')}%`;
+
+        previousPercent = percentage;
+    }
+
+    if (active && active !== current) {
+        links.forEach(link =>
+            link.removeAttribute('aria-current')
+        );
+
+        active.link.setAttribute('aria-current', 'location');
+
+        current = active;
+    }
+}
+
+        
+
     function schedule() {
         if (!frame) frame = requestAnimationFrame(update);
     }
